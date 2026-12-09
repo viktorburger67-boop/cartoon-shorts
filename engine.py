@@ -1,0 +1,752 @@
+#!/usr/bin/env python3
+# Cartoon 2.5D engine, part 1: drawing helpers + cast
+import json, os, sys, math, random, subprocess, wave, glob
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+LW, LH = int(W * 1.5), int(H * 1.12)
+INK = (42, 28, 48)
+OUT = 10
+FONTS = ["/usr/share/fonts/truetype/google-fonts/ofl/luckiestguy/LuckiestGuy-Regular.ttf",
+         "/usr/share/fonts/truetype/google-fonts/ofl/comicrelief/ComicRelief-Bold.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+FONT = next((f for f in FONTS if os.path.exists(f)), None) or glob.glob("/usr/share/fonts/**/*.ttf", recursive=True)[0]
+
+def sh(cmd):
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    if r.returncode: sys.exit(f"FAILED: {cmd}\n{r.stderr[-1500:]}")
+    return r.stdout
+
+def clamp(v, a, b): return max(a, min(b, v))
+def ease(t): t = clamp(t, 0, 1); return t * t * (3 - 2 * t)
+def back(t):
+    t = clamp(t, 0, 1); c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
+
+S = 2
+def E(d, box, fill, w=OUT):
+    d.ellipse([v * S for v in box], fill=fill, outline=INK, width=int(w * S))
+def R(d, box, fill, r=20, w=OUT):
+    d.rounded_rectangle([v * S for v in box], radius=r * S, fill=fill, outline=INK, width=int(w * S))
+def P(d, pts, fill, w=OUT):
+    d.polygon([(x * S, y * S) for x, y in pts], fill=fill, outline=INK, width=int(w * S))
+def L(d, pts, col=INK, w=OUT):
+    d.line([(x * S, y * S) for x, y in pts], fill=col, width=int(w * S), joint="curve")
+    for x, y in (pts[0], pts[-1]):
+        r = w * S / 2; d.ellipse([x * S - r, y * S - r, x * S + r, y * S + r], fill=col)
+def A(d, box, a0, a1, w=OUT, col=INK):
+    d.arc([v * S for v in box], a0, a1, fill=col, width=int(w * S))
+def LIMB(d, a, b, col, w):
+    L(d, [a, b], INK, w + 16); L(d, [a, b], col, w)
+def canvas(w, h): im = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0)); return im, ImageDraw.Draw(im, "RGBA")
+def down(im): return im.resize((im.width // S, im.height // S), Image.LANCZOS)
+
+def face(d, cx, cy, sc, kind, blink, eyecol=(255, 255, 255), pupil=INK):
+    ex = 46 * sc; ey = cy; er = 26 * sc
+    for sx in (-1, 1):
+        x = cx + sx * ex
+        if blink or kind == "sleepy":
+            A(d, [x - er, ey - er * .6, x + er, ey + er * .6], 20, 160, 8 * sc)
+            continue
+        big = 1.25 if kind in ("scared", "surprised") else 1.0
+        E(d, [x - er * .85 * big, ey - er * big, x + er * .85 * big, ey + er * big], eyecol, int(7 * sc))
+        pr = er * (.32 if kind == "scared" else .5)
+        px = x + (10 * sc if kind == "curious" else 0)
+        d.ellipse([(px - pr) * S, (ey - pr + 4 * sc) * S, (px + pr) * S, (ey + pr + 4 * sc) * S], fill=pupil)
+        d.ellipse([(px + pr * .05) * S, (ey - pr * .7) * S, (px + pr * .65) * S, (ey - pr * .1) * S], fill=(255, 255, 255))
+        if kind in ("scared", "surprised"):
+            L(d, [(x - er * .8, ey - er * 1.6 - (6 if sx < 0 else 0)), (x + er * .8, ey - er * 1.6 - (6 if sx > 0 else 0))], INK, 7 * sc)
+        elif kind == "curious" and sx > 0:
+            L(d, [(x - er * .8, ey - er * 1.7), (x + er * .8, ey - er * 1.4)], INK, 7 * sc)
+    my = cy + 58 * sc; mw = 34 * sc
+    if kind in ("happy", "curious"):
+        A(d, [cx - mw, my - mw * .9, cx + mw, my + mw * .5], 20, 160, 8 * sc)
+    elif kind == "laugh":
+        d.chord([(cx - mw * 1.2) * S, (my - mw * .6) * S, (cx + mw * 1.2) * S, (my + mw * 1.3) * S], 0, 180, fill=(150, 40, 60), outline=INK, width=int(7 * sc * S))
+        d.ellipse([(cx - mw * .5) * S, (my + mw * .3) * S, (cx + mw * .5) * S, (my + mw * 1.1) * S], fill=(240, 110, 120))
+    elif kind == "scared":
+        L(d, [(cx - mw + i * mw / 3, my + (8 if i % 2 else -2) * sc) for i in range(7)], INK, 7 * sc)
+    elif kind == "surprised":
+        E(d, [cx - 16 * sc, my - 14 * sc, cx + 16 * sc, my + 26 * sc], (150, 40, 60), int(7 * sc))
+    elif kind == "sleepy":
+        E(d, [cx - 10 * sc, my - 6 * sc, cx + 10 * sc, my + 14 * sc], (150, 40, 60), int(6 * sc))
+    if kind in ("happy", "laugh", "curious"):
+        for sx in (-1, 1):
+            d.ellipse([(cx + sx * 78 * sc - 18 * sc) * S, (cy + 30 * sc) * S, (cx + sx * 78 * sc + 18 * sc) * S, (cy + 46 * sc) * S], fill=(255, 140, 150, 160))
+
+ARMS = {"down": [(150, 120), (150, 120)], "up": [(-60, -170), (-60, -170)], "wave": [(150, 120), (-40, -180)],
+        "cover": [(0, 0), (0, 0)], "point": [(150, 120), (190, -40)]}
+
+KIDS = {"kid": dict(skin=(255, 214, 178), hair=(120, 70, 40), shirt=(80, 170, 240), pants=(60, 70, 120), style="short"),
+        "kid2": dict(skin=(200, 140, 100), hair=(40, 28, 30), shirt=(250, 120, 160), pants=(110, 60, 140), style="puffs")}
+
+def draw_kid(spec, kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300
+    for sx in (-1, 1):
+        R(d, [cx + sx * 40 - 26, 700, cx + sx * 40 + 26, 860], spec["pants"], 14)
+        E(d, [cx + sx * 46 - 44, 838, cx + sx * 46 + 44, 884], (70, 60, 70))
+    sh_y = 560
+    for sx, (ex, ey) in zip((-1, 1), ARMS.get(arms, ARMS["down"])):
+        hx, hy = cx + sx * (130 + (ex > 0) * 10), sh_y + ey
+        if arms == "cover": hx, hy = cx + sx * 40, 420
+        LIMB(d, (cx + sx * 85, sh_y), (hx, hy), spec["shirt"], 28)
+        E(d, [hx - 26, hy - 26, hx + 26, hy + 26], spec["skin"], 8)
+    R(d, [cx - 110, 520, cx + 110, 730], spec["shirt"], 60)
+    hy = 360
+    if spec["style"] == "puffs":
+        for sx in (-1, 1): E(d, [cx + sx * 175 - 70, hy - 210, cx + sx * 175 + 70, hy - 70], spec["hair"])
+    E(d, [cx - 175, hy - 190, cx + 175, hy + 170], spec["skin"])
+    top = hy + (90 if spec["style"] == "short" else 60)
+    d.chord([(cx - 175) * S, (hy - 190) * S, (cx + 175) * S, top * S], 180, 360, fill=spec["hair"], outline=INK, width=OUT * S)
+    if spec["style"] == "short": P(d, [(cx - 60, hy - 200), (cx - 10, hy - 250), (cx + 10, hy - 190)], spec["hair"])
+    face(d, cx, hy + 10, 1.25, kind, blink)
+    if arms == "cover":
+        for sx in (-1, 1): E(d, [cx + sx * 40 - 30, 400, cx + sx * 40 + 30, 460], spec["skin"], 8)
+    return down(im)
+
+STICKS = {"stick": dict(acc=(235, 70, 70), hat=False), "stick2": dict(acc=(70, 150, 245), hat=True)}
+
+def draw_stick(spec, kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; neck, hip = 470, 690
+    for sx in (-1, 1):
+        LIMB(d, (cx, hip), (cx + sx * 85, 860), (250, 248, 240), 10)
+        E(d, [cx + sx * 85 - 34, 845, cx + sx * 85 + 34, 882], INK, 4)
+    for sx, (ex, ey) in zip((-1, 1), ARMS.get(arms, ARMS["down"])):
+        hx, hy = cx + sx * (120 + (ex > 0) * 30), 520 + ey
+        if arms == "cover": hx, hy = cx + sx * 55, 330
+        LIMB(d, (cx, 520), (hx, hy), (250, 248, 240), 10)
+        E(d, [hx - 20, hy - 20, hx + 20, hy + 20], (250, 248, 240), 7)
+    LIMB(d, (cx, neck), (cx, hip), (250, 248, 240), 12)
+    E(d, [cx - 165, 140, cx + 165, 470], (250, 248, 240))
+    R(d, [cx - 70, 455, cx + 70, 500], spec["acc"], 18, 7)
+    P(d, [(cx + 20, 480), (cx + 70, 600), (cx + 10, 590)], spec["acc"], 7)
+    if spec["hat"]:
+        d.chord([(cx - 150) * S, 135 * S, (cx + 150) * S, 330 * S], 180, 360, fill=spec["acc"], outline=INK, width=OUT * S)
+        R(d, [cx + 60, 222, cx + 230, 250], spec["acc"], 12, 8)
+    face(d, cx, 320, 1.25, kind, blink)
+    return down(im)
+
+BLOCKS = {"block": dict(skin=(255, 205, 150), shirt=(70, 200, 170), pants=(90, 80, 170), hair=(110, 65, 35)),
+          "block2": dict(skin=(195, 135, 95), shirt=(255, 145, 60), pants=(60, 120, 200), hair=(35, 25, 30))}
+
+def draw_block(spec, kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300
+    for sx in (-1, 1): R(d, [cx + sx * 58 - 52, 690, cx + sx * 58 + 52, 880], spec["pants"], 8)
+    for sx, (ex, ey) in zip((-1, 1), ARMS.get(arms, ARMS["down"])):
+        if arms == "down":
+            R(d, [cx + sx * 165 - 45, 485, cx + sx * 165 + 45, 700], spec["shirt"], 10)
+            R(d, [cx + sx * 165 - 45, 640, cx + sx * 165 + 45, 700], spec["skin"], 10)
+            continue
+        hx, hy = cx + sx * (150 + (ex > 0) * 20), 520 + ey
+        if arms == "cover": hx, hy = cx + sx * 60, 330
+        L(d, [(cx + sx * 150, 520), (hx, hy)], INK, 96); L(d, [(cx + sx * 150, 520), (hx, hy)], spec["shirt"], 76)
+        R(d, [hx - 40, hy - 40, hx + 40, hy + 40], spec["skin"], 10)
+    R(d, [cx - 120, 470, cx + 120, 710], spec["shirt"], 14)
+    R(d, [cx - 165, 120, cx + 165, 460], spec["skin"], 40)
+    R(d, [cx - 172, 105, cx + 172, 200], spec["hair"], 30)
+    R(d, [cx - 172, 150, cx - 120, 280], spec["hair"], 16)
+    face(d, cx, 300, 1.3, kind, blink)
+    return down(im)
+
+def draw_ghost(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300
+    pts = [(cx - 200, 420)] + [(cx - 200 + i * 50, 800 + (30 if i % 2 else -10)) for i in range(9)] + [(cx + 200, 420)]
+    top = [(cx + 200 * math.cos(a), 420 - 230 * math.sin(a)) for a in np.linspace(0, math.pi, 30)]
+    P(d, pts + top, (250, 250, 255))
+    up = arms in ("up", "wave")
+    for sx in (-1, 1):
+        yy = 360 if (up and (sx > 0 or arms == "up")) else 470
+        E(d, [cx + sx * 215 - 50, yy - 35, cx + sx * 215 + 50, yy + 35], (250, 250, 255))
+    face(d, cx, 400, 1.4, kind, blink, eyecol=(60, 50, 80), pupil=(20, 15, 30))
+    return down(im)
+
+def draw_monster(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; col = (150, 110, 230)
+    for sx in (-1, 1):
+        R(d, [cx + sx * 80 - 40, 760, cx + sx * 80 + 40, 880], col, 30)
+        P(d, [(cx + sx * 110, 330), (cx + sx * 170, 170), (cx + sx * 190, 330)], (255, 235, 150))
+    pts = [(cx + (240 + (14 if i % 2 else 0)) * math.cos(i / 48 * 2 * math.pi), 560 + (240 + (14 if i % 2 else 0)) * 1.05 * math.sin(i / 48 * 2 * math.pi)) for i in range(48)]
+    P(d, pts, col)
+    up = arms in ("up", "wave")
+    for sx in (-1, 1):
+        a = (sx > 0 and up) or arms == "up"
+        LIMB(d, (cx + sx * 220, 580), (cx + sx * 300, 420 if a else 680), col, 36)
+    face(d, cx, 500, 1.5, kind, blink)
+    if kind in ("happy", "curious"):
+        for sx in (-1, 1): P(d, [(cx + sx * 30 - 12, 590), (cx + sx * 30 + 12, 590), (cx + sx * 30, 615)], (255, 255, 255), 5)
+    return down(im)
+
+def draw_cat(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; col = (45, 40, 60)
+    L(d, [(cx + 150, 820), (cx + 250, 700), (cx + 230, 560)], (20, 18, 28), 44); L(d, [(cx + 150, 820), (cx + 250, 700), (cx + 230, 560)], col, 28)
+    E(d, [cx - 150, 560, cx + 150, 880], col)
+    for sx in (-1, 1): P(d, [(cx + sx * 50, 400), (cx + sx * 150, 260), (cx + sx * 160, 440)], col)
+    E(d, [cx - 175, 330, cx + 175, 640], col)
+    face(d, cx, 470, 1.2, kind, blink, eyecol=(250, 220, 80))
+    for sx in (-1, 1):
+        for k in (-1, 1): L(d, [(cx + sx * 110, 545 + k * 12), (cx + sx * 210, 535 + k * 30)], (200, 200, 210), 4)
+    return down(im)
+
+def draw_bat(kind, blink, arms):
+    im, d = canvas(600, 900); cx, cy = 300, 450; col = (70, 55, 95)
+    for sx in (-1, 1):
+        tip = (cx + sx * 290, cy - (150 if arms == "up" else -40))
+        P(d, [(cx + sx * 60, cy - 30), tip, (cx + sx * 220, cy + 60), (cx + sx * 150, cy + 30), (cx + sx * 90, cy + 70)], col)
+        P(d, [(cx + sx * 30, cy - 90), (cx + sx * 75, cy - 190), (cx + sx * 85, cy - 60)], col)
+    E(d, [cx - 100, cy - 110, cx + 100, cy + 110], col)
+    face(d, cx, cy - 10, .9, kind, blink)
+    return down(im)
+
+def draw_pumpkin(kind, blink, arms):
+    im, d = canvas(600, 900); cx, cy = 300, 650
+    R(d, [cx - 20, cy - 290, cx + 20, cy - 190], (90, 140, 60), 10)
+    for off in (-140, 140, -70, 70, 0):
+        E(d, [cx + off - 140, cy - 230, cx + off + 140, cy + 230], (255, 150, 40))
+    face(d, cx, cy - 40, 1.5, kind, blink, eyecol=(255, 230, 120))
+    return down(im)
+
+def draw_alien(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; col = (130, 220, 110)
+    for sx in (-1, 1):
+        L(d, [(cx + sx * 70, 260), (cx + sx * 130, 120)], INK, 12); E(d, [cx + sx * 130 - 30, 90, cx + sx * 130 + 30, 150], (255, 120, 200))
+        R(d, [cx + sx * 70 - 35, 760, cx + sx * 70 + 35, 880], col, 24)
+        up = (arms == "up") or (arms in ("wave", "point") and sx > 0)
+        LIMB(d, (cx + sx * 150, 560), (cx + sx * 260, 420 if up else 690), col, 30)
+    E(d, [cx - 190, 240, cx + 190, 800], col)
+    E(d, [cx - 120, 560, cx + 120, 760], (180, 240, 160), 6)
+    face(d, cx, 420, 1.5, kind, blink, eyecol=(20, 20, 30), pupil=(120, 255, 230))
+    return down(im)
+
+def draw_robot(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; col = (170, 185, 205)
+    L(d, [(cx, 120), (cx, 50)], INK, 12); E(d, [cx - 28, 20, cx + 28, 76], (255, 90, 90))
+    for sx in (-1, 1):
+        R(d, [cx + sx * 75 - 40, 720, cx + sx * 75 + 40, 880], shade1(col, .8), 12)
+        up = (arms == "up") or (arms in ("wave", "point") and sx > 0)
+        LIMB(d, (cx + sx * 165, 560), (cx + sx * 255, 400 if up else 700), shade1(col, .85), 34)
+        E(d, [cx + sx * 255 - 34, (400 if up else 700) - 34, cx + sx * 255 + 34, (400 if up else 700) + 34], (255, 200, 70), 8)
+    R(d, [cx - 165, 470, cx + 165, 740], col, 30)
+    for i in range(3): E(d, [cx - 90 + i * 70, 590, cx - 50 + i * 70, 630], [(255, 90, 90), (255, 210, 70), (90, 200, 255)][i], 6)
+    R(d, [cx - 180, 110, cx + 180, 450], col, 40)
+    R(d, [cx - 145, 150, cx + 145, 420], (40, 60, 90), 30, 8)
+    face(d, cx, 260, 1.4, kind, blink, eyecol=(120, 240, 255), pupil=(20, 40, 70))
+    return down(im)
+
+def draw_owl(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; col = (150, 105, 70)
+    for sx in (-1, 1):
+        P(d, [(cx + sx * 80, 240), (cx + sx * 170, 120), (cx + sx * 175, 280)], col)
+        E(d, [cx + sx * 60 - 40, 840, cx + sx * 60 + 40, 885], (255, 170, 60), 6)
+    E(d, [cx - 200, 220, cx + 200, 860], col)
+    E(d, [cx - 130, 470, cx + 130, 840], (235, 210, 170), 6)
+    for sx in (-1, 1):
+        up = (arms == "up") or (arms in ("wave", "point") and sx > 0)
+        P(d, [(cx + sx * 170, 420), (cx + sx * (290 if up else 230), 300 if up else 720), (cx + sx * 160, 650)], shade1(col, .8))
+        E(d, [cx + sx * 62 - 62, 300, cx + sx * 62 + 62, 424], (250, 240, 210), 6)
+    P(d, [(cx - 20, 420), (cx + 20, 420), (cx, 460)], (255, 170, 60), 6)
+    face(d, cx, 362, 1.25, kind, blink, eyecol=(255, 220, 90))
+    return down(im)
+
+def draw_dino(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 280; col = (110, 200, 140)
+    P(d, [(cx + 120, 700), (cx + 310, 830), (cx + 110, 820)], col)
+    for i in range(5): P(d, [(cx - 120 + i * 60, 250 + abs(i - 2) * 25), (cx - 90 + i * 60, 190 + abs(i - 2) * 25), (cx - 60 + i * 60, 250 + abs(i - 2) * 25)], (255, 190, 90), 7)
+    for sx in (-1, 1): R(d, [cx + sx * 80 - 45, 740, cx + sx * 80 + 45, 880], col, 24)
+    E(d, [cx - 180, 230, cx + 180, 820], col)
+    E(d, [cx - 110, 500, cx + 110, 800], (200, 240, 170), 6)
+    for sx in (-1, 1):
+        up = (arms == "up") or (arms in ("wave", "point") and sx > 0)
+        LIMB(d, (cx + sx * 150, 520), (cx + sx * 220, 420 if up else 600), col, 26)
+    face(d, cx, 380, 1.4, kind, blink)
+    return down(im)
+
+def draw_snowman(kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; wht = (245, 248, 255)
+    for sx in (-1, 1):
+        up = (arms == "up") or (arms in ("wave", "point") and sx > 0)
+        L(d, [(cx + sx * 140, 520), (cx + sx * 270, 380 if up else 600)], (110, 70, 40), 14)
+    E(d, [cx - 190, 560, cx + 190, 885], wht)
+    E(d, [cx - 150, 380, cx + 150, 620], wht)
+    E(d, [cx - 140, 120, cx + 140, 400], wht)
+    R(d, [cx - 150, 360, cx + 150, 410], (230, 70, 80), 20, 8); R(d, [cx + 50, 390, cx + 110, 520], (230, 70, 80), 16, 8)
+    R(d, [cx - 100, 20, cx + 100, 150], (50, 45, 70), 12); R(d, [cx - 150, 130, cx + 150, 165], (50, 45, 70), 14)
+    for y in (470, 540, 680): E(d, [cx - 16, y - 16, cx + 16, y + 16], (50, 45, 70), 4)
+    face(d, cx, 250, 1.1, kind, blink)
+    P(d, [(cx - 10, 290), (cx + 10, 290), (cx + 90, 305)], (255, 140, 40), 5)
+    return down(im)
+
+def shade1(c, k): return tuple(int(max(0, min(255, v * k))) for v in c[:3])
+
+DRAW = {"ghost": draw_ghost, "monster": draw_monster, "cat": draw_cat, "bat": draw_bat, "pumpkin": draw_pumpkin,
+        "alien": draw_alien, "robot": draw_robot, "owl": draw_owl, "dino": draw_dino, "snowman": draw_snowman}
+_cache = {}
+def sprite(who, kind, blink, arms, flip):
+    key = (who, kind, blink, arms, flip)
+    if key not in _cache:
+        if who in KIDS: im = draw_kid(KIDS[who], kind, blink, arms)
+        elif who in STICKS: im = draw_stick(STICKS[who], kind, blink, arms)
+        elif who in BLOCKS: im = draw_block(BLOCKS[who], kind, blink, arms)
+        else: im = DRAW[who](kind, blink, arms)
+        _cache[key] = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
+    return _cache[key]
+
+# ---------- part 2: 2.5D scenes, camera, captions, render ----------
+CHAR = 1.0
+OUTDOOR = ("forest", "house", "pumpkins", "sky", "park", "snow", "castle", "space", "beach")
+def GY(kind): return LH * (0.66 if kind not in OUTDOOR else 0.68)
+def depth_scale(z): return 1 - 0.45 * z
+def base_y(kind, z): return LH * 0.86 - z * (LH * 0.86 - GY(kind)) * 0.7
+def stage_x(x): return LW / 2 + (x - 0.5) * W
+
+def pd(d, pts, fill, w=6): d.polygon(pts, fill=fill, outline=INK, width=w)
+def shade(c, k): return tuple(int(clamp(v * k, 0, 255)) for v in c[:3])
+
+def grad(top, bot, w, h):
+    t = np.linspace(0, 1, h)[:, None, None]
+    a = np.array(top, float) * (1 - t) + np.array(bot, float) * t
+    return Image.fromarray(np.repeat(a, w, 1).astype(np.uint8)).convert("RGBA")
+
+def hills(d, y, col, seed, amp=60):
+    pts = [(0, LH)] + [(x, y + amp * math.sin(x / 230 + seed)) for x in range(0, LW + 40, 40)] + [(LW, LH)]
+    pd(d, pts, col, 8)
+
+def tree(d, x, y, s, col):
+    pd(d, [(x - 22 * s, y), (x + 22 * s, y), (x + 10 * s, y - 260 * s), (x - 10 * s, y - 260 * s)], (90, 60, 60))
+    for k in range(3):
+        yy = y - 220 * s - k * 90 * s; ww = (170 - k * 40) * s
+        pd(d, [(x - ww, yy), (x + ww, yy), (x, yy - 200 * s)], col)
+
+def sky_layer(kind, seed):
+    rng = random.Random(seed)
+    top, bot = {"space": ((8, 6, 30), (45, 25, 80)), "snow": ((45, 55, 120), (160, 150, 200)), "beach": ((30, 40, 110), (230, 140, 150))}.get(kind, ((35, 35, 105), (125, 85, 165)))
+    im = grad(top, bot, LW, LH); d = ImageDraw.Draw(im, "RGBA")
+    for _ in range(90):
+        x, y, r = rng.uniform(0, LW), rng.uniform(0, LH * .55), rng.uniform(2, 5)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 200))
+    mx, my, mr = LW * (.3 + .4 * rng.random()), LH * .17, 120
+    d.ellipse([mx - mr * 1.6, my - mr * 1.6, mx + mr * 1.6, my + mr * 1.6], fill=(150, 120, 190, 120))
+    d.ellipse([mx - mr, my - mr, mx + mr, my + mr], fill=(255, 245, 190), outline=INK, width=8)
+    d.ellipse([mx - mr * .4, my - mr * .3, mx - mr * .1, my], fill=(240, 225, 160))
+    for i in range(4):
+        cx, cy = rng.uniform(0, LW), rng.uniform(LH * .1, LH * .4)
+        for k in range(3): d.ellipse([cx + k * 70 - 90, cy - 40 - (k == 1) * 30, cx + k * 70 + 60, cy + 40], fill=(190, 170, 230, 110))
+    if kind == "space":
+        for (px_, py_, pr_, pc) in ((LW * .2, LH * .3, 90, (240, 140, 90)), (LW * .82, LH * .12, 55, (120, 200, 255))):
+            d.ellipse([px_ - pr_, py_ - pr_, px_ + pr_, py_ + pr_], fill=pc, outline=INK, width=8)
+            d.ellipse([px_ - pr_ * 1.7, py_ - pr_ * .3, px_ + pr_ * 1.7, py_ + pr_ * .3], outline=(255, 230, 160), width=8)
+    if kind in OUTDOOR and kind not in ("space", "beach"):
+        pts = [(0, LH)] + [(x, LH * .55 - 140 * abs(math.sin(x / 300 + seed))) for x in range(0, LW + 40, 40)] + [(LW, LH)]
+        d.polygon(pts, fill=(80, 70, 140))
+    return im
+
+PROPS = {
+    "bedroom": [dict(kind="bed", x=.22, z=.45, w=460, h=150, dp=230, col=(90, 140, 220)), dict(kind="crate", x=.86, z=.15, w=210, h=170, dp=150, col=(240, 180, 70))],
+    "attic": [dict(kind="crate", x=.12, z=.5, w=260, h=240, dp=200, col=(200, 150, 90)), dict(kind="crate", x=.88, z=.35, w=230, h=200, dp=180, col=(185, 135, 80)), dict(kind="crate", x=.9, z=.0, w=150, h=120, dp=110, col=(210, 160, 100))],
+    "kitchen": [dict(kind="box", x=.85, z=.6, w=520, h=330, dp=180, col=(245, 245, 250)), dict(kind="table", x=.3, z=.45, w=380, h=190, dp=230, col=(170, 110, 70))],
+    "pumpkins": [dict(kind="hay", x=.1, z=.2, w=260, h=170, dp=200, col=(235, 200, 90)), dict(kind="hay", x=.9, z=.5, w=240, h=150, dp=190, col=(225, 190, 85))],
+    "snow": [dict(kind="gift", x=.86, z=.3, w=220, h=190, dp=180, col=(225, 60, 70)), dict(kind="gift", x=.12, z=.5, w=180, h=150, dp=150, col=(60, 170, 110))],
+    "castle": [dict(kind="box", x=.1, z=.35, w=220, h=170, dp=200, col=(150, 150, 165)), dict(kind="box", x=.9, z=.5, w=200, h=230, dp=180, col=(140, 140, 160))],
+    "space": [dict(kind="box", x=.88, z=.35, w=200, h=260, dp=180, col=(200, 210, 225))],
+    "beach": [dict(kind="box", x=.13, z=.35, w=260, h=150, dp=220, col=(235, 205, 140)), dict(kind="crate", x=.87, z=.5, w=200, h=150, dp=160, col=(160, 100, 60))],
+    "park": [dict(kind="box", x=.85, z=.45, w=240, h=420, dp=200, col=(235, 90, 90)), dict(kind="box", x=.15, z=.3, w=380, h=90, dp=260, col=(240, 210, 140))],
+}
+
+def stage_layer(kind, seed):
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(im, "RGBA")
+    g = GY(kind)
+    if kind in OUTDOOR:
+        if kind == "beach":
+            d.rectangle([0, g - 150, LW, g + 40], fill=(50, 70, 150))
+            for j in range(7):
+                yy = g - 130 + j * 24; ww = 60 + j * 30
+                d.line([(LW * .5 - ww, yy), (LW * .5 + ww, yy)], fill=(255, 240, 190, 160), width=8)
+        else:
+            hills(d, g - 120, {"space": (90, 85, 110), "snow": (200, 210, 235)}.get(kind, (70, 80, 130)), seed, 70)
+        if kind == "snow":
+            for i in range(9):
+                tx, ty, ts = rng.uniform(0, LW), g - rng.uniform(40, 100), rng.uniform(.8, 1.1)
+                tree(d, tx, ty, ts, (40, 95, 90))
+                for kk in range(3):
+                    yy = ty - 220 * ts - kk * 90 * ts - 200 * ts
+                    d.polygon([(tx, yy), (tx - 45 * ts, yy + 60 * ts), (tx + 45 * ts, yy + 60 * ts)], fill=(250, 252, 255))
+        if kind == "castle":
+            cx_, cy_ = LW * .5, g + 30
+            pd(d, [(cx_ - 330, cy_), (cx_ - 330, cy_ - 420), (cx_ + 330, cy_ - 420), (cx_ + 330, cy_)], (120, 115, 150), 10)
+            for tx in (cx_ - 360, cx_ + 360):
+                pd(d, [(tx - 90, cy_), (tx - 90, cy_ - 640), (tx + 90, cy_ - 640), (tx + 90, cy_)], (105, 100, 140), 10)
+                pd(d, [(tx - 120, cy_ - 640), (tx, cy_ - 860), (tx + 120, cy_ - 640)], (170, 80, 120), 10)
+                d.rounded_rectangle([tx - 30, cy_ - 520, tx + 30, cy_ - 440], 20, fill=(255, 220, 110), outline=INK, width=8)
+            for i in range(7): d.rectangle([cx_ - 330 + i * 100, cy_ - 470, cx_ - 270 + i * 100, cy_ - 420], fill=(120, 115, 150), outline=INK, width=8)
+            d.chord([cx_ - 110, cy_ - 300, cx_ + 110, cy_ + 100], 180, 360, fill=(90, 60, 50), outline=INK, width=10)
+        if kind == "forest":
+            for i in range(9): tree(d, rng.uniform(0, LW), g - rng.uniform(40, 100), rng.uniform(.8, 1.1), (60, 95, 115))
+        if kind == "house":
+            hx, hy = LW * .5, g + 40
+            pd(d, [(hx - 300, hy), (hx - 280, hy - 480), (hx + 290, hy - 470), (hx + 300, hy)], (150, 110, 170), 10)
+            pd(d, [(hx - 360, hy - 460), (hx + 20, hy - 820), (hx + 360, hy - 450)], (90, 70, 120), 10)
+            d.rounded_rectangle([hx - 60, hy - 230, hx + 60, hy], 50, fill=(120, 80, 60), outline=INK, width=10)
+            for wx, wy in ((hx - 180, hy - 380), (hx + 160, hy - 370), (hx, hy - 610)):
+                d.rounded_rectangle([wx - 60, wy - 70, wx + 60, wy + 70], 14, fill=(255, 220, 110), outline=INK, width=10)
+                d.line([(wx, wy - 70), (wx, wy + 70)], fill=INK, width=8); d.line([(wx - 60, wy), (wx + 60, wy)], fill=INK, width=8)
+        if kind == "park":
+            for i in range(5): tree(d, rng.uniform(0, LW), g - rng.uniform(40, 90), rng.uniform(.7, .9), (70, 130, 100))
+        gcol = {"pumpkins": (95, 140, 70), "sky": (60, 55, 95), "snow": (235, 240, 252), "space": (160, 160, 180), "beach": (235, 210, 155), "castle": (70, 115, 85)}.get(kind, (60, 120, 90))
+        hills(d, g, gcol, seed + 1, 30 if kind != "sky" else 50)
+        for i in range(60):
+            x, y = rng.uniform(0, LW), rng.uniform(g + 60, LH)
+            d.line([(x, y), (x - 8, y - 22)], fill=shade(gcol, 1.25), width=5); d.line([(x, y), (x + 9, y - 20)], fill=shade(gcol, 1.25), width=5)
+        if kind == "space":
+            for i in range(9):
+                x, y, r = rng.uniform(0, LW), rng.uniform(g + 80, LH - 60), rng.uniform(40, 90)
+                d.ellipse([x - r, y - r * .35, x + r, y + r * .35], fill=shade(gcol, .8), outline=INK, width=6)
+        if kind == "pumpkins":
+            for i in range(8):
+                x, y, s = rng.uniform(0, LW), rng.uniform(g + 120, LH - 40), rng.uniform(.4, .7)
+                for off in (-60, 60, 0): d.ellipse([x + (off - 70) * s, y - 110 * s, x + (off + 70) * s, y + 110 * s], fill=(240, 130, 40), outline=INK, width=6)
+                d.rectangle([x - 10 * s, y - 150 * s, x + 10 * s, y - 100 * s], fill=(90, 140, 60), outline=INK, width=4)
+        return im
+    wall = {"bedroom": (110, 120, 190), "attic": (140, 100, 90), "kitchen": (120, 170, 160)}[kind]
+    floor = {"bedroom": (150, 100, 90), "attic": (110, 80, 70), "kitchen": (210, 190, 150)}[kind]
+    d.rectangle([0, 0, LW, g], fill=wall)
+    for x in range(0, LW, 120): d.line([(x, 0), (x, g)], fill=shade(wall, .92), width=6)
+    d.rectangle([0, g, LW, LH], fill=floor)
+    for j in range(1, 9):
+        y = g + (LH - g) * (j / 9) ** 1.7; d.line([(0, y), (LW, y)], fill=shade(floor, .85), width=5)
+    d.rectangle([0, g - 40, LW, g], fill=shade(wall, .75), outline=INK, width=8)
+    clear = (0, 0, 0, 0)
+    if kind == "attic":
+        pd(d, [(0, 0), (LW * .5, 0), (0, LH * .32)], (90, 65, 60), 10); pd(d, [(LW, 0), (LW * .5, 0), (LW, LH * .32)], (90, 65, 60), 10)
+        wx, wy, wr = LW * .5, LH * .2, 150
+        d.ellipse([wx - wr, wy - wr, wx + wr, wy + wr], fill=clear)
+        d.ellipse([wx - wr, wy - wr, wx + wr, wy + wr], outline=INK, width=14)
+        d.line([(wx - wr, wy), (wx + wr, wy)], fill=INK, width=12); d.line([(wx, wy - wr), (wx, wy + wr)], fill=INK, width=12)
+    else:
+        x0, y0, x1, y1 = (LW * .32, LH * .12, LW * .62, LH * .36) if kind == "bedroom" else (LW * .2, LH * .1, LW * .48, LH * .3)
+        d.rectangle([x0, y0, x1, y1], fill=clear)
+        d.rectangle([x0, y0, x1, y1], outline=INK, width=14)
+        d.line([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], fill=INK, width=12); d.line([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], fill=INK, width=12)
+        for sx in (x0 - 70, x1 + 10): d.rectangle([sx, y0 - 20, sx + 60, y1 + 40], fill=(230, 110, 130) if kind == "bedroom" else (240, 230, 120), outline=INK, width=8)
+        if kind == "bedroom":
+            d.rounded_rectangle([LW * .72, LH * .14, LW * .86, LH * .26], 10, fill=(250, 230, 140), outline=INK, width=8)
+            d.polygon([(LW * .79, LH * .16), (LW * .77, LH * .23), (LW * .82, LH * .23)], fill=(255, 140, 80))
+        if kind == "kitchen":
+            for i in range(3):
+                px = LW * (.6 + i * .1); d.line([(px, 0), (px, LH * .12)], fill=INK, width=6)
+                d.chord([px - 60, LH * .12 - 30, px + 60, LH * .12 + 60], 180, 360, fill=(220, 120, 60), outline=INK, width=8)
+    return im
+
+def fg_layer(kind, seed):
+    rng = random.Random(seed + 7)
+    im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(im, "RGBA")
+    if kind in OUTDOOR:
+        for sx in (0, LW):
+            for k in range(4):
+                x = sx + (1 if sx == 0 else -1) * rng.uniform(0, 260); y = LH - rng.uniform(0, 160); r = rng.uniform(130, 210)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(25, 45, 50))
+    else:
+        d.rounded_rectangle([-60, LH - 260, 260, LH + 60], 40, fill=(45, 30, 50))
+        d.ellipse([LW - 300, LH - 220, LW + 80, LH + 120], fill=(45, 30, 50))
+    return im.filter(ImageFilter.GaussianBlur(10))
+
+def draw_prop(d, p, kind, vpx):
+    s = depth_scale(p["z"]); by = base_y(kind, p["z"]); x = stage_x(p["x"])
+    w, h, dp = p["w"] * s, p["h"] * s, p["dp"] * s
+    fx0, fx1, fy0 = x - w / 2, x + w / 2, by - h
+    ox = clamp((vpx - x) * 0.22 * s, -dp * .8, dp * .8); oy = -dp * .5
+    d.ellipse([fx0 - 20, by - 18, fx1 + 20 + ox, by + 18], fill=(0, 0, 0, 70))
+    c = p["col"]
+    if ox > 0: pd(d, [(fx1, fy0), (fx1 + ox, fy0 + oy), (fx1 + ox, by + oy), (fx1, by)], shade(c, .7))
+    else: pd(d, [(fx0, fy0), (fx0 + ox, fy0 + oy), (fx0 + ox, by + oy), (fx0, by)], shade(c, .7))
+    pd(d, [(fx0, fy0), (fx1, fy0), (fx1 + ox, fy0 + oy), (fx0 + ox, fy0 + oy)], shade(c, 1.18))
+    pd(d, [(fx0, fy0), (fx1, fy0), (fx1, by), (fx0, by)], c)
+    if p["kind"] == "crate":
+        d.line([(fx0, fy0), (fx1, by)], fill=shade(c, .6), width=8); d.line([(fx1, fy0), (fx0, by)], fill=shade(c, .6), width=8)
+    elif p["kind"] == "gift":
+        d.rectangle([x - 14 * s, fy0, x + 14 * s, by], fill=(255, 215, 60), outline=INK, width=5)
+        d.ellipse([x - 50 * s + ox * .5, fy0 + oy * .5 - 40 * s, x + ox * .5, fy0 + oy * .5], fill=(255, 215, 60), outline=INK, width=5)
+        d.ellipse([x + ox * .5, fy0 + oy * .5 - 40 * s, x + 50 * s + ox * .5, fy0 + oy * .5], fill=(255, 215, 60), outline=INK, width=5)
+    elif p["kind"] == "hay":
+        for k in (1, 2): d.line([(fx0, fy0 + h * k / 3), (fx1, fy0 + h * k / 3)], fill=shade(c, .75), width=6)
+    elif p["kind"] == "bed":
+        d.rounded_rectangle([fx0 + 10 + ox * .5, fy0 + oy * .8 - 50 * s, fx0 + 160 * s + ox * .5, fy0 + oy * .2], 20, fill=(255, 255, 255), outline=INK, width=6)
+        d.rectangle([fx0 + w * .45, fy0, fx1, by - h * .35], fill=shade(c, 1.3), outline=INK, width=6)
+    elif p["kind"] == "table":
+        d.rectangle([fx0 + 10, fy0 + h * .25, fx1 - 10, by], fill=shade(c, .55), outline=INK, width=6)
+
+CAMS = {"push": lambda k, t: (0, 1 + .14 * k), "pull": lambda k, t: (0, 1.14 - .14 * k),
+        "left": lambda k, t: (.55 - 1.1 * k, 1.06), "right": lambda k, t: (-.55 + 1.1 * k, 1.06),
+        "orbit": lambda k, t: (-.7 + 1.4 * k, 1.1 + .04 * math.sin(k * math.pi)),
+        "still": lambda k, t: (.06 * math.sin(t * .6), 1.03 + .015 * math.sin(t * .5))}
+
+def view_box(pan, zoom, f, cyk=.35):
+    z = 1 + (zoom - 1) * f; p = pan * f
+    vw, vh = W / z, H / z
+    cx = clamp(LW / 2 + p * (LW - W) / 2, vw / 2, LW - vw / 2)
+    cy = LH - vh / 2 - (LH - vh) * cyk
+    return (cx - vw / 2, cy - vh / 2, cx + vw / 2, cy + vh / 2), cx
+
+def actor_xform(c, f, n, seed):
+    t = f / FPS; act = c.get("act", "idle")
+    x = c.get("x", .5); y = 0; sx = sy = 1
+    br = math.sin(t * 2.4 + seed) * .015; sy += br; sx -= br * .5
+    ang = math.sin(t * 1.3 + seed) * 1.5
+    if act == "bounce":
+        ph = abs(math.sin(t * 5 + seed)); y -= ph * 40; sy += (1 - ph) * .05 - .02
+    elif act == "shiver":
+        x += math.sin(f * 2.1) * .006; ang += math.sin(f * 1.7) * 2
+    elif act == "float":
+        y -= 60 + math.sin(t * 2 + seed) * 30; ang += math.sin(t * 1.1) * 4
+    elif act == "wave":
+        ang += math.sin(t * 6) * 3
+    elif act == "jump":
+        k = f % 24 / 24; y -= math.sin(k * math.pi) * 130; sy += .08 * math.cos(k * math.pi * 2) * (k < .15)
+    elif act == "peek":
+        y += (1 - back(f / 18)) * 600
+    elif act == "spin":
+        sx *= math.cos(t * 6)
+    elif act == "walk":
+        k = ease(f / max(1, n - 1)); x = c.get("x", .2) + (c.get("to", .8) - c.get("x", .2)) * k
+        y -= abs(math.sin(t * 7)) * 22; ang += math.sin(t * 7) * 3
+    if c.get("enter"):
+        k = back(min(1, f / 16)); x += (-0.75 if c["enter"] == "left" else 0.75) * (1 - k)
+    return x, y, ang, sx, sy
+
+def font(sz): return ImageFont.truetype(FONT, sz)
+
+def caption_chunks(text, dur):
+    words = text.replace("—", " ").split()
+    chunks, cur = [], []
+    for w_ in words:
+        cur.append(w_)
+        if len(cur) >= 3 or w_[-1] in ".!?,;:" or sum(len(x) for x in cur) > 14:
+            chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    wts = [sum(len(x) + 2 for x in ch) for ch in chunks]; tot = sum(wts)
+    t0, t1 = 0.15, max(0.6, dur - 0.45); out = []; acc = t0
+    for ch, wt in zip(chunks, wts):
+        out.append((acc, ch)); acc += (t1 - t0) * wt / tot
+    return out
+
+_capcache = {}
+def caption_img(words, hi):
+    key = (tuple(words), tuple(hi))
+    if key in _capcache: return _capcache[key]
+    up = [w_.upper().strip('"“”') for w_ in words]
+    clean = [w_.strip('.,!?;:"“”').lower() for w_ in words]
+    if not hi:
+        best = max(range(len(clean)), key=lambda i: len(clean[i]))
+        hi = [clean[best]] if len(clean[best]) >= 4 else []
+    sz = 104
+    while True:
+        ft = font(sz); sp = ft.getlength(" ")
+        total = sum(ft.getlength(u) for u in up) + sp * (len(up) - 1)
+        if total < W - 140 or sz < 60: break
+        sz -= 6
+    im = Image.new("RGBA", (int(total + 60), int(sz * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x = 30
+    for u, c in zip(up, clean):
+        col = (255, 215, 50) if c in hi else (255, 255, 255)
+        d.text((x + 6, 18), u, font=ft, fill=(0, 0, 0, 150), stroke_width=12, stroke_fill=(0, 0, 0, 150))
+        d.text((x, 12), u, font=ft, fill=col, stroke_width=11, stroke_fill=INK)
+        x += ft.getlength(u) + sp
+    _capcache[key] = im
+    return im
+
+def vignette():
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .7)) ** 2)
+    a = (np.clip(r - .55, 0, 1) * 330).clip(0, 150).astype(np.uint8)
+    im = Image.new("RGBA", (W, H), (20, 10, 35, 0)); im.putalpha(Image.fromarray(a)); return im
+
+def render_shot(shot, n, layers, out, seed, title, captions):
+    sky, stage, fgl, vig = layers
+    tmp = out[:-4] + ".part.mp4"
+    p = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - '
+                         f'-c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p "{tmp}"', shell=True, stdin=subprocess.PIPE)
+    rng = random.Random(seed); kind = shot["bg"]
+    flies = [(rng.uniform(0, LW), rng.uniform(GY(kind) - 300, LH * .95), rng.uniform(0, 6)) for _ in range(22)]
+    fx = shot.get("fx", []); camf = CAMS.get(shot.get("cam", "still"), CAMS["still"])
+    tf = font(110) if title else None
+    props = PROPS.get(kind, []); hi = [h_.lower() for h_ in shot.get("hi", [])]
+    for f in range(n):
+        t = f / FPS; k = ease(f / max(1, n - 1))
+        pan, zoom = camf(k, t)
+        sbox, vpx = view_box(pan, zoom, 1.0)
+        st = stage.copy(); d = ImageDraw.Draw(st, "RGBA")
+        g = GY(kind)
+        if kind not in OUTDOOR:
+            floor_c = (0, 0, 0, 45)
+            for i in range(-14, 15):
+                d.line([(vpx + i * 210, LH), (vpx + i * 210 * .32, g)], fill=floor_c, width=5)
+        items = [(pr["z"], 0, pr) for pr in props] + [(c.get("z", .15), 1, (i, c)) for i, c in enumerate(shot.get("cast", []))]
+        for z, typ, it in sorted(items, key=lambda a: -a[0]):
+            if typ == 0: draw_prop(d, it, kind, vpx); continue
+            i, c = it; who = c["who"]; s0 = seed + i * 17; s = depth_scale(z) * CHAR * c.get("size", 1.0)
+            blink = ((f + i * 23) % 110) < 4
+            arms = {"wave": "wave", "jump": "up", "point": "point", "cheer": "up"}.get(c.get("act"), "down")
+            if c.get("face") == "scared" and c.get("act") in ("shiver", "idle"): arms = "cover"
+            if who == "bat": arms = "up" if (f // 4) % 2 else "down"
+            spr = sprite(who, c.get("face", "happy"), blink, arms, bool(c.get("flip")))
+            x, y, ang, sx_, sy_ = actor_xform(c, f, n, s0)
+            if who == "bat": s *= .6
+            tw, th = max(2, int(abs(spr.width * sx_ * s))), int(spr.height * sy_ * s)
+            im = spr.resize((tw, th), Image.BILINEAR)
+            if abs(ang) > .2: im = im.rotate(ang, resample=Image.BILINEAR, expand=True)
+            by = base_y(kind, z); X = stage_x(x)
+            lift = {"ghost": 110, "bat": 620}.get(who, 0) * s / CHAR
+            if who not in ("bat",):
+                sw_ = tw * .55 * (1 - min(.6, -y / 400)); d.ellipse([X - sw_ / 2, by - 16 * s, X + sw_ / 2, by + 16 * s], fill=(0, 0, 0, 70))
+            py = int(by - lift + y * s - th - (im.height - th) / 2)
+            st.alpha_composite(im, (int(X - im.width / 2), py))
+        if kind == "snow":
+            for (x0, y0, ph) in flies + [(a_ * 1.3 % LW, b_ * .7, c_) for a_, b_, c_ in flies]:
+                xx = (x0 + math.sin(t + ph) * 30) % LW; yy = (y0 * .9 + t * 160 + ph * 300) % LH; rr = 5 + 3 * math.sin(ph)
+                d.ellipse([xx - rr, yy - rr, xx + rr, yy + rr], fill=(255, 255, 255, 220))
+        elif kind in ("forest", "pumpkins", "house", "park", "castle", "beach", "space") or "sparkle" in fx:
+            for (x0, y0, ph) in flies:
+                a = (math.sin(t * 3 + ph) + 1) / 2
+                xx, yy = x0 + math.sin(t * .7 + ph) * 40, y0 + math.cos(t * .9 + ph) * 30; rr = 6 + 6 * a
+                d.ellipse([xx - rr * 2, yy - rr * 2, xx + rr * 2, yy + rr * 2], fill=(255, 250, 150, int(60 * a)))
+                d.ellipse([xx - rr * .6, yy - rr * .6, xx + rr * .6, yy + rr * .6], fill=(255, 255, 200, int(255 * a)))
+        frame = sky.resize((W, H), Image.BILINEAR, box=view_box(pan, zoom, .3)[0])
+        frame.alpha_composite(st.resize((W, H), Image.BILINEAR, box=sbox))
+        frame.alpha_composite(fgl.resize((W, H), Image.BILINEAR, box=view_box(pan, zoom, 1.6, .2)[0]))
+        frame.alpha_composite(vig)
+        fd = ImageDraw.Draw(frame, "RGBA")
+        if "zzz" in fx:
+            for j in range(3):
+                ph = (t * .6 + j / 3) % 1
+                fd.text((W * .55 + ph * 120, H * .55 - ph * 300), "Z", font=font(int(60 + 50 * ph)), fill=(255, 255, 255, int(255 * (1 - ph))), stroke_width=5, stroke_fill=INK)
+        if "hearts" in fx or "sparkle" in fx:
+            for j in range(12):
+                ph = (t * .5 + j / 12) % 1
+                xx = W * (.1 + .8 * ((j * 37) % 12) / 12); yy = H * .8 - ph * H * .5
+                r = 16 * math.sin(ph * math.pi) + 2; al = int(255 * math.sin(ph * math.pi))
+                col = (255, 120, 160, al) if "hearts" in fx else (255, 250, 160, al)
+                fd.polygon([(xx, yy - r * 2), (xx + r * .6, yy - r * .6), (xx + r * 2, yy), (xx + r * .6, yy + r * .6), (xx, yy + r * 2), (xx - r * .6, yy + r * .6), (xx - r * 2, yy), (xx - r * .6, yy - r * .6)], fill=col)
+        if title:
+            a = min(1, f / 4) * (1 if f < n - 10 else max(0, (n - f) / 10))
+            if a > 0:
+                lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay); yy = 150
+                for ln in title.split("\n"):
+                    tw_ = ld.textlength(ln, font=tf)
+                    ld.text(((W - tw_) / 2, yy), ln, font=tf, fill=(255, 200, 60), stroke_width=12, stroke_fill=INK); yy += 130
+                lay.putalpha(lay.getchannel("A").point(lambda v: int(v * a)))
+                frame.alpha_composite(lay)
+        cur = None
+        for ci, (cs, ws) in enumerate(captions):
+            if t >= cs: cur = (ci, cs, ws)
+        if cur:
+            ci, cs, ws = cur; ci_im = caption_img(ws, hi)
+            sc = .55 + .45 * back((t - cs) * FPS / 5)
+            cw_, ch_ = max(2, int(ci_im.width * sc)), max(2, int(ci_im.height * sc))
+            frame.alpha_composite(ci_im.resize((cw_, ch_), Image.BILINEAR), (int((W - cw_) / 2), int(H * .31 - ch_ / 2)))
+        rgb = frame.convert("RGB")
+        if f < 3 and seed: rgb = Image.blend(Image.new("RGB", (W, H), (20, 14, 30)), rgb, (f + 1) / 4)
+        p.stdin.write(rgb.tobytes())
+    p.stdin.close(); p.wait()
+    if p.returncode: sys.exit("render failed")
+    os.replace(tmp, out)
+
+def prep_voice(src, path):
+    sh(f'ffmpeg -y -loglevel error -i "{src}" -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+       f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=150|150,apad=pad_dur=0.4" -ar 44100 -ac 1 "{path}"')
+    with wave.open(path) as w: return w.getnframes() / w.getframerate()
+
+def wav_write(path, out, sr=44100):
+    out = out / max(1e-6, np.abs(out).max()) * .9
+    with wave.open(path, "w") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((out * 32767).astype(np.int16).tobytes())
+
+def music(total, path, seed=0):
+    sr = 44100; n = int(total * sr) + sr; out = np.zeros(n)
+    beat = 60 / 108
+    keys = [0, 2, -3, 5][seed % 4]
+    bass = [45, 45, 52, 52, 48, 48, 50, 52]
+    mel = [69, 72, 76, 72, 74, 71, 67, 71, 69, 72, 76, 79, 77, 76, 74, 71]
+    def note(m, dur, amp, kind):
+        f_ = 440 * 2 ** ((m + keys - 69) / 12); t = np.arange(int(dur * sr)) / sr
+        if kind == "pluck": w_ = np.sign(np.sin(2 * np.pi * f_ * t)) * .3 + np.sin(2 * np.pi * f_ * t) * .7; env = np.exp(-t * 7)
+        else: w_ = np.sin(2 * np.pi * f_ * t) + .3 * np.sin(2 * np.pi * f_ * 4 * t); env = np.exp(-t * 5)
+        return w_ * env * amp
+    t0 = 0; i = 0
+    while t0 < total + 1:
+        s = int(t0 * sr)
+        b = note(bass[(i // 2) % 8], beat * .9, .35, "pluck"); out[s:s + len(b)] += b[:max(0, n - s)]
+        if i % 2 == 0 or (i // 16) % 2:
+            m = note(mel[i % 16], beat * 1.5, .22, "glock"); out[s:s + len(m)] += m[:max(0, n - s)]
+        if i % 4 == 2:
+            nz = np.random.default_rng(i).normal(0, 1, int(.06 * sr)) * np.exp(-np.arange(int(.06 * sr)) / sr * 60) * .15
+            out[s:s + len(nz)] += nz[:max(0, n - s)]
+        t0 += beat / 2; i += 1
+    out = out[:int(total * sr)]; fade = int(2 * sr); out[-fade:] *= np.linspace(1, 0, fade)
+    wav_write(path, out)
+
+def sfx(starts, total, path):
+    sr = 44100; out = np.zeros(int(total * sr) + sr)
+    for j, st_ in enumerate(starts[1:]):
+        L_ = int(.35 * sr); tt = np.arange(L_) / sr
+        nz = np.random.default_rng(j).normal(0, 1, L_)
+        nz = np.convolve(nz, np.ones(12) / 12, "same") * np.sin(np.pi * tt / .35) ** 2
+        s = max(0, int((st_ - .12) * sr)); out[s:s + L_] += nz[:len(out) - s] * .5
+    tt = np.arange(int(1.2 * sr)) / sr; s = int(max(0, total - 1.6) * sr)
+    chime = sum(np.sin(2 * np.pi * f_ * tt) * np.exp(-tt * 3) for f_ in (1318, 1568, 2093)) * .25
+    out[s:s + len(chime)] += chime[:len(out) - s]
+    wav_write(path, out[:int(total * sr)])
+
+def split_shots(path, total, texts):
+    r = subprocess.run(f'ffmpeg -i "{path}" -af silencedetect=noise=-38dB:d=0.18 -f null -', shell=True, capture_output=True, text=True).stderr
+    starts = [float(l.split("silence_start: ")[1].split()[0]) for l in r.splitlines() if "silence_start: " in l]
+    ends = [float(l.split("silence_end: ")[1].split()[0]) for l in r.splitlines() if "silence_end: " in l]
+    gaps = [(a + b) / 2 for a, b in zip(starts, ends)]
+    wts = [len(t) + 12 for t in texts]; tot = sum(wts); acc = 0; cuts = []; prev = 0.0
+    for wt in wts[:-1]:
+        acc += wt; tgt = total * acc / tot
+        cand = [g for g in gaps if g > prev + 1.0 and abs(g - tgt) < 2.5 and g < total - 1.0]
+        c = min(cand, key=lambda g: abs(g - tgt)) if cand else max(tgt, prev + 1.0)
+        cuts.append(c); prev = c
+    b = [0.0] + cuts + [total]
+    return [b[i + 1] - b[i] for i in range(len(texts))]
+
+def render_one(args):
+    i, s, dur, wd, title = args
+    seed = sum(map(ord, s["bg"])) % 97 + 3
+    layers = (sky_layer(s["bg"], seed), stage_layer(s["bg"], seed), fg_layer(s["bg"], seed), vignette())
+    fp = f"{wd}/s{i:02d}.mp4"
+    render_shot(s, int(round(dur * FPS)), layers, fp, i * 31, title, caption_chunks(s["text"], dur))
+    return fp
+
+def main():
+    story = json.load(open(sys.argv[1])); out = sys.argv[2]; adir = sys.argv[3]
+    wd = os.path.splitext(out)[0] + "_work"; os.makedirs(wd, exist_ok=True)
+    durs, wavs = [], []
+    single = sorted(glob.glob(f"{adir}/voice.*"))
+    if single:
+        pth = f"{wd}/voice_full.wav"
+        sh(f'ffmpeg -y -loglevel error -i "{single[0]}" -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+           f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=150|150,apad=pad_dur=0.8" -ar 44100 -ac 1 "{pth}"')
+        with wave.open(pth) as w_: total = w_.getnframes() / w_.getframerate()
+        durs = split_shots(pth, total, [s["text"] for s in story["shots"]]); wavs = [pth]
+    else:
+        for i, s in enumerate(story["shots"]):
+            src = sorted(glob.glob(f"{adir}/a{i:02d}.*"))[0]
+            pth = f"{wd}/v{i:02d}.final.wav"; durs.append(prep_voice(src, pth)); wavs.append(pth)
+        total = sum(durs)
+    print(f"narration {total:.1f}s shots " + " ".join(f"{d:.1f}" for d in durs), flush=True)
+    from multiprocessing import Pool
+    jobs = [(i, s, d, wd, story["title"] if i == 0 else "") for i, (s, d) in enumerate(zip(story["shots"], durs))]
+    with Pool(min(8, os.cpu_count() or 2)) as pool: files = pool.map(render_one, jobs)
+    open(f"{wd}/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
+    open(f"{wd}/alist.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in wavs))
+    sh(f'ffmpeg -y -loglevel error -f concat -safe 0 -i "{wd}/list.txt" -c copy "{wd}/video.mp4"')
+    sh(f'ffmpeg -y -loglevel error -f concat -safe 0 -i "{wd}/alist.txt" -c pcm_s16le "{wd}/voice.wav"')
+    starts = list(np.cumsum([0] + durs[:-1]))
+    music(total, f"{wd}/music.wav", len(story["title"])); sfx(starts, total, f"{wd}/sfx.wav")
+    sh(f'ffmpeg -y -loglevel error -i "{wd}/voice.wav" -i "{wd}/music.wav" -i "{wd}/sfx.wav" -filter_complex '
+       f'"[1]volume=0.15[m];[2]volume=0.12[s];[0][m][s]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[o]" -map "[o]" -ar 44100 -c:a aac -b:a 192k "{wd}/mix.m4a"')
+    sh(f'ffmpeg -y -loglevel error -i "{wd}/video.mp4" -i "{wd}/mix.m4a" -map 0:v -map 1:a -c copy -shortest -movflags +faststart "{out}"')
+    print("done", out, flush=True)
+
+if __name__ == "__main__":
+    main()
