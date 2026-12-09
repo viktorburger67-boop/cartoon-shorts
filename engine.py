@@ -24,6 +24,7 @@ def back(t):
     t = clamp(t, 0, 1); c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2
 
 S = 2
+STYLE = "classic"   # classic | people | blocky  (set from story.json "style")
 def E(d, box, fill, w=OUT):
     d.ellipse([v * S for v in box], fill=fill, outline=INK, width=int(w * S))
 def R(d, box, fill, r=20, w=OUT):
@@ -136,6 +137,7 @@ BLOCKS = {"block": dict(skin=(255, 205, 150), shirt=(70, 200, 170), pants=(90, 8
 
 def draw_block(spec, kind, blink, arms, step=0):
     im, d = canvas(600, 900); cx = 300
+    R = BOX if STYLE == "blocky" else globals()["R"]
     sw = (0, 1, 0, -1)[step % 4]
     for sx in (-1, 1):
         lx = cx + sx * 42 + sx * sw * 14 * sx
@@ -302,6 +304,101 @@ def draw_snowman(kind, blink, arms):
 
 def shade1(c, k): return tuple(int(max(0, min(255, v * k))) for v in c[:3])
 
+# ---------- 3D-toy box (blocky style): extruded, shaded box with a thin outline ----------
+def BOX(d, box, fill, r=20, w=OUT, depth=18):
+    x0, y0, x1, y1 = box; depth = min(depth, .18 * min(x1 - x0, y1 - y0)); dx, dy = depth, -depth * .75; oc = shade1(fill, .45)
+    P2 = lambda pts, c: d.polygon([(x * S, y * S) for x, y in pts], fill=c, outline=oc, width=3 * S)
+    P2([(x0, y0), (x0 + dx, y0 + dy), (x1 + dx, y0 + dy), (x1, y0)], shade1(fill, 1.22))
+    P2([(x1, y0), (x1 + dx, y0 + dy), (x1 + dx, y1 + dy), (x1, y1)], shade1(fill, .68))
+    d.rounded_rectangle([x0 * S, y0 * S, x1 * S, y1 * S], radius=min(r, 8) * S, fill=fill, outline=oc, width=3 * S)
+    pass
+
+# ---------- "story people": original round-head characters (white heads, dot eyes, hats) ----------
+PEOPLE = {
+    "ned": dict(coat=(110, 125, 70), hat="bowler", hatc=(45, 40, 45), stache=True, bow=None, hair=None),
+    "gus": dict(coat=(60, 140, 120), hat="cap", hatc=(110, 130, 150), stache=False, bow=None, hair=None),
+    "capt": dict(coat=(170, 50, 55), hat="captain", hatc=(250, 250, 245), stache=True, bow=None, hair=None, buttons=True),
+    "lou": dict(coat=(95, 70, 130), hat="top", hatc=(40, 35, 45), stache=True, bow=(200, 60, 60), hair=None),
+    "ivy": dict(coat=(215, 170, 70), hat="bun", hatc=(120, 75, 45), stache=False, bow=(200, 60, 80), hair=(120, 75, 45)),
+    "mae": dict(coat=(80, 120, 200), hat="bob", hatc=(40, 30, 35), stache=False, bow=None, hair=(40, 30, 35)),
+    "tim": dict(coat=(220, 90, 60), hat="cap", hatc=(60, 90, 160), stache=False, bow=None, hair=None, small=True),
+    "pip": dict(coat=(150, 190, 110), hat="hair", hatc=(200, 160, 90), stache=False, bow=(210, 50, 60), hair=(200, 160, 90)),
+}
+HEADC = (250, 248, 242)
+
+def pface(d, cx, cy, kind, blink, stache):
+    for sx in (-1, 1):
+        x = cx + sx * 52
+        if blink or kind == "sleepy":
+            L(d, [(x - 16, cy + 4), (x + 16, cy + 4)], INK, 6); continue
+        big = 1.5 if kind in ("surprised", "scared") else 1.0
+        d.ellipse([(x - 9 * big) * S, (cy - 11 * big) * S, (x + 9 * big) * S, (cy + 11 * big) * S], fill=INK)
+        if kind in ("idle", "happy", "curious", "laugh") and not (kind == "curious" and sx > 0):
+            L(d, [(x - 20, cy - 8 + (4 if sx < 0 else 0)), (x + 20, cy - 8 + (0 if sx < 0 else 4))], INK, 6)   # heavy lids
+        by = cy - 34 - (14 if kind in ("surprised", "scared") or (kind == "curious" and sx > 0) else 0)
+        tilt = 8 * sx if kind == "scared" else (-6 * sx if kind in ("idle",) else 0)
+        L(d, [(x - 20, by + tilt), (x + 20, by - tilt)], INK, 7)
+    my = cy + 70
+    if stache:
+        for sx in (-1, 1):
+            d.ellipse([(cx + (0 if sx > 0 else -54)) * S, (cy + 42) * S, (cx + (54 if sx > 0 else 0)) * S, (cy + 66) * S], fill=(70, 50, 40))
+            d.ellipse([(cx + sx * 46 - 10) * S, (cy + 36) * S, (cx + sx * 46 + 10) * S, (cy + 52) * S], fill=(70, 50, 40))
+        my += 8
+    if kind in ("happy", "curious"): A(d, [cx - 22, my - 16, cx + 22, my + 8], 20, 160, 6)
+    elif kind == "laugh":
+        d.chord([(cx - 28) * S, (my - 14) * S, (cx + 28) * S, (my + 30) * S], 0, 180, fill=(150, 40, 60), outline=INK, width=6 * S)
+    elif kind == "surprised": E(d, [cx - 13, my - 10, cx + 13, my + 22], (150, 40, 60), 6)
+    elif kind == "scared": L(d, [(cx - 26 + i * 13, my + (6 if i % 2 else -2)) for i in range(5)], INK, 6)
+    elif kind == "sleepy": E(d, [cx - 8, my, cx + 8, my + 14], (150, 40, 60), 5)
+    else: L(d, [(cx - 16, my + 2), (cx + 16, my + 2)], INK, 6)
+
+def draw_person(spec, kind, blink, arms):
+    im, d = canvas(600, 900); cx = 300; k = .82 if spec.get("small") else 1.0
+    top = 900 - 900 * k
+    Y = lambda y: top + y * k
+    coat = spec["coat"]
+    for sx in (-1, 1):
+        R(d, [cx + sx * 46 - 26 * k, Y(780), cx + sx * 46 + 26 * k, Y(870)], (55, 50, 60), 12, 7)
+        E(d, [cx + sx * 50 - 40 * k, Y(850), cx + sx * 50 + 40 * k, Y(885)], (35, 30, 35), 6)
+    for sx, (ex, ey) in zip((-1, 1), ARMS.get(arms, ARMS["down"])):
+        sh = (cx + sx * 100 * k, Y(520))
+        hx, hy = (cx + sx * 140 * k, Y(720)) if arms == "down" else (cx + sx * (140 + (ex > 0) * 20) * k, Y(560 + ey))
+        if arms == "cover": hx, hy = cx + sx * 40, Y(330)
+        LIMB(d, sh, (hx, hy), shade1(coat, .9), 34)
+        E(d, [hx - 26, hy - 26, hx + 26, hy + 26], HEADC, 7)
+    R(d, [cx - 125 * k, Y(470), cx + 125 * k, Y(810)], coat, 70)
+    P(d, [(cx - 40 * k, Y(478)), (cx + 40 * k, Y(478)), (cx, Y(590))], (250, 250, 250), 6)
+    L(d, [(cx - 40 * k, Y(478)), (cx - 8, Y(640))], shade1(coat, .6), 7); L(d, [(cx + 40 * k, Y(478)), (cx + 8, Y(640))], shade1(coat, .6), 7)
+    if spec.get("bow"):
+        P(d, [(cx, Y(500)), (cx - 34, Y(482)), (cx - 34, Y(518))], spec["bow"], 5); P(d, [(cx, Y(500)), (cx + 34, Y(482)), (cx + 34, Y(518))], spec["bow"], 5)
+    if spec.get("buttons"):
+        for yy in (620, 680, 740): E(d, [cx - 50, Y(yy) - 10, cx - 30, Y(yy) + 10], (240, 200, 80), 4); E(d, [cx + 30, Y(yy) - 10, cx + 50, Y(yy) + 10], (240, 200, 80), 4)
+    hcx, hcy, hr = cx, Y(300), 172 * k
+    hat, hc = spec["hat"], spec["hatc"]
+    if hat == "bob": R(d, [hcx - hr - 14, hcy - hr - 6, hcx + hr + 14, hcy + hr * .55], hc, 80)
+    if hat == "bun": E(d, [hcx - 60, hcy - hr - 80, hcx + 60, hcy - hr + 30], hc)
+    E(d, [hcx - hr, hcy - hr, hcx + hr, hcy + hr], HEADC, 9)
+    if hat in ("bun", "bob", "hair"):
+        d.chord([(hcx - hr) * S, (hcy - hr) * S, (hcx + hr) * S, (hcy + hr * .2) * S], 185, 355, fill=hc, outline=INK, width=8 * S)
+    elif hat == "bowler":
+        d.chord([(hcx - hr * .72) * S, (hcy - hr * 1.32) * S, (hcx + hr * .72) * S, (hcy - hr * .28) * S], 180, 360, fill=hc, outline=INK, width=8 * S)
+        R(d, [hcx - hr * .98, hcy - hr * .84, hcx + hr * .98, hcy - hr * .7], hc, 14, 8)
+    elif hat == "top":
+        R(d, [hcx - hr * .6, hcy - hr * 1.75, hcx + hr * .6, hcy - hr * .78], hc, 10, 8)
+        R(d, [hcx - hr * .6, hcy - hr * 1.0, hcx + hr * .6, hcy - hr * .86], (180, 50, 60), 4, 6)
+        R(d, [hcx - hr * .95, hcy - hr * .86, hcx + hr * .95, hcy - hr * .72], hc, 12, 8)
+    elif hat == "cap":
+        d.chord([(hcx - hr * .98) * S, (hcy - hr * 1.12) * S, (hcx + hr * 1.02) * S, (hcy - hr * .25) * S], 180, 360, fill=hc, outline=INK, width=8 * S)
+        for i in range(-3, 4): L(d, [(hcx + i * hr * .22, hcy - hr * .98 + abs(i) * 10), (hcx + i * hr * .25, hcy - hr * .7)], shade1(hc, .75), 4)
+        R(d, [hcx - hr * .2, hcy - hr * .78, hcx + hr * 1.08, hcy - hr * .6], shade1(hc, .85), 16, 8)
+    elif hat == "captain":
+        R(d, [hcx - hr * .85, hcy - hr * 1.3, hcx + hr * .85, hcy - hr * .85], hc, 30, 8)
+        R(d, [hcx - hr * .8, hcy - hr * .95, hcx + hr * .8, hcy - hr * .72], (30, 35, 60), 8, 8)
+        d.chord([(hcx - hr * .7) * S, (hcy - hr * .86) * S, (hcx + hr * .5) * S, (hcy - hr * .5) * S], 0, 180, fill=(25, 25, 30), outline=INK, width=6 * S)
+        E(d, [hcx - 22, hcy - hr * 1.12 - 22, hcx + 22, hcy - hr * 1.12 + 22], (240, 200, 80), 5)
+    pface(d, hcx, hcy + 10 * k, kind, blink, spec.get("stache"))
+    return down(im)
+
 DRAW = {"ghost": draw_ghost, "monster": draw_monster, "cat": draw_cat, "bat": draw_bat, "pumpkin": draw_pumpkin,
         "alien": draw_alien, "robot": draw_robot, "owl": draw_owl, "dino": draw_dino, "snowman": draw_snowman}
 _cache = {}
@@ -311,6 +408,7 @@ def sprite(who, kind, blink, arms, flip, step=0):
         if who in KIDS: im = draw_kid(KIDS[who], kind, blink, arms)
         elif who in STICKS: im = draw_stick(STICKS[who], kind, blink, arms)
         elif who in BLOCKS: im = draw_block(BLOCKS[who], kind, blink, arms, step)
+        elif who in PEOPLE: im = draw_person(PEOPLE[who], kind, blink, arms)
         else: im = DRAW[who](kind, blink, arms)
         _cache[key] = im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
     return _cache[key]
@@ -345,6 +443,13 @@ def sky_layer(kind, seed):
     rng = random.Random(seed)
     top, bot = {"space": ((8, 6, 30), (45, 25, 80)), "snow": ((45, 55, 120), (160, 150, 200)), "beach": ((30, 40, 110), (230, 140, 150))}.get(kind, ((35, 35, 105), (125, 85, 165)))
     im = grad(top, bot, LW, LH); d = ImageDraw.Draw(im, "RGBA")
+    if kind in PBG:
+        top_, bot_ = {"street": ((250, 170, 110), (255, 225, 170)), "ship": ((110, 180, 235), (220, 240, 250))}.get(kind, ((140, 190, 230), (230, 240, 250)))
+        im = grad(top_, bot_, LW, LH); d = ImageDraw.Draw(im, "RGBA")
+        for i in range(5):
+            cx, cy = rng.uniform(0, LW), rng.uniform(LH * .05, LH * .3)
+            for k in range(3): d.ellipse([cx + k * 80 - 100, cy - 40 - (k == 1) * 30, cx + k * 80 + 70, cy + 40], fill=(255, 255, 255, 170))
+        return im
     if kind == "town":
         im = grad((90, 170, 245), (200, 232, 255), LW, LH); d = ImageDraw.Draw(im, "RGBA")
         sx_, sy_ = LW * (.25 + .5 * rng.random()), LH * .14
@@ -382,11 +487,102 @@ PROPS = {
     "castle": [dict(kind="box", x=.1, z=.35, w=220, h=170, dp=200, col=(150, 150, 165)), dict(kind="box", x=.9, z=.5, w=200, h=230, dp=180, col=(140, 140, 160))],
     "space": [dict(kind="box", x=.88, z=.35, w=200, h=260, dp=180, col=(200, 210, 225))],
     "beach": [dict(kind="box", x=.13, z=.35, w=260, h=150, dp=220, col=(235, 205, 140)), dict(kind="crate", x=.87, z=.5, w=200, h=150, dp=160, col=(160, 100, 60))],
+    "shop": [dict(kind="table", x=.82, z=.35, w=420, h=230, dp=170, col=(130, 85, 55))],
+    "office": [dict(kind="table", x=.18, z=.4, w=420, h=200, dp=200, col=(120, 80, 55))],
+    "ship": [dict(kind="crate", x=.1, z=.45, w=180, h=160, dp=150, col=(170, 120, 70)), dict(kind="crate", x=.9, z=.3, w=150, h=130, dp=130, col=(160, 110, 65))],
+    "street": [dict(kind="box", x=.9, z=.5, w=120, h=150, dp=110, col=(70, 110, 80))],
     "town": [dict(kind="crate", x=.1, z=.5, w=170, h=150, dp=140, col=(200, 150, 90)), dict(kind="box", x=.9, z=.45, w=110, h=200, dp=110, col=(90, 160, 220))],
     "park": [dict(kind="box", x=.85, z=.45, w=240, h=420, dp=200, col=(235, 90, 90)), dict(kind="box", x=.15, z=.3, w=380, h=90, dp=260, col=(240, 210, 140))],
 }
 
+PBG = ("street", "shop", "ship", "office")
+
+def wood(d, box, col, plank=60, vertical=False):
+    x0, y0, x1, y1 = box; d.rectangle(box, fill=col)
+    rng = random.Random(int(x0 + y0))
+    if vertical:
+        for x in range(int(x0), int(x1), plank): d.line([(x, y0), (x, y1)], fill=shade(col, .78), width=4)
+    else:
+        for y in range(int(y0), int(y1), plank):
+            d.line([(x0, y), (x1, y)], fill=shade(col, .78), width=4)
+            for x in range(int(x0) + rng.randint(0, 200), int(x1), 260): d.line([(x, y), (x, y + plank)], fill=shade(col, .82), width=3)
+
+def people_stage(kind, seed):
+    rng = random.Random(seed)
+    im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(im, "RGBA"); g = GY(kind)
+    if kind == "street":
+        cols = [(196, 120, 90), (120, 150, 170), (210, 175, 110), (150, 120, 150), (120, 160, 120)]
+        signs = ["BAKERY", "TOYS", "CAFE", "BOOKS", "HATS", "SWEETS"]
+        x = -60
+        while x < LW:
+            w_ = rng.uniform(340, 430); h_ = rng.uniform(820, 1000); c_ = rng.choice(cols); by = g + 20
+            d.rectangle([x, by - h_, x + w_, by], fill=c_, outline=INK, width=8)
+            for yy in range(int(by - h_ + 40), int(by - 380), 46): d.line([(x, yy), (x + w_, yy)], fill=shade(c_, .9), width=3)
+            for wx in (x + w_ * .14, x + w_ * .58):
+                for wy in (by - h_ + 90, by - h_ + 300):
+                    d.rounded_rectangle([wx, wy, wx + w_ * .28, wy + 150], 10, fill=(255, 214, 130), outline=INK, width=7)
+                    d.line([(wx + w_ * .14, wy), (wx + w_ * .14, wy + 150)], fill=INK, width=5)
+            d.rectangle([x + 20, by - 360, x + w_ - 20, by - 300], fill=(60, 45, 40), outline=INK, width=6)
+            tf_ = font(46); t_ = rng.choice(signs); tw = d.textlength(t_, font=tf_)
+            d.text((x + w_ / 2 - tw / 2, by - 356), t_, font=tf_, fill=(250, 220, 140))
+            ac = rng.choice([(200, 60, 60), (60, 120, 180), (60, 140, 90), (220, 160, 50)])
+            for k_ in range(6):
+                xa = x + 10 + k_ * (w_ - 20) / 6
+                d.polygon([(xa, by - 300), (xa + (w_ - 20) / 6, by - 300), (xa + (w_ - 20) / 6 + 6, by - 230), (xa + 6, by - 230)], fill=ac if k_ % 2 == 0 else (250, 245, 235), outline=INK)
+            d.rectangle([x + 30, by - 220, x + w_ - 30, by], fill=(255, 220, 150), outline=INK, width=7)
+            d.rectangle([x + w_ / 2 - 50, by - 220, x + w_ / 2 + 50, by], fill=shade(c_, .55), outline=INK, width=7)
+            x += w_ + 6
+        d.rectangle([0, g + 20, LW, LH], fill=(150, 140, 135))
+        for y in range(int(g + 40), LH, 44):
+            off = (y // 44) % 2 * 40
+            for xx in range(-80 + off, LW, 80): d.rounded_rectangle([xx + 3, y + 3, xx + 77, y + 41], 10, fill=(165, 155, 150), outline=(120, 112, 110), width=3)
+        for lx in (LW * .12, LW * .88):
+            d.rectangle([lx - 10, g - 520, lx + 10, g + 40], fill=(40, 45, 50), outline=INK, width=4)
+            d.polygon([(lx - 44, g - 520), (lx + 44, g - 520), (lx + 30, g - 600), (lx - 30, g - 600)], fill=(255, 230, 150), outline=INK)
+            d.ellipse([lx - 160, g - 680, lx + 160, g - 440], fill=(255, 220, 140, 40))
+    elif kind == "ship":
+        d.rectangle([0, g - 360, LW, g - 120], fill=(60, 120, 170))
+        for j in range(14):
+            yy = g - 340 + j * 17; xx = rng.uniform(0, LW)
+            d.line([(xx, yy), (xx + rng.uniform(80, 200), yy)], fill=(200, 230, 245, 140), width=4)
+        d.rectangle([LW * .8 - 24, g - 560, LW * .8 + 24, g - 360], fill=(240, 240, 235), outline=INK, width=5)
+        d.rectangle([LW * .8 - 24, g - 500, LW * .8 + 24, g - 470], fill=(200, 60, 60))
+        d.rectangle([LW * .8 - 30, g - 590, LW * .8 + 30, g - 560], fill=(255, 220, 120), outline=INK, width=5)
+        mx = LW * .3
+        d.rectangle([mx - 22, 0, mx + 22, g - 60], fill=(120, 80, 50), outline=INK, width=6)
+        d.polygon([(mx + 30, 120), (mx + 420, 220), (mx + 380, g - 520), (mx + 30, g - 560)], fill=(245, 238, 220), outline=INK)
+        for k_ in range(5): d.line([(mx, 60 + k_ * 40), (LW, g - 200 + k_ * 30)], fill=(90, 70, 50), width=4)
+        d.rectangle([0, g - 140, LW, g - 110], fill=(150, 90, 50), outline=INK, width=6)
+        for xx in range(20, LW, 90): d.rectangle([xx, g - 112, xx + 18, g + 10], fill=(140, 85, 48), outline=INK, width=4)
+        d.rectangle([0, g, LW, g + 30], fill=(130, 75, 40), outline=INK, width=6)
+        wood(d, [0, g + 30, LW, LH], (185, 125, 75), 58)
+    else:   # shop / office: indoor
+        wall = {"shop": (150, 110, 80), "office": (120, 140, 125)}[kind]
+        wood(d, [0, 0, LW, g], wall, 70, vertical=True)
+        d.rectangle([0, g - 220, LW, g], fill=shade(wall, .75), outline=INK, width=6)
+        wood(d, [0, g, LW, LH], (165, 110, 70) if kind == "shop" else (130, 95, 70), 60)
+        if kind == "shop":
+            for sy in (g - 900, g - 680, g - 460):
+                d.rectangle([60, sy, LW - 60, sy + 26], fill=(110, 70, 45), outline=INK, width=5)
+                xx = 90
+                while xx < LW - 140:
+                    t_ = rng.random(); w_ = rng.uniform(50, 90); h_ = rng.uniform(80, 170); c_ = rng.choice([(200, 70, 70), (70, 140, 200), (240, 190, 80), (110, 170, 110), (230, 230, 220)])
+                    if t_ < .5:
+                        d.rounded_rectangle([xx, sy - h_, xx + w_, sy], 14, fill=c_ + (220,), outline=INK, width=5)
+                        d.rectangle([xx + 8, sy - h_ - 20, xx + w_ - 8, sy - h_ + 4], fill=(150, 110, 70), outline=INK, width=4)
+                    else: d.rectangle([xx, sy - h_, xx + w_, sy], fill=c_, outline=INK, width=5)
+                    xx += w_ + rng.uniform(8, 26)
+        else:
+            x0, y0, x1, y1 = LW * .55, LH * .1, LW * .9, LH * .4
+            d.rectangle([x0, y0, x1, y1], fill=(0, 0, 0, 0)); d.rectangle([x0, y0, x1, y1], outline=INK, width=14)
+            d.line([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], fill=INK, width=10)
+            d.rectangle([LW * .12, LH * .14, LW * .34, LH * .3], fill=(230, 210, 150), outline=INK, width=10)
+            d.rectangle([LW * .14, LH * .16, LW * .32, LH * .28], fill=(120, 160, 140))
+            d.ellipse([LW * .2, LH * .19, LW * .26, LH * .24], fill=(250, 220, 120))
+    return im
+
 def stage_layer(kind, seed):
+    if kind in PBG: return people_stage(kind, seed)
     rng = random.Random(seed)
     im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(im, "RGBA")
     g = GY(kind)
@@ -489,6 +685,7 @@ def stage_layer(kind, seed):
 
 def fg_layer(kind, seed):
     rng = random.Random(seed + 7)
+    if kind in PBG or kind == "town": return Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
     im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); d = ImageDraw.Draw(im, "RGBA")
     if kind in OUTDOOR:
         for sx in (0, LW):
@@ -568,7 +765,14 @@ def actor_xform(c, f, n, seed):
         k = back(min(1, f / 16)); x += (-0.75 if c["enter"] == "left" else 0.75) * (1 - k)
     return x, y, ang, sx, sy
 
+MFONT = next(iter(glob.glob("/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[[]wght[]].ttf")), None)
 def font(sz): return ImageFont.truetype(FONT, sz)
+def capfont(sz):
+    if STYLE != "people" or not MFONT: return font(sz)
+    f_ = ImageFont.truetype(MFONT, sz)
+    try: f_.set_variation_by_axes([800])
+    except Exception: pass
+    return f_
 
 def caption_chunks(text, dur):
     words = text.replace("—", " ").split()
@@ -588,21 +792,21 @@ _capcache = {}
 def caption_img(words, hi):
     key = (tuple(words), tuple(hi))
     if key in _capcache: return _capcache[key]
-    up = [w_.upper().strip('"“”') for w_ in words]
+    up = [(w_.lower() if STYLE == "people" else w_.upper()).strip('"“”') for w_ in words]
     clean = [w_.strip('.,!?;:"“”').lower() for w_ in words]
     if not hi:
         best = max(range(len(clean)), key=lambda i: len(clean[i]))
         hi = [clean[best]] if len(clean[best]) >= 4 else []
-    sz = 104
+    sz = {"people": 76, "blocky": 98}.get(STYLE, 104)
     while True:
-        ft = font(sz); sp = ft.getlength(" ")
+        ft = capfont(sz); sp = ft.getlength(" ")
         total = sum(ft.getlength(u) for u in up) + sp * (len(up) - 1)
         if total < W - 140 or sz < 60: break
         sz -= 6
     im = Image.new("RGBA", (int(total + 60), int(sz * 1.6)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     x = 30
     for u, c in zip(up, clean):
-        col = (255, 215, 50) if c in hi else (255, 255, 255)
+        col = ((120, 230, 90) if STYLE == "blocky" else (255, 215, 50)) if c in hi else (255, 255, 255)
         d.text((x + 6, 18), u, font=ft, fill=(0, 0, 0, 150), stroke_width=12, stroke_fill=(0, 0, 0, 150))
         d.text((x, 12), u, font=ft, fill=col, stroke_width=11, stroke_fill=INK)
         x += ft.getlength(u) + sp
@@ -613,8 +817,11 @@ def vignette():
     yy, xx = np.mgrid[0:H, 0:W]
     r = np.sqrt(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .7)) ** 2)
     a = (np.clip(r - .55, 0, 1) * 330).clip(0, 150).astype(np.uint8)
-    im = Image.new("RGBA", (W, H), (20, 10, 35, 0)); im.putalpha(Image.fromarray(a)); return im
+    col = {"people": (40, 20, 10), "blocky": (10, 15, 30)}.get(STYLE, (20, 10, 35))
+    if STYLE in ("people", "blocky"): a = (a * .6).astype(np.uint8)
+    im = Image.new("RGBA", (W, H), col + (0,)); im.putalpha(Image.fromarray(a)); return im
 
+WARM = Image.new("RGBA", (W, H), (255, 160, 70, 22))
 def render_shot(shot, n, layers, out, seed, title, captions):
     sky, stage, fgl, vig = layers
     tmp = out[:-4] + ".part.mp4"
@@ -640,7 +847,7 @@ def render_shot(shot, n, layers, out, seed, title, captions):
         sbox, vpx = view_box(pan, zoom, 1.0)
         st = stage.copy(); d = ImageDraw.Draw(st, "RGBA")
         g = GY(kind)
-        if kind not in OUTDOOR:
+        if kind not in OUTDOOR and kind not in PBG:
             floor_c = (0, 0, 0, 45)
             for i in range(-14, 15):
                 d.line([(vpx + i * 210, LH), (vpx + i * 210 * .32, g)], fill=floor_c, width=5)
@@ -680,6 +887,7 @@ def render_shot(shot, n, layers, out, seed, title, captions):
         frame.alpha_composite(st.resize((W, H), Image.BILINEAR, box=sbox))
         frame.alpha_composite(fgl.resize((W, H), Image.BILINEAR, box=view_box(pan, zoom, 1.6, .2)[0]))
         frame.alpha_composite(vig)
+        if STYLE == "people": frame.alpha_composite(WARM)
         fd = ImageDraw.Draw(frame, "RGBA")
         if "zzz" in fx:
             for j in range(3):
@@ -708,7 +916,7 @@ def render_shot(shot, n, layers, out, seed, title, captions):
             ci, cs, ws = cur; ci_im = caption_img(ws, hi)
             sc = .55 + .45 * back((t - cs) * FPS / 5)
             cw_, ch_ = max(2, int(ci_im.width * sc)), max(2, int(ci_im.height * sc))
-            frame.alpha_composite(ci_im.resize((cw_, ch_), Image.BILINEAR), (int((W - cw_) / 2), int(H * .31 - ch_ / 2)))
+            frame.alpha_composite(ci_im.resize((cw_, ch_), Image.BILINEAR), (int((W - cw_) / 2), int(H * {"people": .70, "blocky": .73}.get(STYLE, .31) - ch_ / 2)))
         rgb = frame.convert("RGB")
         if f < 3 and seed: rgb = Image.blend(Image.new("RGB", (W, H), (20, 14, 30)), rgb, (f + 1) / 4)
         p.stdin.write(rgb.tobytes())
@@ -779,13 +987,18 @@ def split_shots(path, total, texts):
 def render_one(args):
     i, s, dur, wd, title = args
     seed = sum(map(ord, s["bg"])) % 97 + 3
-    layers = (sky_layer(s["bg"], seed), stage_layer(s["bg"], seed), fg_layer(s["bg"], seed), vignette())
+    sky, stg = sky_layer(s["bg"], seed), stage_layer(s["bg"], seed)
+    if STYLE == "people":   # depth of field: soft, painterly background
+        sky = sky.filter(ImageFilter.GaussianBlur(5)); stg = stg.filter(ImageFilter.GaussianBlur(2.2))
+    layers = (sky, stg, fg_layer(s["bg"], seed), vignette())
     fp = f"{wd}/s{i:02d}.mp4"
     render_shot(s, int(round(dur * FPS)), layers, fp, i * 31, title, caption_chunks(s["text"], dur))
     return fp
 
 def main():
+    global STYLE
     story = json.load(open(sys.argv[1])); out = sys.argv[2]; adir = sys.argv[3]
+    STYLE = story.get("style", "classic")
     wd = os.path.splitext(out)[0] + "_work"; os.makedirs(wd, exist_ok=True)
     durs, wavs = [], []
     single = sorted(glob.glob(f"{adir}/voice.*"))
