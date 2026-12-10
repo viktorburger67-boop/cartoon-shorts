@@ -1335,6 +1335,11 @@ def main():
            f'silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=150|150,apad=pad_dur=0.8" -ar 44100 -ac 1 "{pth}"')
         with wave.open(pth) as w_: total = w_.getnframes() / w_.getframerate()
         durs = split_shots(pth, total, [s["text"] for s in story["shots"]]); wavs = [pth]
+    elif not glob.glob(f"{adir}/a00.*"):   # no narration: music + captions only, timed for reading
+        for i, s in enumerate(story["shots"]):
+            dur = float(s.get("dur", 1.4 + 0.36 * len(s["text"].split())))
+            pth = f"{wd}/v{i:02d}.final.wav"; wav_write(pth, np.zeros(int(dur * 44100))); durs.append(dur); wavs.append(pth)
+        total = sum(durs)
     else:
         for i, s in enumerate(story["shots"]):
             src = sorted(glob.glob(f"{adir}/a{i:02d}.*"))[0]
