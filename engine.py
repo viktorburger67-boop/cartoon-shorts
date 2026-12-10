@@ -105,7 +105,10 @@ def draw_kid(spec, kind, blink, arms):
         for sx in (-1, 1): E(d, [cx + sx * 40 - 30, 400, cx + sx * 40 + 30, 460], spec["skin"], 8)
     return down(im)
 
-STICKS = {"stick": dict(acc=(235, 70, 70), hat=False), "stick2": dict(acc=(70, 150, 245), hat=True)}
+STICKS = {"stick": dict(acc=(235, 70, 70), hat=False), "stick2": dict(acc=(70, 150, 245), hat=True),
+          "stick3": dict(acc=(80, 190, 110), hat=False), "stick4": dict(acc=(250, 190, 50), hat=True),
+          "stick5": dict(acc=(160, 100, 220), hat=False), "stick6": dict(acc=(250, 130, 60), hat=True),
+          "stick7": dict(acc=(60, 190, 200), hat=True), "stick8": dict(acc=(240, 120, 180), hat=False)}
 
 def draw_stick(spec, kind, blink, arms):
     im, d = canvas(600, 900); cx = 300; neck, hip = 470, 690
