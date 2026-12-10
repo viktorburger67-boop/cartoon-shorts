@@ -1,0 +1,322 @@
+{
+"title": "THE LOUDEST\nKID IN TOWN",
+"style": "blocky",
+"shots": [
+{
+"text": "In this town, everybody whispers. At school, at the shop, all the time.",
+"bg": "town",
+"cam": "push",
+"hi": [
+"whispers"
+],
+"crowd": {
+"n": 6,
+"act": "idle",
+"face": "sleepy",
+"who": [
+"block",
+"block3",
+"block5",
+"block6",
+"stick",
+"stick2"
+]
+},
+"cast": []
+},
+{
+"text": "Except me. I'm Bix, and I'm LOUD.",
+"bg": "town",
+"cam": "still",
+"fx": [
+"shake"
+],
+"hi": [
+"loud"
+],
+"cast": [
+{
+"who": "block2",
+"x": 0.5,
+"face": "laugh",
+"act": "jump",
+"size": 1.3
+}
+]
+},
+{
+"text": "Everyone tells me shh. About forty times a day. Even the mailman.",
+"bg": "town",
+"cam": "left",
+"hi": [
+"shh"
+],
+"cast": [
+{
+"who": "block5",
+"x": 0.28,
+"face": "idle",
+"act": "point"
+},
+{
+"who": "block2",
+"x": 0.55,
+"z": 0.1,
+"face": "sleepy",
+"act": "idle"
+},
+{
+"who": "block4",
+"x": 0.8,
+"z": 0.2,
+"face": "idle",
+"act": "point"
+}
+]
+},
+{
+"text": "Then, at the town picnic, a robot rolled down the hill. Beep beep!",
+"bg": "park",
+"cam": "right",
+"fx": [
+"shake"
+],
+"hi": [
+"beep beep"
+],
+"cast": [
+{
+"who": "robot",
+"x": 0.15,
+"to": 0.6,
+"z": 0.2,
+"face": "surprised",
+"act": "run"
+},
+{
+"who": "block",
+"x": 0.78,
+"face": "scared",
+"act": "shiver"
+}
+]
+},
+{
+"text": "Its brakes were broken. And it was heading straight for the pie table.",
+"bg": "park",
+"cam": "push",
+"hi": [
+"pie table"
+],
+"cast": [
+{
+"who": "robot",
+"x": 0.3,
+"to": 0.55,
+"face": "scared",
+"act": "run"
+},
+{
+"who": "block5",
+"x": 0.78,
+"z": 0.1,
+"face": "scared",
+"act": "shiver"
+}
+]
+},
+{
+"text": "Everybody whispered, \"Stop.\" The robot didn't hear a thing.",
+"bg": "park",
+"cam": "orbit",
+"hi": [
+"stop"
+],
+"crowd": {
+"n": 5,
+"act": "idle",
+"face": "scared",
+"who": [
+"block",
+"block3",
+"block5",
+"block6",
+"stick2"
+]
+},
+"cast": [
+{
+"who": "robot",
+"x": 0.5,
+"z": 0.3,
+"face": "surprised",
+"act": "bounce",
+"size": 0.9
+}
+]
+},
+{
+"text": "So I stood on a bench and took the biggest breath of my life.",
+"bg": "park",
+"cam": "push",
+"hi": [
+"breath"
+],
+"cast": [
+{
+"who": "block2",
+"x": 0.5,
+"face": "surprised",
+"act": "idle",
+"size": 1.3
+}
+]
+},
+{
+"text": "STOOOOP!",
+"bg": "park",
+"cam": "still",
+"fx": [
+"shake"
+],
+"hi": [
+"stoooop"
+],
+"cast": [
+{
+"who": "block2",
+"x": 0.5,
+"face": "laugh",
+"act": "point",
+"size": 1.4
+}
+]
+},
+{
+"text": "The robot froze. One inch from the blueberry pie.",
+"bg": "park",
+"cam": "pull",
+"fx": [
+"sparkle"
+],
+"hi": [
+"froze"
+],
+"cast": [
+{
+"who": "robot",
+"x": 0.45,
+"face": "surprised",
+"act": "idle"
+},
+{
+"who": "block2",
+"x": 0.78,
+"z": 0.1,
+"face": "happy",
+"act": "idle"
+}
+]
+},
+{
+"text": "Everybody stared at me. Total silence. I thought I was in trouble.",
+"bg": "park",
+"cam": "left",
+"hi": [
+"silence"
+],
+"crowd": {
+"n": 6,
+"act": "idle",
+"face": "surprised",
+"who": [
+"block",
+"block3",
+"block4",
+"block5",
+"block6",
+"stick"
+]
+},
+"cast": []
+},
+{
+"text": "Then Cubby whispered, \"Can you do that again?\"",
+"bg": "park",
+"cam": "right",
+"hi": [
+"again"
+],
+"cast": [
+{
+"who": "block",
+"x": 0.3,
+"face": "happy",
+"act": "wave"
+},
+{
+"who": "block2",
+"x": 0.7,
+"z": 0.1,
+"face": "surprised",
+"act": "idle"
+}
+]
+},
+{
+"text": "Now every Friday is Loud Day. Everybody shouts and dances.",
+"bg": "town",
+"cam": "orbit",
+"fx": [
+"hearts"
+],
+"hi": [
+"loud day"
+],
+"crowd": {
+"n": 8,
+"act": "dance",
+"face": "laugh",
+"who": [
+"block",
+"block2",
+"block3",
+"block4",
+"block5",
+"block6",
+"stick",
+"stick2"
+]
+},
+"cast": []
+},
+{
+"text": "And me? I finally learned to whisper. Somebody had to.",
+"bg": "town",
+"cam": "pull",
+"fx": [
+"zzz"
+],
+"hi": [
+"whisper"
+],
+"cast": [
+{
+"who": "block2",
+"x": 0.5,
+"face": "idle",
+"act": "idle",
+"size": 1.3
+},
+{
+"who": "robot",
+"x": 0.8,
+"z": 0.3,
+"face": "happy",
+"act": "wave",
+"size": 0.8
+}
+]
+}
+]
+}
