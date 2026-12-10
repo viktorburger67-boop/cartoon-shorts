@@ -418,6 +418,13 @@ TOONS = {
     "gramps": dict(hair="bald", hc=(225, 225, 230), top=(150, 105, 70), legs=(80, 80, 90), glasses=True, stache=(230, 230, 235), cardigan=True),
     "boss":  dict(hair="side", hc=(35, 30, 35), top=(60, 65, 85), legs=(50, 55, 70), tie=(200, 50, 60), suit=True),
     "nia":   dict(hair="puffs", hc=(40, 28, 30), top=(70, 190, 180), legs=(120, 70, 150), kid=True),
+    # cat people (original): fur color, stripes, outfit
+    "tango":   dict(hair="none", hc=(0, 0, 0), fur=(240, 150, 60), stripe=(200, 105, 35), top=(120, 110, 95), legs=(90, 80, 70), patch=True),
+    "duchess": dict(hair="none", hc=(0, 0, 0), fur=(250, 248, 244), top=(240, 140, 180), legs=(240, 140, 180), bow=(230, 70, 120), pearls=True),
+    "baron":   dict(hair="none", hc=(0, 0, 0), fur=(150, 150, 160), stripe=(110, 110, 120), top=(50, 55, 75), legs=(45, 50, 65), tie=(200, 170, 60), suit=True),
+    "mochi":   dict(hair="none", hc=(0, 0, 0), fur=(70, 62, 66), top=(250, 250, 250), legs=(80, 80, 90), apron=(250, 250, 250)),
+    "kit":     dict(hair="none", hc=(0, 0, 0), fur=(245, 170, 90), stripe=(210, 120, 50), top=(90, 170, 230), legs=(60, 70, 100), kid=True),
+    "nana":    dict(hair="none", hc=(0, 0, 0), fur=(245, 240, 230), spots=(60, 50, 50), spots2=(230, 140, 60), top=(160, 120, 190), legs=(120, 90, 150), glasses=True, cardigan=True),
 }
 TBLACK = (24, 20, 26)
 
@@ -436,7 +443,7 @@ def tface(d, cx, cy, kind, blink, spec):
             d.ellipse([(px - pr) * S, (py - pr) * S, (px + pr) * S, (py + pr) * S], fill=TBLACK)
             d.ellipse([(px + 2) * S, (py - pr * .8) * S, (px + 8) * S, (py - pr * .2) * S], fill=(255, 255, 255))
             if kind == "angry":   # heavy upper lid
-                d.chord([(x - er_x) * S, (cy - er_y) * S, (x + er_x) * S, (cy - er_y * .1) * S], 180, 360, fill=HEADC, outline=INK, width=7 * S)
+                d.chord([(x - er_x) * S, (cy - er_y) * S, (x + er_x) * S, (cy - er_y * .1) * S], 180, 360, fill=spec.get("fur", HEADC), outline=INK, width=7 * S)
         # eyebrows
         bh = cy - er_y - 22
         if kind == "angry": L(d, [(x - 34 * sx, bh + 18), (x + 30 * sx, bh - 10)], TBLACK, 14)
@@ -518,8 +525,16 @@ def draw_toon(spec, kind, blink, arms, step=0):
     Y = lambda y: 900 - (900 - y) * k
     top, legs = spec["top"], spec["legs"]
     hip, foot = Y(700), Y(862)
+    fur = spec.get("fur")
+    if fur:   # tail behind the body
+        L(d, [(cx + 80, Y(700)), (cx + 190, Y(735)), (cx + 262, Y(690)), (cx + 270, Y(610))], INK, 52)
+        L(d, [(cx + 80, Y(700)), (cx + 190, Y(735)), (cx + 262, Y(690)), (cx + 270, Y(610))], fur, 36)
     for sx in (-1, 1):   # legs
         lx = cx + sx * 44
+        if fur:
+            R(d, [lx - 40, Y(680), lx + 38, foot - 8], legs, 18, 8)
+            E(d, [lx + sx * 10 - 46, foot - 30, lx + sx * 10 + 46, foot + 16], fur, 7)
+            continue
         if kid:
             R(d, [lx - 40, Y(680), lx + 40, Y(760)], legs, 16, 8)
             LIMB(d, (lx, Y(750)), (lx + sx * 6, foot - 10), TBLACK, 4)
@@ -532,6 +547,10 @@ def draw_toon(spec, kind, blink, arms, step=0):
         hx, hy = (cx + sx * 150, Y(700)) if arms == "down" else (cx + sx * (150 + (ex > 0) * 40), Y(560 + ey))
         if arms == "cover": hx, hy = cx + sx * 70, Y(330)
         if arms == "point" and sx > 0: hx, hy = cx + 250, Y(470)
+        if fur:
+            LIMB(d, shp, (hx, hy), fur, 26); E(d, [hx - 32, hy - 32, hx + 32, hy + 32], fur, 7)
+            if arms == "point" and sx > 0: L(d, [(hx + 10, hy - 4), (hx + 58, hy - 12)], INK, 30); L(d, [(hx + 10, hy - 4), (hx + 58, hy - 12)], fur, 16)
+            continue
         LIMB(d, shp, (hx, hy), TBLACK, 6)
         E(d, [hx - 30, hy - 30, hx + 30, hy + 30], TBLACK, 4)
         if arms == "point" and sx > 0:
@@ -553,10 +572,42 @@ def draw_toon(spec, kind, blink, arms, step=0):
         for sx in (-1, 1): L(d, [(cx + sx * 26, Y(500)), (cx + sx * 30, Y(580))], (245, 245, 245), 6)
     # head
     hcx, hcy, hr = cx, Y(285), 200 * (0.95 if kid else 1.0)
+    if spec.get("patch"):
+        R(d, [cx + 30, Y(600), cx + 90, Y(660)], (170, 140, 100), 6, 5)
+        for k_ in range(3): L(d, [(cx + 36 + k_ * 20, Y(604)), (cx + 40 + k_ * 20, Y(656))], (90, 70, 50), 3)
+    if spec.get("apron"):
+        R(d, [cx - 80, Y(520), cx + 80, Y(712)], spec["apron"], 20, 7)
+    if spec.get("pearls"):
+        for k_ in range(-4, 5): E(d, [cx + k_ * 22 - 11, Y(488) + abs(k_) * -3 + 14 - 11, cx + k_ * 22 + 11, Y(488) + abs(k_) * -3 + 14 + 11], (250, 250, 255), 4)
     toon_hair_back(d, hcx, hcy, hr, spec)
-    E(d, [hcx - hr, hcy - hr, hcx + hr, hcy + hr], HEADC, 10)
+    if fur:
+        for sx in (-1, 1):   # ears
+            P(d, [(hcx + sx * hr * .25, hcy - hr * .92), (hcx + sx * hr * .95, hcy - hr * 1.25), (hcx + sx * hr * .9, hcy - hr * .35)], fur, 10)
+            P(d, [(hcx + sx * hr * .38, hcy - hr * .86), (hcx + sx * hr * .82, hcy - hr * 1.08), (hcx + sx * hr * .8, hcy - hr * .5)], (250, 170, 180), 0)
+    E(d, [hcx - hr, hcy - hr, hcx + hr, hcy + hr], fur or HEADC, 10)
+    if fur:
+        if spec.get("stripe"):
+            for k_ in (-1, 0, 1): P(d, [(hcx + k_ * 44 - 16, hcy - hr + 6), (hcx + k_ * 44 + 16, hcy - hr + 6), (hcx + k_ * 40, hcy - hr * .55)], spec["stripe"], 0)
+            for sx in (-1, 1):
+                for k_ in (0, 1): P(d, [(hcx + sx * (hr - 4), hcy + k_ * 44 - 14), (hcx + sx * (hr - 4), hcy + k_ * 44 + 14), (hcx + sx * (hr * .7), hcy + k_ * 44)], spec["stripe"], 0)
+        if spec.get("spots"):
+            d.ellipse([(hcx - hr * .85) * S, (hcy - hr * .8) * S, (hcx - hr * .2) * S, (hcy - hr * .15) * S], fill=spec["spots"])
+            d.ellipse([(hcx + hr * .3) * S, (hcy - hr * .9) * S, (hcx + hr * .85) * S, (hcy - hr * .3) * S], fill=spec["spots2"])
+        E(d, [hcx - hr, hcy - hr, hcx + hr, hcy + hr], None, 10)
+        mz = (255, 250, 245)
+        for sx in (-1, 1): E(d, [hcx + sx * 40 - 62, hcy + 90, hcx + sx * 40 + 62, hcy + 180], mz, 0)
+        P(d, [(hcx - 20, hcy + 72), (hcx + 20, hcy + 72), (hcx, hcy + 92)], (240, 120, 140), 5)
+    else:
+        pass
     toon_hair_front(d, hcx, hcy, hr, spec)
-    tface(d, hcx, hcy + 30, kind, blink, spec)
+    tface(d, hcx, hcy + 30 if not fur else hcy + 10, kind, blink, spec)
+    if fur:
+        for sx in (-1, 1):
+            for k_ in (-1, 0, 1): L(d, [(hcx + sx * 95, hcy + 120 + k_ * 16), (hcx + sx * 210, hcy + 108 + k_ * 34)], INK, 4)
+    if spec.get("bow"):
+        P(d, [(hcx - hr * .55, hcy - hr * .8), (hcx - hr * .95, hcy - hr * 1.05), (hcx - hr * .95, hcy - hr * .5)], spec["bow"], 7)
+        P(d, [(hcx - hr * .55, hcy - hr * .8), (hcx - hr * .15, hcy - hr * 1.05), (hcx - hr * .15, hcy - hr * .5)], spec["bow"], 7)
+        E(d, [hcx - hr * .62, hcy - hr * .87, hcx - hr * .48, hcy - hr * .73], shade1(spec["bow"], .8), 5)
     if kind in ("happy", "laugh") and not spec.get("stache"):
         for sx in (-1, 1): d.ellipse([(hcx + sx * 112 - 26) * S, (hcy + 70) * S, (hcx + sx * 112 + 26) * S, (hcy + 92) * S], fill=(255, 150, 150, 150))
     return down(im)
