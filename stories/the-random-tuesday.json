@@ -1,0 +1,327 @@
+{
+"title": "THE RANDOM\nTUESDAY",
+"speed": 1.05,
+"shots": [
+{
+"text": "In this town, everybody starts their new life on January first.",
+"bg": "living",
+"frame": "wide",
+"zoom": "punch",
+"label": "Dad bet $10 I'd quit",
+"cast": [
+{
+"who": "dad",
+"face": "laugh",
+"pose": "cheer",
+"talk": true
+},
+{
+"who": "mom",
+"face": "happy",
+"pose": "cheer",
+"flip": true
+}
+]
+},
+{
+"text": "Except me. I started on a random Tuesday. In March.",
+"bg": "living",
+"frame": "close",
+"label": "Dad bet $10 I'd quit",
+"cast": [
+{
+"who": "max",
+"face": "smug",
+"talk": true
+}
+]
+},
+{
+"text": "Dad laughed. \"Nobody starts in March. Ten bucks says you quit in a week.\"",
+"bg": "living",
+"frame": "medium",
+"zoom": "punch",
+"bubble": {
+"text": "Easy money.",
+"who": 0,
+"kind": "think"
+},
+"cast": [
+{
+"who": "dad",
+"face": "laugh",
+"pose": "point",
+"talk": true
+},
+{
+"who": "max",
+"face": "idle",
+"flip": true
+}
+]
+},
+{
+"text": "My plan was tiny. Just one percent better every day.",
+"bg": "bedroom",
+"frame": "close",
+"label": "Day 1",
+"cast": [
+{
+"who": "max",
+"face": "curious",
+"pose": "think"
+}
+]
+},
+{
+"text": "One page of a book. One push-up. One new word.",
+"bg": "bedroom",
+"frame": "wide",
+"label": "Day 1",
+"bubble": {
+"text": "Easy.",
+"who": 0,
+"kind": "think"
+},
+"cast": [
+{
+"who": "max",
+"face": "happy",
+"pose": "hold"
+}
+]
+},
+{
+"text": "My friend Leo checked on me. \"That's it? That's nothing.\"",
+"bg": "hallway",
+"frame": "medium",
+"bubble": {
+"text": "Bro... ONE push-up?",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "leo",
+"face": "laugh",
+"pose": "point",
+"talk": true
+},
+{
+"who": "max",
+"face": "nervous",
+"flip": true
+}
+]
+},
+{
+"text": "And he was right. After a week, I felt exactly the same.",
+"bg": "bedroom",
+"frame": "close",
+"zoom": "out",
+"label": "Day 7",
+"cast": [
+{
+"who": "max",
+"face": "sad"
+}
+]
+},
+{
+"text": "Dad held out his hand for the ten bucks.",
+"bg": "living",
+"frame": "wide",
+"bubble": {
+"text": "Pay up, champ.",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "dad",
+"face": "smug",
+"pose": "hold"
+},
+{
+"who": "max",
+"face": "nervous",
+"flip": true
+}
+]
+},
+{
+"text": "But here's what nobody tells you about one percent.",
+"bg": "living",
+"frame": "close",
+"zoom": "punch",
+"cast": [
+{
+"who": "max",
+"face": "smug",
+"talk": true
+}
+]
+},
+{
+"text": "It doesn't add up. It multiplies.",
+"bg": "classroom",
+"frame": "medium",
+"cast": [
+{
+"who": "teach",
+"face": "surprised",
+"pose": "point",
+"talk": true
+}
+]
+},
+{
+"text": "One percent better every day for a year makes you about thirty-seven times better.",
+"bg": "classroom",
+"frame": "wide",
+"label": "1% a day = 37x a year",
+"cast": [
+{
+"who": "teach",
+"face": "happy",
+"pose": "point"
+},
+{
+"who": "max",
+"face": "surprised",
+"flip": true
+}
+]
+},
+{
+"text": "By summer, I was reading a book a week.",
+"bg": "yard",
+"frame": "wide",
+"label": "Day 120",
+"cast": [
+{
+"who": "max",
+"face": "happy",
+"pose": "hold"
+}
+]
+},
+{
+"text": "By fall, I could do fifty push-ups. Leo could do three.",
+"bg": "yard",
+"frame": "wide",
+"label": "Day 200",
+"bubble": {
+"text": "How?!",
+"who": 1,
+"kind": "say"
+},
+"cast": [
+{
+"who": "max",
+"face": "laugh",
+"pose": "cheer"
+},
+{
+"who": "leo",
+"face": "scared",
+"pose": "shrug",
+"flip": true
+}
+]
+},
+{
+"text": "Then came New Year's Eve. Everybody wrote their big list again.",
+"bg": "street_night",
+"frame": "wide",
+"label": "Dec 31",
+"bubble": {
+"text": "This year for sure!",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "dad",
+"face": "happy",
+"pose": "hold",
+"talk": true
+},
+{
+"who": "mom",
+"face": "happy",
+"pose": "cheer",
+"flip": true
+}
+]
+},
+{
+"text": "Dad looked at his list. Then he looked at me.",
+"bg": "living",
+"frame": "medium",
+"zoom": "none",
+"cast": [
+{
+"who": "dad",
+"face": "sad",
+"pose": "hold"
+},
+{
+"who": "max",
+"face": "idle",
+"flip": true
+}
+]
+},
+{
+"text": "He handed me ten bucks. \"Okay. Teach me the tiny thing.\"",
+"bg": "living",
+"frame": "close",
+"bubble": {
+"text": "Bye, ten bucks.",
+"who": 0,
+"kind": "think"
+},
+"cast": [
+{
+"who": "dad",
+"face": "content",
+"talk": true
+}
+]
+},
+{
+"text": "So now we start together. On a random Tuesday.",
+"bg": "living",
+"frame": "wide",
+"label": "Day 1 (again)",
+"cast": [
+{
+"who": "dad",
+"face": "laugh",
+"pose": "cheer"
+},
+{
+"who": "max",
+"face": "laugh",
+"pose": "cheer",
+"flip": true
+}
+]
+},
+{
+"text": "The best day to start isn't January first. It's a boring one. Like today.",
+"bg": "street",
+"frame": "close",
+"zoom": "punch",
+"cast": [
+{
+"who": "max",
+"face": "happy",
+"pose": "point",
+"talk": true
+}
+]
+}
+]
+}

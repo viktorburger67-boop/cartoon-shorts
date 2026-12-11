@@ -293,6 +293,19 @@ def caption_img(text, hl=False):
     return im
 
 
+def label_img(text):
+    f = cfont(112)
+    lines = wrap(text.upper(), f, 940)
+    lw = max(f.getlength(l) for l in lines); lh = 126
+    bw, bh = int(lw + 64), int(len(lines) * lh + 30)
+    im = Image.new("RGBA", (bw + 16, bh + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([8, 12, bw + 8, bh + 12], radius=26, fill=(0, 0, 0, 90))
+    d.rounded_rectangle([4, 4, bw + 4, bh + 4], radius=26, fill=(255, 255, 255), outline=INK, width=7)
+    for i, l in enumerate(lines):
+        d.text((4 + (bw - f.getlength(l)) / 2, 4 + 10 + i * lh), l, font=f, fill=INK)
+    return im
+
+
 def wrap(text, f, maxw):
     words, lines, cur = text.split(), [], ""
     for w_ in words:
@@ -379,6 +392,8 @@ def render_shot(args):
     bub = shot.get("bubble")
     bimg = bubble_img(bub["text"], bub.get("kind", "think")) if bub else None
     talk_idx = [k for k, c in enumerate(cast) if c.get("talk")]
+    lab = shot.get("label")
+    limg = label_img(lab) if lab else None
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                              "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
     sc = F["scale"] * SS
@@ -400,15 +415,20 @@ def render_shot(args):
             who = bub.get("who", 0); hx, hy = heads[min(who, len(heads) - 1)] if heads else (SW / 2, SH * 0.3)
             pop = min(1.0, tl / 0.14); s_ = 0.7 + 0.3 * pop
             bi = bimg.resize((max(1, int(bimg.width * s_)), max(1, int(bimg.height * s_))), Image.LANCZOS) if s_ < 1 else bimg
-            bx = int(min(max(hx - bi.width / 2, 30), SW - bi.width - 30)); by = int(max(hy - bi.height - 10, SH * 0.045))
+            bx = int(min(max(hx - bi.width / 2, 30), SW - bi.width - 30)); by = int(max(hy - bi.height - 10, SH * (0.20 if limg is not None else 0.045)))
             frame.paste(bi, (bx, by), bi)
         # camera: slow zoom
         p = tl / max(0.01, (t1 - t0))
-        z = 1.0 + 0.055 * (p if zoom == "in" else (1 - p) if zoom == "out" else 0)
+        if zoom == "punch": z = 1.14 - 0.035 * (1 - (1 - p) ** 2)
+        else: z = 1.0 + 0.055 * (p if zoom == "in" else (1 - p) if zoom == "out" else 0)
         cw, chh = SW / z, SH / z
         fx_ = shot.get("focus_x", 0.5)
         cx = min(max(fx_ * SW, cw / 2), SW - cw / 2); cy = SH / 2
         crop = frame.crop((int(cx - cw / 2), int(cy - chh / 2), int(cx + cw / 2), int(cy + chh / 2))).resize((W, H), Image.BILINEAR)
+        if limg is not None:   # top label (mute-friendly hook / time jumps / counters)
+            s_ = min(1.0, 0.6 + 0.4 * tl / 0.12)
+            li = limg if s_ >= 1 else limg.resize((max(1, int(limg.width * s_)), max(1, int(limg.height * s_))), Image.BILINEAR)
+            crop.paste(li, (int(W / 2 - li.width / 2), int(H * 0.135 - li.height / 2)), li)
         # caption
         for cw0, cw1, txt in caps:
             if cw0 <= t < cw1:
