@@ -428,7 +428,7 @@ def render_shot(args):
 def main():
     story = json.load(open(sys.argv[1])); words = json.load(open(sys.argv[2])); voice = sys.argv[3]; out = sys.argv[4]
     gap = float(story.get("gap", 0.0))
-    speed = float(story.get("speed", 1.15))             # final narration speed vs the ElevenLabs original
+    speed = float(story.get("speed", 1.10))             # final narration speed vs the ElevenLabs original
     prespeed = float(os.environ.get("PRESPEED", "1.0"))  # if voice/words were already sped up
     maxpause = float(story.get("maxpause", 0.12))        # longest silence kept anywhere (seconds)
     wd = os.path.splitext(out)[0] + "_flat"; os.makedirs(wd, exist_ok=True)
