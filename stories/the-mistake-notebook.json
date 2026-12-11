@@ -1,0 +1,298 @@
+{
+"title": "THE MISTAKE\nNOTEBOOK",
+"style": "toon",
+"shots": [
+{
+"text": "In this town, everybody hides their wrong answers.",
+"bg": "classroom",
+"cam": "push",
+"fx": [
+"shake"
+],
+"hi": [
+"wrong answers"
+],
+"cast": [
+{
+"who": "leo",
+"x": 0.25,
+"face": "scared",
+"act": "peek",
+"size": 1.2
+},
+{
+"who": "zoe",
+"x": 0.77,
+"face": "scared",
+"act": "peek",
+"size": 1.2
+}
+]
+},
+{
+"text": "Crumpled in bags, under beds, behind the sofa.",
+"bg": "living",
+"cam": "left",
+"hi": [
+"sofa"
+],
+"cast": [
+{
+"who": "leo",
+"x": 0.5,
+"face": "curious",
+"act": "peek",
+"size": 1.6
+}
+]
+},
+{
+"text": "Except me. Mia. I kept every single one.",
+"bg": "classroom",
+"cam": "push",
+"hi": [
+"every single"
+],
+"cast": [
+{
+"who": "mia",
+"x": 0.5,
+"face": "happy",
+"act": "wave",
+"size": 1.65
+}
+]
+},
+{
+"text": "I even had a notebook just for my mistakes. Leo thought I was weird.",
+"bg": "hallway",
+"cam": "right",
+"hi": [
+"weird"
+],
+"cast": [
+{
+"who": "mia",
+"x": 0.25,
+"face": "idle",
+"act": "idle",
+"size": 1.2
+},
+{
+"who": "leo",
+"x": 0.77,
+"face": "laugh",
+"act": "point",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "Every night I wrote down what I got wrong, and why.",
+"bg": "living",
+"cam": "still",
+"hi": [
+"and why"
+],
+"cast": [
+{
+"who": "mia",
+"x": 0.5,
+"face": "curious",
+"act": "idle",
+"size": 1.6
+}
+]
+},
+{
+"text": "Mom found it and gasped. \"Forty pages of mistakes?\"",
+"bg": "living",
+"cam": "push",
+"fx": [
+"shake"
+],
+"hi": [
+"forty pages"
+],
+"cast": [
+{
+"who": "mom",
+"x": 0.25,
+"face": "surprised",
+"act": "point",
+"size": 1.2
+},
+{
+"who": "mia",
+"x": 0.77,
+"face": "idle",
+"act": "idle",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "\"Forty pages of lessons,\" I said.",
+"bg": "living",
+"cam": "push",
+"hi": [
+"lessons"
+],
+"cast": [
+{
+"who": "mia",
+"x": 0.5,
+"face": "happy",
+"act": "bounce",
+"size": 1.65
+}
+]
+},
+{
+"text": "Then came the final test of the year. Our teacher looked very serious.",
+"bg": "classroom",
+"cam": "pull",
+"hi": [
+"final test"
+],
+"cast": [
+{
+"who": "teach",
+"x": 0.5,
+"face": "angry",
+"act": "point",
+"size": 1.6
+}
+]
+},
+{
+"text": "Every question was one we'd all gotten wrong before.",
+"bg": "classroom",
+"cam": "right",
+"fx": [
+"shake"
+],
+"hi": [
+"wrong before"
+],
+"cast": [
+{
+"who": "leo",
+"x": 0.25,
+"face": "scared",
+"act": "shiver",
+"size": 1.2
+},
+{
+"who": "zoe",
+"x": 0.77,
+"face": "scared",
+"act": "shiver",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "Leo panicked. Zoe panicked. I just smiled. I'd seen them all.",
+"bg": "classroom",
+"cam": "left",
+"hi": [
+"smiled"
+],
+"cast": [
+{
+"who": "leo",
+"x": 0.25,
+"face": "scared",
+"act": "shiver",
+"size": 1.2
+},
+{
+"who": "mia",
+"x": 0.77,
+"face": "happy",
+"act": "idle",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "I got a perfect score. The teacher's jaw dropped.",
+"bg": "classroom",
+"cam": "push",
+"fx": [
+"sparkle",
+"shake"
+],
+"hi": [
+"perfect"
+],
+"cast": [
+{
+"who": "teach",
+"x": 0.25,
+"face": "surprised",
+"act": "idle",
+"size": 1.2
+},
+{
+"who": "mia",
+"x": 0.77,
+"face": "laugh",
+"act": "cheer",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "Now Leo has a mistake notebook too. His is bigger than mine.",
+"bg": "hallway",
+"cam": "pull",
+"hi": [
+"bigger"
+],
+"cast": [
+{
+"who": "leo",
+"x": 0.25,
+"face": "laugh",
+"act": "bounce",
+"size": 1.2
+},
+{
+"who": "mia",
+"x": 0.77,
+"face": "laugh",
+"act": "idle",
+"size": 1.2,
+"flip": true
+}
+]
+},
+{
+"text": "Mistakes only hurt when you throw them away.",
+"bg": "hallway",
+"cam": "push",
+"fx": [
+"hearts"
+],
+"hi": [
+"throw them away"
+],
+"cast": [
+{
+"who": "mia",
+"x": 0.5,
+"face": "happy",
+"act": "wave",
+"size": 1.65
+}
+]
+}
+]
+}
