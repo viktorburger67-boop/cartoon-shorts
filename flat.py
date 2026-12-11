@@ -269,142 +269,12 @@ def grain(img, seed, amt=7):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
+import flatbg
+
+
 def bg_image(kind, seed=1):
-    rnd = random.Random(seed)
-    im = Image.new("RGB", (SW, SH), (240, 228, 205)); d = ImageDraw.Draw(im)
-    ow = 6
-    GY = int(SH * 0.80)           # floor / pavement line
+    return flatbg.bg_image(kind, seed, SW, SH)
 
-    def box(b, fill, w=ow, r=0):
-        if r: d.rounded_rectangle(b, radius=r, fill=fill, outline=INK, width=w)
-        else: d.rectangle(b, fill=fill, outline=INK, width=w)
-
-    def window(x0, y0, x1, y1, sky=(150, 205, 245), sun=True, night=False):
-        box([x0, y0, x1, y1], (250, 250, 248), 7)
-        box([x0 + 22, y0 + 22, x1 - 22, y1 - 22], (28, 36, 84) if night else sky, 5)
-        if sun:
-            r = (x1 - x0) * 0.08
-            cx, cy = x1 - 22 - r * 2.2, y0 + 22 + r * 2.2
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(250, 244, 220) if night else (250, 214, 70))
-
-    def clouds(n):
-        for i in range(n):
-            cx, cy = rnd.randint(60, SW - 60), rnd.randint(40, int(SH * 0.14))
-            for dx, dy, r in ((-50, 10, 42), (0, -10, 56), (52, 10, 42)):
-                d.ellipse([cx + dx - r, cy + dy - r, cx + dx + r, cy + dy + r], fill=(255, 255, 255))
-
-    def houses(night=False):
-        cols = [(140, 200, 150), (240, 150, 100), (130, 180, 230), (190, 150, 210), (240, 190, 120), (230, 140, 160), (150, 190, 220)]
-        x = -60
-        while x < SW:
-            bw = rnd.randint(190, 270); top = rnd.randint(int(SH * 0.22), int(SH * 0.40))
-            c = rnd.choice(cols)
-            if night: c = tuple(int(v * 0.62) for v in c)
-            box([x, top, x + bw, GY], c)
-            if rnd.random() < 0.55:   # pitched roof
-                d.polygon([(x - 10, top), (x + bw / 2, top - rnd.randint(70, 110)), (x + bw + 10, top)], fill=_darker(c, 0.8), outline=INK, width=ow)
-            wy = top + 40
-            while wy < GY - 170:
-                for wx in (x + 30, x + bw / 2 + 12):
-                    lit = (250, 222, 110) if night and rnd.random() < 0.6 else ((40, 50, 90) if night else (170, 215, 245))
-                    box([wx, wy, wx + bw / 2 - 45, wy + 70], lit, 5)
-                wy += 110
-            box([x + bw / 2 - 40, GY - 140, x + bw / 2 + 40, GY], _darker(c, 0.6), 5)
-            x += bw - 4
-
-    if kind in ("street", "town", "street_night"):
-        night = kind == "street_night"
-        if night:
-            d.rectangle([0, 0, SW, GY], fill=(26, 34, 76))
-            for _ in range(60):
-                x, y = rnd.randint(0, SW), rnd.randint(0, int(SH * 0.35)); d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(240, 240, 255))
-        else:
-            d.rectangle([0, 0, SW, GY], fill=(150, 205, 242)); clouds(4)
-        houses(night)
-        d.rectangle([0, GY, SW, SH], fill=(160, 160, 168) if not night else (90, 90, 104))
-        d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-        d.line([(0, GY + 90), (SW, GY + 90)], fill=_darker((160, 160, 168)), width=4)
-    elif kind in ("living", "house", "kitchen"):
-        d.rectangle([0, 0, SW, GY], fill=(238, 222, 196))
-        window(int(SW * 0.56), int(SH * 0.10), int(SW * 0.92), int(SH * 0.34))
-        box([int(SW * 0.10), int(SH * 0.13), int(SW * 0.36), int(SH * 0.27)], (244, 226, 210), 6)
-        if kind == "kitchen":
-            box([0, int(SH * 0.52), SW, GY], (246, 246, 246)); box([0, int(SH * 0.50), SW, int(SH * 0.53)], (200, 170, 130))
-            for x in range(0, SW, 270): box([x + 20, int(SH * 0.56), x + 250, GY - 20], (236, 236, 240), 5)
-        else:  # sofa
-            sx0, sx1, sy = int(SW * 0.02), int(SW * 0.62), int(SH * 0.56)
-            box([sx0, sy, sx1, GY - 30], (230, 170, 120), 6, 30)
-            box([sx0, sy + 120, sx1, GY - 30], (214, 150, 100), 6, 20)
-        d.rectangle([0, GY, SW, SH], fill=(214, 186, 146)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind == "classroom":
-        d.rectangle([0, 0, SW, GY], fill=(232, 222, 196))
-        box([int(SW * 0.08), int(SH * 0.07), int(SW * 0.92), int(SH * 0.36)], (48, 104, 78), 10)
-        for i in range(5):
-            y = int(SH * 0.10) + i * 70; x1 = int(SW * (0.55 + rnd.random() * 0.3))
-            d.line([(int(SW * 0.14), y), (x1, y)], fill=(225, 235, 228), width=5)
-        box([int(SW * 0.08), int(SH * 0.36), int(SW * 0.92), int(SH * 0.375)], (170, 130, 90), 5)
-        box([int(SW * -0.02), int(SH * 0.62), int(SW * 1.02), GY], (196, 150, 104), 6)
-        d.rectangle([0, GY, SW, SH], fill=(178, 136, 96)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind == "hallway":
-        d.rectangle([0, 0, SW, GY], fill=(228, 230, 222))
-        cols = [(80, 130, 210), (80, 130, 210), (230, 110, 80)]
-        x = 0
-        for i in range(8):
-            c = cols[i % 3] if i % 4 != 3 else (80, 130, 210)
-            box([x, int(SH * 0.10), x + 150, GY], c, 6)
-            for k in range(3): d.line([(x + 40, int(SH * 0.16) + k * 22), (x + 110, int(SH * 0.16) + k * 22)], fill=INK, width=4)
-            box([x + 110, int(SH * 0.42), x + 126, int(SH * 0.48)], (220, 220, 226), 4)
-            x += 150
-        d.rectangle([0, GY, SW, SH], fill=(214, 214, 206)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind in ("office", "clinic"):
-        wall = (226, 234, 238) if kind == "office" else (214, 236, 230)
-        d.rectangle([0, 0, SW, GY], fill=wall)
-        if kind == "office":
-            window(int(SW * 0.10), int(SH * 0.08), int(SW * 0.52), int(SH * 0.34), sun=False)
-            box([int(SW * 0.62), int(SH * 0.10), int(SW * 0.90), int(SH * 0.24)], (250, 250, 250), 6)
-            d.line([(int(SW * 0.66), int(SH * 0.21)), (int(SW * 0.72), int(SH * 0.17)), (int(SW * 0.78), int(SH * 0.19)), (int(SW * 0.86), int(SH * 0.12))], fill=(60, 170, 90), width=8)
-            box([-20, int(SH * 0.62), SW + 20, int(SH * 0.66)], (150, 110, 80), 6)
-        else:
-            box([int(SW * 0.10), int(SH * 0.05), int(SW * 0.34), int(SH * 0.30)], (252, 252, 252), 6)
-            f = ImageFont.truetype(CAPFONT, 70)
-            for i, t in enumerate(("E", "FP", "TOZ")):
-                tw = d.textlength(t, font=f) * (1 - i * 0.25)
-                d.text((int(SW * 0.22) - tw / 2, int(SH * 0.07) + i * 90), t, font=ImageFont.truetype(CAPFONT, int(70 * (1 - i * 0.25))), fill=INK)
-            box([int(SW * 0.64), int(SH * 0.14), int(SW * 0.90), int(SH * 0.62)], (180, 186, 194), 6)
-            box([int(SW * 0.67), int(SH * 0.17), int(SW * 0.87), int(SH * 0.27)], (40, 60, 70), 5)
-            d.line([(int(SW * 0.69), int(SH * 0.22)), (int(SW * 0.74), int(SH * 0.22)), (int(SW * 0.76), int(SH * 0.19)), (int(SW * 0.78), int(SH * 0.25)), (int(SW * 0.80), int(SH * 0.22)), (int(SW * 0.85), int(SH * 0.22))], fill=(90, 230, 130), width=6)
-        d.rectangle([0, GY, SW, SH], fill=(170, 200, 196) if kind == "clinic" else (186, 186, 196)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind in ("shop",):
-        d.rectangle([0, 0, SW, GY], fill=(236, 220, 190))
-        for row in range(4):
-            y = int(SH * 0.08) + row * 230
-            box([-10, y + 170, SW + 10, y + 190], (170, 120, 80), 5)
-            x = 10
-            while x < SW - 40:
-                bw = rnd.randint(50, 90); bh = rnd.randint(90, 160)
-                box([x, y + 170 - bh, x + bw, y + 170], rnd.choice([(230, 90, 80), (90, 160, 220), (250, 200, 80), (120, 190, 120), (240, 240, 240)]), 4, 8)
-                x += bw + 14
-        box([-20, int(SH * 0.62), SW + 20, GY], (190, 140, 96), 6)
-        d.rectangle([0, GY, SW, SH], fill=(200, 170, 130)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind in ("yard", "park"):
-        d.rectangle([0, 0, SW, GY], fill=(150, 205, 242)); clouds(4)
-        tx = int(SW * 0.78)
-        box([tx - 40, int(SH * 0.30), tx + 40, GY], (140, 96, 60), 6)
-        for dx, dy, r in ((-120, -10, 150), (110, 0, 150), (0, -120, 170)):
-            d.ellipse([tx + dx - r, int(SH * 0.28) + dy - r, tx + dx + r, int(SH * 0.28) + dy + r], fill=(110, 180, 90), outline=INK, width=ow)
-        for x in range(-20, SW, 90):
-            box([x, int(SH * 0.56), x + 70, GY], (236, 214, 170), 5)
-        box([-10, int(SH * 0.60), SW + 10, int(SH * 0.62)], (210, 186, 140), 5)
-        d.rectangle([0, GY, SW, SH], fill=(130, 196, 100)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    elif kind == "ship":
-        d.rectangle([0, 0, SW, int(SH * 0.55)], fill=(150, 205, 242)); clouds(4)
-        d.rectangle([0, int(SH * 0.55), SW, GY], fill=(60, 130, 200))
-        box([-10, int(SH * 0.62), SW + 10, int(SH * 0.66)], (250, 250, 250), 6)
-        for x in range(0, SW, 120): box([x, int(SH * 0.66), x + 16, GY], (250, 250, 250), 4)
-        d.rectangle([0, GY, SW, SH], fill=(196, 150, 100)); d.line([(0, GY), (SW, GY)], fill=INK, width=ow)
-    else:
-        return bg_image("living", seed)
-    return grain(im, seed)
 
 # ---------------------------------------------------------------- captions and bubbles
 _FC = {}
@@ -558,15 +428,64 @@ def render_shot(args):
 def main():
     story = json.load(open(sys.argv[1])); words = json.load(open(sys.argv[2])); voice = sys.argv[3]; out = sys.argv[4]
     gap = float(story.get("gap", 0.0))
+    speed = float(story.get("speed", 1.15))             # final narration speed vs the ElevenLabs original
+    prespeed = float(os.environ.get("PRESPEED", "1.0"))  # if voice/words were already sped up
+    maxpause = float(story.get("maxpause", 0.12))        # longest silence kept anywhere (seconds)
     wd = os.path.splitext(out)[0] + "_flat"; os.makedirs(wd, exist_ok=True)
     shots = story["shots"]
     counts = [len(s["text"].split()) for s in shots]
     assert sum(counts) == len(words), f"word count mismatch: story {sum(counts)} vs words {len(words)}"
-    # shot boundaries in the source audio
+    # 1) speed: atempo (pitch kept), word times scaled
+    tempo = speed / prespeed
+    raw = f"{wd}/voice_raw.wav"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", voice, "-af", f"atempo={tempo:.5f}", "-ar", "44100", "-ac", "1", raw], check=True)
+    words = [dict(w_, start=w_["start"] / tempo, end=w_["end"] / tempo) for w_ in words]
+    # 2) shorten every pause to at most `maxpause`
+    with wave.open(raw) as wf: sr = wf.getframerate(); x = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32)
+    hop = int(sr * 0.01)
+    rms = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2)) for i in range(0, len(x) - hop, hop)]) / 32768
+    silent = rms < 10 ** (-40 / 20)
+    cuts_ = []   # (start_s, end_s) to remove
+    i = 0
+    while i < len(silent):
+        if silent[i]:
+            j = i
+            while j < len(silent) and silent[j]: j += 1
+            a_, b_ = i * 0.01, j * 0.01
+            keep = maxpause if i > 0 else 0.05
+            if j >= len(silent): keep = 0.05
+            if b_ - a_ > keep:
+                ra = a_ + (keep / 2 if i > 0 else 0); rb = b_ - (keep / 2 if j < len(silent) else 0)
+                if i == 0: rb = b_ - keep
+                if j >= len(silent): ra = a_ + keep
+                if rb > ra: cuts_.append((ra, rb))
+            i = j
+        else: i += 1
+    parts, last = [], 0
+    fade = int(sr * 0.004)
+    for ra, rb in cuts_:
+        seg = x[last:int(ra * sr)].copy()
+        if len(seg) > 2 * fade: seg[:fade] *= np.linspace(0, 1, fade); seg[-fade:] *= np.linspace(1, 0, fade)
+        parts.append(seg); last = int(rb * sr)
+    parts.append(x[last:])
+    y = np.concatenate(parts)
+
+    def tmap(t):
+        r = 0.0
+        for ra, rb in cuts_:
+            if t >= rb: r += rb - ra
+            elif t > ra: r += t - ra
+        return t - r
+    words = [dict(w_, start=tmap(w_["start"]), end=max(tmap(w_["end"]), tmap(w_["start"]) + 0.05)) for w_ in words]
+    voice = f"{wd}/voice_tight.wav"
+    with wave.open(voice, "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes(np.clip(y, -32768, 32767).astype(np.int16).tobytes())
+    print(f"speed {speed}x, pauses <= {maxpause}s: {len(x) / sr:.1f}s -> {len(y) / sr:.1f}s", flush=True)
+    # shot boundaries in the tightened audio
     idx = np.cumsum([0] + counts)
     cuts = [0.0] + [(words[idx[k] - 1]["end"] + words[idx[k]]["start"]) / 2 for k in range(1, len(shots))]
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice], capture_output=True, text=True).stdout)
-    cuts.append(dur + 0.6)
+    dur = len(y) / sr
+    cuts.append(dur + 0.5)
     # rebuild audio with optional pauses between shots; shift word times
     segs, shift, nwords = [], 0.0, []
     for k in range(len(shots)):
@@ -599,7 +518,7 @@ def main():
     open(f"{wd}/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
     open(f"{wd}/alist.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in segs))
     subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/list.txt" -c copy "{wd}/video.mp4"', shell=True, check=True)
-    subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/alist.txt" -af "apad=pad_dur=1,loudnorm=I=-14:TP=-1.5" -ar 44100 -c:a aac -b:a 192k "{wd}/voice.m4a"', shell=True, check=True)
+    subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/alist.txt" -af "apad=pad_dur=0.6,loudnorm=I=-14:TP=-1.5" -ar 44100 -c:a aac -b:a 192k "{wd}/voice.m4a"', shell=True, check=True)
     subprocess.run(f'ffmpeg -loglevel error -y -i "{wd}/video.mp4" -i "{wd}/voice.m4a" -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart "{out}"', shell=True, check=True)
     print("done", out, flush=True)
 
