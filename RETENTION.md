@@ -43,5 +43,21 @@ bubble in frame and above the caption band. Pick a move per shot with "cam" (til
 pan_right, push, push_face, pull, crane, whip_left, whip_right, punch, drift) or leave it out and flat.py picks
 a varied one automatically. Use whips on surprises, tilt_down on new locations, push_face on emotional lines.
 
+## Living world (user's reference video, Dec 11 - copy the techniques, never the story)
+Notes from the reference (a ~60 s stick-figure story Short with a moving camera):
+- A new picture about every 1.5-2.5 s, often several shots inside one sentence; quick cross-dissolves when the
+  place changes (flat.py does that automatically when "bg" changes).
+- The camera never stops: crane up from a group to a wide view, track people walking ("cam": "follow"),
+  tilt down onto an object, push in on the speaker, whip to a reaction.
+- The world is busy: several characters per scene doing DIFFERENT things - marching, running, one falls over,
+  one sleeps ("Zzz"), one dances, one crawls - plus background extras ("crowd") at different depths.
+- Random animals wander through (pig, chicken, dog, cat, crow, duck, cow, sheep); flat.py adds one at random in
+  many outdoor/home shots, or set "animals" yourself and make them part of the joke.
+- Story props on screen: signs with short text ("FREE POTATOES | BY ORDER OF THE KING"), fences, sacks,
+  crates, market tables, bushes, a cake, a trophy. Signs are great mute-friendly jokes.
+- Wide "establishing" shots of the place (even with tiny or no characters) between dialogue shots.
+- Narration speed: about 3.4-3.7 words per second with almost no pauses. Our 1.05x + 0.12 s pauses gives
+  ~3.45 words/s, which matches - keep it.
+
 Sources: virlo.ai trend tracker ("In This Town Everybody Goes Out Partying... Except", Dec 2026),
 clippie.ai format guide, dev.to "Hook Engineering: the first 3 seconds" (2026).

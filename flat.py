@@ -61,7 +61,7 @@ TOPY = HEADY - R               # top of head
 def _darker(c, k=0.78): return tuple(int(v * k) for v in c[:3])
 
 
-def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0, flip=False):
+def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0, flip=False, step=0):
     """Return an RGBA sprite and the (x, y) of the feet inside it."""
     sp = CAST.get(who, CAST["max"])
     s = scale * K
@@ -81,13 +81,16 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
         for p in (pp[0], pp[-1]):
             r = wd * s / 2; d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=col)
 
-    # ---- legs
+    # ---- legs (step 1/2 = walking stride, facing right)
     for sx in (-1, 1):
+        fwd = 0 if not step else (44 if (sx < 0) == (step == 1) else -34)
+        lift = 0 if not step else (-10 if fwd > 0 else 0)
+        hx_, fx_ = sx * 44, (sx * 30 + fwd) if step else sx * 46
         if sp.get("pants"):
-            d.rounded_rectangle([P(sx * 46 - 24, -LEG - 10), P(sx * 46 + 24, -20)], radius=int(10 * s), fill=sp["pants"], outline=INK, width=w)
+            line([(hx_, -LEG - 4), (fx_, -22 + lift)], col=INK, wd=50); line([(hx_, -LEG - 4), (fx_, -22 + lift)], col=sp["pants"], wd=38)
         else:
-            line([(sx * 44, -LEG), (sx * 46, -18)], wd=14)
-        ell(sx * 46 + sx * 14, -12, 34, 17, INK, 1)
+            line([(hx_, -LEG), (fx_, -18 + lift)], wd=14)
+        ell(fx_ + (16 if step else sx * 14), -12 + lift, 34, 17, INK, 1)
     # ---- arms (behind torso for idle-ish poses)
     sh_y = -LEG - TH + 52
     L_, Rr = -TW / 2 + 6, TW / 2 - 6
@@ -271,6 +274,8 @@ def grain(img, seed, amt=7):
 
 
 import flatbg
+import flatextras
+RANDOM_ANIMALS = True
 
 
 def bg_image(kind, seed=1):
@@ -378,10 +383,11 @@ def plan_camera(shot, i, fr, act, face, seed):
                     "medium": ("pan_right", "push", "whip_right", "pan_left", "tilt_down", "whip_left"),
                     "medium2": ("pan_right", "push", "pan_left", "whip_right", "pull"),
                     "wide": ("tilt_down", "pull", "pan_left", "crane", "pan_right", "push"),
-                    "wide3": ("tilt_down", "pull", "pan_right", "crane", "pan_left")}[fr]
+                    "wide3": ("tilt_down", "pull", "pan_right", "crane", "pan_left"),
+                    "extrawide": ("crane", "pull", "tilt_down", "pan_right", "pan_left")}[fr]
             mv = pool[(i * 7 + seed) % len(pool)]
     ax, ay = act; fx, fy = face
-    base = {"close": 1.10, "medium": 1.10, "medium2": 1.06, "wide": 1.10, "wide3": 1.04}[fr]
+    base = {"close": 1.10, "medium": 1.10, "medium2": 1.06, "wide": 1.10, "wide3": 1.04, "extrawide": 1.0}[fr]
     rnd = random.Random(seed * 3 + 1)
     ph = [rnd.uniform(0, 6.28) for _ in range(4)]
 
@@ -440,15 +446,19 @@ def camera_view(frame, cam, tl, dur, keep):
     return img
 
 # ---------------------------------------------------------------- shots
-FRAMING = {"wide": dict(scale=0.92, feet=0.84), "wide3": dict(scale=0.78, feet=0.84), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=1.05, head=0.44), "close": dict(scale=1.70, head=0.42)}
+FRAMING = {"wide": dict(scale=0.92, feet=0.84), "wide3": dict(scale=0.78, feet=0.84), "extrawide": dict(scale=0.62, feet=0.86), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=1.05, head=0.44), "close": dict(scale=1.70, head=0.42)}
 
 
 def layout(shot):
     fr = shot.get("frame", "wide")
     cast = shot.get("cast", [])
+    if fr == "wide" and len(cast) >= 2 and any(c.get("act") in ("lie", "sleep", "fall", "crawl") for c in cast): fr = "extrawide"
     if fr == "wide" and len(cast) >= 3: fr = "wide3"
+    if fr == "extrawide":
+        xs_ = {1: [0.5], 2: [0.36, 0.64], 3: [0.3, 0.5, 0.7]}.get(len(cast), [0.5])
+        return fr, [dict(c, _x=c.get("x", xs_[i])) for i, c in enumerate(cast[:len(xs_)])]
     n = len(cast)
-    if fr in ("wide", "wide3"):
+    if fr in ("wide", "wide3", "extrawide"):
         xs = {1: [0.5], 2: [0.31, 0.69], 3: [0.24, 0.50, 0.76]}.get(n, [0.5])
     elif fr == "medium":
         xs = {1: [0.5], 2: [0.30, 0.70]}.get(n, [0.30, 0.70])
@@ -461,15 +471,55 @@ def layout(shot):
     return fr, out
 
 
+_ROT = {}
+def rot_sprite(key, spr, fx, fy, ang):
+    """rotate a sprite around its feet anchor; returns image + new anchor"""
+    k = (key, int(ang))
+    if k not in _ROT:
+        n = int(max(spr.width, spr.height) * 2.2)
+        big = Image.new("RGBA", (n, n), (0, 0, 0, 0)); big.paste(spr, (int(n / 2 - fx), int(n / 2 - fy)), spr)
+        big = big.rotate(ang, resample=Image.BICUBIC, center=(n / 2, n / 2))
+        bb = big.getbbox() or (0, 0, n, n)
+        _ROT[k] = (big.crop(bb), (n / 2 - bb[0], n / 2 - bb[1]))
+    return _ROT[k]
+
+
+_ANI = {}
+def ani_sprite(kind, step, scale, flip):
+    k = (kind, step, round(scale, 2), flip)
+    if k not in _ANI: _ANI[k] = flatextras.animal(kind, step, scale, flip)
+    return _ANI[k]
+
+
+_PROP = {}
+def prop_sprite(kind, scale, text):
+    k = (kind, round(scale, 2), text)
+    if k not in _PROP: _PROP[k] = flatextras.prop(kind, scale, text)
+    return _PROP[k]
+
+
+OUTDOOR_ANIMALS = {"street": ("dog", "cat", "crow", "chicken"), "street_night": ("cat", "dog"), "yard": ("chicken", "dog", "duck", "pig", "sheep", "crow"),
+                   "park": ("dog", "duck", "crow"), "ship": ("crow",), "living": ("cat", "dog"), "kitchen": ("cat", "dog"), "bedroom": ("cat",),
+                   "shop": ("cat",), "office": ("cat",)}
+
+
+def ground_y(depth):          # scene y of the feet for a depth 0 (front) .. 1 (far, at the wall/horizon)
+    return SH * (0.86 - 0.055 * depth)
+
+
+def zfont(sz):
+    return cfont(sz)
+
+
 def render_shot(args):
     i, shot, t0, t1, caps, outp, seed = args
-    nfr = max(1, int(round((t1 - t0) * FPS)))
+    dur = t1 - t0
+    nfr = max(1, int(round(dur * FPS)))
     fr, cast = layout(shot)
     F = FRAMING[fr]
     bg = bg_image(shot.get("bg", "street"), seed=shot.get("seed", seed))
-    zoom = shot.get("zoom", "in")
     rnd = random.Random(seed)
-    blinks = {k: sorted(rnd.uniform(0.4, max(0.5, t1 - t0)) for _ in range(int((t1 - t0) / 2.6) + 1)) for k in range(len(cast))}
+    blinks = {k: sorted(rnd.uniform(0.4, max(0.5, dur)) for _ in range(int(dur / 2.6) + 1)) for k in range(len(cast))}
     bub = shot.get("bubble")
     bimg = bubble_img(bub["text"], bub.get("kind", "think")) if bub else None
     if bimg is not None: bimg = bimg.resize((int(bimg.width * BUB), int(bimg.height * BUB)), Image.LANCZOS)
@@ -479,48 +529,136 @@ def render_shot(args):
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                              "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
     sc = F["scale"] * SS
-    # where the action is (scene px): character centre / faces
-    xs = [c["_x"] * SW for c in cast] or [SW / 2]
-    if fr in ("wide", "wide3"):
-        fy = F["feet"] * SH; heady = fy + (HEADY) * sc; acty = (fy + heady) / 2
-    else:
-        heady = F["head"] * SH; acty = heady + R * sc * 0.6
-    cam = plan_camera(shot, i, fr, (sum(xs) / len(xs), acty), (sum(xs) / len(xs), heady), seed)
-    hw = R * sc * (1.45 if fr in ("wide", "wide3") else 1.12)
-    tops = []
-    for c in cast:
-        yfeet = F["feet"] * SH if fr in ("wide", "wide3") else F["head"] * SH - HEADY * sc
-        tops.append(yfeet + TOPY * sc)
-    kx0, kx1 = min(xs) - hw, max(xs) + hw
-    ky0 = (min(tops) if tops else SH * 0.3) - 30
-    ky1 = (F["feet"] * SH + 40) if fr in ("wide", "wide3") else ky0 + R * sc * 2.3
-    if bimg is not None and cast:
-        bxw = bimg.width; bh_ = bimg.height
-        wx = cast[min(bub.get("who", 0), len(cast) - 1)]["_x"] * SW
-        kx0 = min(kx0, wx - bxw / 2 - 20); kx1 = max(kx1, wx + bxw / 2 + 20); ky0 = min(ky0, ky0 - bh_ - 20)
-    keep = (kx0, kx1, ky0, ky1, 0.21 if limg is not None else 0.0)
+    wide_sc = FRAMING["wide"]["scale"] * SS
+    # ---- static layer: background + props (behind everybody)
+    stage = bg.copy()
+    fg_props = []
+    for pr in shot.get("props", []):
+        d_ = float(pr.get("depth", 0.6))
+        spr, (ax, ay) = prop_sprite(pr["kind"], SS * 0.95 * (1 - 0.5 * d_) * float(pr.get("scale", 1.0)), pr.get("text", ""))
+        x = float(pr.get("x", 0.5)) * SW
+        if pr["kind"] == "bush" and d_ < 0.2: fg_props.append((spr, x - ax, SH * 0.99 - ay)); continue
+        stage.paste(spr, (int(x - ax), int(ground_y(d_) - ay)), spr)
+    # ---- crowd (background extras) and animals
+    crowd = [dict(c) for c in shot.get("crowd", [])]
+    animals = [dict(a) for a in shot.get("animals", [])]
+    if not animals and shot.get("random_animal", RANDOM_ANIMALS) and shot.get("bg") in OUTDOOR_ANIMALS:
+        r2 = random.Random(seed * 7 + 3)
+        if r2.random() < (0.45 if shot.get("bg") in ("street", "yard", "park", "street_night") else 0.25):
+            kind = r2.choice(OUTDOOR_ANIMALS[shot["bg"]]); go_right = r2.random() < 0.5
+            animals.append({"kind": kind, "x": -0.12 if go_right else 1.12, "to": 1.12 if go_right else -0.12,
+                            "depth": r2.uniform(0.45, 0.85), "act": "run" if kind in ("dog", "chicken") and r2.random() < 0.5 else "walk"})
+
+    def path_x(c, u, default_to=None):
+        x0 = float(c.get("_x", c.get("x", 0.5))); x1 = float(c.get("to", x0 if default_to is None else default_to))
+        return (x0 + (x1 - x0) * u) * SW
+
+    def actor_state(c, tl, k):
+        """position, pose, rotation, step, extra y for an acting character"""
+        act = c.get("act", "idle"); u = min(1.0, tl / max(0.1, dur))
+        pose = c.get("pose", "idle"); face = c.get("face", "idle"); ang = 0; dy = 0; step = 0; dx = 0
+        if act in ("walk", "run", "crawl"):
+            per = {"walk": 0.16, "run": 0.09, "crawl": 0.22}[act]
+            step = 1 + int(tl / per) % 2
+            dy = -abs(math.sin(tl * math.pi / per)) * (10 if act == "walk" else 18)
+            if act == "run": ang = -7 if not c.get("flip") else 7
+            if act == "crawl": ang = 70 if not c.get("flip") else -70; step = 0
+        elif act == "jump": dy = -abs(math.sin(tl * 5.5)) * 120; pose = "armsup" if pose == "idle" else pose
+        elif act == "dance": ang = math.sin(tl * 9) * 9; pose = ("cheer", "armsup", "hips", "shrug")[int(tl / 0.3) % 4]
+        elif act in ("sleep", "lie"): ang = 90; face = "sleepy" if act == "sleep" else face
+        elif act == "fall": ang = 90 * _out(tl / 0.35)
+        elif act == "shake": dx = math.sin(tl * 60) * 6
+        elif act == "spin": ang = (tl * 360 * 1.5) % 360
+        elif act == "nod": dy = -abs(math.sin(tl * 6)) * 10
+        return act, pose, face, ang, dy, step, dx, u
+
+    zfont_ = cfont(90)
     for f in range(nfr):
         tl = f / FPS; t = t0 + tl
-        frame = bg.copy()
-        heads = []
+        frame = stage.copy()
+        # crowd
+        for k, c in enumerate(crowd):
+            d_ = float(c.get("depth", 0.7)); s_ = (sc if fr in ("wide", "wide3", "extrawide") else wide_sc) * (1 - 0.5 * d_)
+            act, pose, face, ang, dy, step, dx, u = actor_state(c, tl, k)
+            spr, (fx, fy) = sprite(c.get("who", "gus"), face, pose, False, None, s_, bool(c.get("flip")), step)
+            x = path_x(c, u) + dx; y = ground_y(d_) + dy * (1 - 0.5 * d_)
+            if ang:
+                spr, (fx, fy) = rot_sprite(("c", c.get("who"), face, pose, round(s_, 2), bool(c.get("flip")), step), spr, fx, fy, ang)
+                if act in ("sleep", "lie"): y -= TW * s_ * 0.45
+            frame.paste(spr, (int(x - fx), int(y - fy)), spr)
+        # animals
+        for a_ in animals:
+            d_ = float(a_.get("depth", 0.6)); s_ = SS * 1.0 * (1 - 0.5 * d_) * float(a_.get("scale", 1.0))
+            u = min(1.0, tl / max(0.1, dur)); act = a_.get("act", "walk")
+            x0 = float(a_.get("x", 0.5)); x1 = float(a_.get("to", x0))
+            if act in ("walk", "run") and "to" in a_ and a_.get("auto_speed", True):
+                spd = (0.22 if act == "walk" else 0.45) * (1 if x1 >= x0 else -1)
+                xx = x0 + spd * tl
+                xx = min(xx, x1) if x1 >= x0 else max(xx, x1)
+            else: xx = x0 + (x1 - x0) * u
+            moving = act in ("walk", "run") and abs(x1 - x0) > 0.01
+            step = (1 + int(tl / (0.12 if act == "run" else 0.2)) % 2) if moving else 0
+            flip = (x1 < x0) if moving else bool(a_.get("flip"))
+            spr, (ax, ay) = ani_sprite(a_.get("kind", "dog"), step, s_, flip)
+            bob = -abs(math.sin(tl * (26 if act == "run" else 14))) * 6 if moving else 0
+            if act == "peck": bob = -abs(math.sin(tl * 7)) * 10
+            frame.paste(spr, (int(xx * SW - ax), int(ground_y(d_) + bob - ay)), spr)
+        # main cast
+        heads = []; xs_now = []
         for k, c in enumerate(cast):
             blink = any(0 <= tl - b < 0.12 for b in blinks[k])
+            act, pose, face, ang, dy, step, dx, u = actor_state(c, tl, k)
             mouth = None
             if k in talk_idx and int(t * 8) % 2 == 0 and any(cw0 <= t < cw1 for cw0, cw1, _ in caps): mouth = "talk"
-            spr, (fx, fy) = sprite(c["who"], c.get("face", "idle"), c.get("pose", "idle"), blink, mouth, sc, bool(c.get("flip")))
-            x = c["_x"] * SW
-            if fr in ("wide", "wide3"): y = F["feet"] * SH
-            else: y = F["head"] * SH - HEADY * sc
+            if k in talk_idx and pose == "idle" and act == "idle": pose = ("idle", "hold")[int(tl / 0.7) % 2]
+            spr, (fx, fy) = sprite(c["who"], face, pose, blink, mouth, sc, bool(c.get("flip")), step)
+            x = path_x(c, u) + dx
+            y = (F["feet"] * SH if fr in ("wide", "wide3", "extrawide") else F["head"] * SH - HEADY * sc) + dy
+            if ang:
+                spr, (fx, fy) = rot_sprite(("m", c["who"], face, pose, blink, mouth, round(sc, 2), bool(c.get("flip")), step), spr, fx, fy, ang)
+                if act in ("sleep", "lie", "fall") and abs(ang) > 45: y -= TW * sc * 0.45
             frame.paste(spr, (int(x - fx), int(y - fy)), spr)
-            heads.append((x, y + TOPY * sc))
+            heads.append((x, y + TOPY * sc)); xs_now.append(x)
+            if abs(ang) > 45:   # lying: the whole body is horizontal, keep it all in frame
+                xs_now.append(x - (fx - 0) + spr.width * 0.5 - spr.width * 0.5 + (spr.width - fx)); xs_now.append(x - fx)
+            if act == "sleep":
+                d2 = ImageDraw.Draw(frame)
+                for zk in range(3):
+                    ph_ = (tl * 0.7 + zk / 3) % 1
+                    hxp = x + (-1 if not c.get("flip") else 1) * (-HEADY) * sc * -1.0
+                    zx = hxp + ph_ * 80 * SS; zy = y - TW * sc * 0.6 - ph_ * 260 * SS
+                    d2.text((zx, zy), "Z", font=cfont(int((50 + 40 * ph_) * SS)), fill=(255, 255, 255), stroke_width=int(6 * SS), stroke_fill=INK)
+        for spr, px, py in fg_props: frame.paste(spr, (int(px), int(py)), spr)
         if bimg is not None:
             who = bub.get("who", 0); hx, hy = heads[min(who, len(heads) - 1)] if heads else (SW / 2, SH * 0.3)
             pop = min(1.0, tl / 0.14); s_ = 0.7 + 0.3 * pop
             bi = bimg.resize((max(1, int(bimg.width * s_)), max(1, int(bimg.height * s_))), Image.LANCZOS) if s_ < 1 else bimg
             bx = int(min(max(hx - bi.width / 2, 30), SW - bi.width - 30)); by = int(max(hy - bi.height - 10, SH * (0.20 if limg is not None else 0.045)))
             frame.paste(bi, (bx, by), bi)
-        # camera: a moving 2D camera inside the big stage (+ motion blur when it moves fast)
-        crop = camera_view(frame, cam, tl, t1 - t0, keep)
+        # ---- keep box (everything important must stay in frame) and camera
+        hw = R * sc * (1.45 if fr in ("wide", "wide3", "extrawide") else 1.12)
+        if xs_now:
+            kx0, kx1 = min(xs_now) - hw, max(xs_now) + hw
+            ky0 = min(h[1] for h in heads) - 30
+        else:
+            kx0, kx1, ky0 = SW * 0.3, SW * 0.7, SH * 0.35
+        ky1 = (F["feet"] * SH + 40) if fr in ("wide", "wide3", "extrawide") else ky0 + R * sc * 2.3
+        if bimg is not None and heads:
+            wx = heads[min(bub.get("who", 0), len(heads) - 1)][0]
+            kx0 = min(kx0, wx - bimg.width / 2 - 20); kx1 = max(kx1, wx + bimg.width / 2 + 20); ky0 = ky0 - bimg.height - 20
+        keep = (kx0, kx1, ky0, ky1, 0.21 if limg is not None else 0.0)
+        if f == 0:
+            follow = None
+            if (shot.get("cam") == "follow") and cast: follow = 0
+            act_c = ((kx0 + kx1) / 2, (ky0 + ky1) / 2 if fr in ("wide", "wide3", "extrawide") else ky0 + R * sc * 1.6)
+            face_c = (sum(xs_now) / len(xs_now) if xs_now else SW / 2, min((h[1] for h in heads), default=SH * 0.35) + R * sc)
+            cam = plan_camera(shot, i, fr, act_c, face_c, seed)
+        if shot.get("cam") == "follow" and xs_now:
+            base_cam = cam
+            cam_now = lambda tl_, d_, _x=xs_now[0]: (lambda r: (_x, r[1], r[2]))(base_cam(tl_, d_))
+            crop = camera_view(frame, cam_now, tl, dur, keep)
+        else:
+            crop = camera_view(frame, cam, tl, dur, keep)
         if limg is not None:   # top label (mute-friendly hook / time jumps / counters)
             s_ = min(1.0, 0.6 + 0.4 * tl / 0.12)
             li = limg if s_ >= 1 else limg.resize((max(1, int(limg.width * s_)), max(1, int(limg.height * s_))), Image.BILINEAR)
@@ -629,8 +767,20 @@ def main():
     only = os.environ.get("ONLY")
     if only: jobs = [j for j in jobs if str(j[0]) in only.split(",")]
     from multiprocessing import Pool
+    global RANDOM_ANIMALS
+    RANDOM_ANIMALS = bool(story.get("random_animals", True))
     with Pool(min(8, os.cpu_count() or 2)) as pool: files = pool.map(render_shot, jobs)
     if only: return
+    # quick cross-dissolves when the location changes (or "trans": "dissolve"), durations unchanged
+    for k in range(1, len(files)):
+        tr = shots[k].get("trans") or ("dissolve" if shots[k].get("bg") != shots[k - 1].get("bg") else "cut")
+        if tr != "dissolve": continue
+        last = f"{wd}/last{k:02d}.png"; tmp = f"{wd}/d{k:02d}.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.05", "-i", files[k - 1], "-frames:v", "1", "-update", "1", last], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", files[k], "-loop", "1", "-t", "0.3", "-i", last, "-filter_complex",
+                        "[1]format=rgba,fade=t=out:st=0:d=0.3:alpha=1[o];[0][o]overlay=eof_action=pass,format=yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-r", str(FPS), tmp], check=True)
+        os.replace(tmp, files[k])
     open(f"{wd}/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
     open(f"{wd}/alist.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in segs))
     subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/list.txt" -c copy "{wd}/video.mp4"', shell=True, check=True)

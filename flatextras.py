@@ -1,0 +1,183 @@
+"""flatextras.py - original flat-style animals and props for flat.py.
+
+animal(kind, step, scale, flip) -> (RGBA sprite, (foot_x, foot_y))  kinds: pig, dog, cat, chicken, crow, duck, cow, sheep
+prop(kind, scale, text) -> (RGBA sprite, (base_x, base_y))          kinds: sign, fence, sack, crate, table, bush, cake, trophy
+"""
+import math
+from PIL import Image, ImageDraw, ImageFont
+
+INK = (22, 22, 26)
+K = 2
+FONT = "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf"
+
+
+class C:
+    def __init__(self, w, h, s, ox, oy):
+        self.s = s * K
+        self.im = Image.new("RGBA", (int(w * self.s), int(h * self.s)), (0, 0, 0, 0))
+        self.d = ImageDraw.Draw(self.im)
+        self.ox, self.oy = ox * self.s, oy * self.s
+        self.w = max(2, int(8 * self.s))
+
+    def P(self, x, y): return (self.ox + x * self.s, self.oy + y * self.s)
+
+    def ell(self, cx, cy, rx, ry, fill, w=None):
+        self.d.ellipse([self.P(cx - rx, cy - ry), self.P(cx + rx, cy + ry)], fill=fill, outline=INK, width=self.w if w is None else int(w * self.s))
+
+    def rect(self, x0, y0, x1, y1, fill, r=0, w=None):
+        b = [self.P(x0, y0), self.P(x1, y1)]
+        ww = self.w if w is None else int(w * self.s)
+        if r: self.d.rounded_rectangle(b, radius=int(r * self.s), fill=fill, outline=INK, width=ww)
+        else: self.d.rectangle(b, fill=fill, outline=INK, width=ww)
+
+    def poly(self, pts, fill, w=None):
+        self.d.polygon([self.P(*p) for p in pts], fill=fill, outline=INK, width=self.w if w is None else int(w * self.s))
+
+    def line(self, pts, col=INK, w=10):
+        pp = [self.P(*p) for p in pts]
+        self.d.line(pp, fill=col, width=int(w * self.s), joint="curve")
+        for p in (pp[0], pp[-1]):
+            r = w * self.s / 2; self.d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=col)
+
+    def eye(self, x, y, r=14):
+        self.ell(x, y, r, r, (255, 255, 255), 5); self.ell(x + r * 0.2, y + r * 0.1, r * 0.45, r * 0.45, INK, 1)
+
+    def done(self, flip):
+        im = self.im
+        if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT); fx = im.width - self.ox
+        else: fx = self.ox
+        return im.resize((im.width // K, im.height // K), Image.LANCZOS), (fx / K, self.oy / K)
+
+
+def _legs(c, xs, top, length, step, col=INK, w=12):
+    for i, x in enumerate(xs):
+        sw = (14 if (i + step) % 2 == 0 else -14) if step else 0
+        c.line([(x, top), (x + sw, top + length)], col, w)
+
+
+def animal(kind, step=0, scale=1.0, flip=False):
+    """facing right unless flip; feet origin at bottom-centre"""
+    if kind == "pig":
+        c = C(360, 260, scale, 180, 230); pink = (246, 170, 186)
+        _legs(c, (-80, -40, 40, 80), -70, 60, step, (220, 130, 150), 20)
+        c.ell(0, -120, 120, 75, pink)
+        c.ell(105, -140, 58, 52, pink)
+        c.ell(150, -132, 22, 18, (236, 140, 160), 5); c.ell(145, -134, 4, 5, INK, 1); c.ell(156, -134, 4, 5, INK, 1)
+        c.poly([(80, -182), (100, -215), (118, -180)], pink, 6)
+        c.eye(112, -158, 10)
+        c.line([(-120, -140), (-140, -160), (-128, -172)], (220, 130, 150), 6)
+    elif kind == "dog":
+        c = C(340, 300, scale, 170, 270); fur = (196, 140, 86)
+        _legs(c, (-70, -40, 40, 70), -80, 75, step, INK, 12)
+        c.ell(0, -120, 100, 55, fur)
+        c.line([(-95, -135), (-135, -190)], fur, 18); c.line([(-95, -135), (-135, -190)], INK, 4)
+        c.ell(95, -175, 55, 50, fur)
+        c.ell(70, -195, 22, 40, (150, 100, 60))
+        c.ell(140, -165, 14, 12, INK, 1)
+        c.eye(105, -190, 11)
+        c.d.arc([c.P(105, -168), c.P(140, -145)], 20, 160, fill=INK, width=int(5 * c.s))
+    elif kind == "cat":
+        c = C(300, 280, scale, 150, 250); fur = (120, 120, 132)
+        _legs(c, (-55, -30, 35, 60), -70, 65, step, INK, 10)
+        c.ell(0, -105, 85, 45, fur)
+        c.line([(-80, -115), (-120, -170), (-95, -210)], fur, 16); c.line([(-80, -115), (-120, -170), (-95, -210)], INK, 3)
+        c.ell(80, -160, 48, 44, fur)
+        c.poly([(48, -190), (55, -235), (78, -200)], fur, 6); c.poly([(90, -200), (112, -232), (118, -188)], fur, 6)
+        c.eye(70, -165, 10); c.eye(100, -165, 10)
+        c.poly([(84, -150), (94, -150), (89, -143)], (240, 140, 160), 3)
+        for dy in (-148, -140): c.line([(105, dy), (135, dy - 4)], INK, 3)
+    elif kind in ("chicken", "duck"):
+        c = C(240, 260, scale, 120, 240)
+        body = (250, 250, 250) if kind == "chicken" else (250, 214, 80)
+        _legs(c, (-15, 15), -70, 62, step, (240, 160, 50), 8)
+        c.ell(0, -110, 70, 52, body)
+        c.ell(55, -175, 36, 36, body)
+        if kind == "chicken":
+            c.ell(50, -214, 12, 12, (230, 60, 60), 4); c.ell(64, -210, 10, 10, (230, 60, 60), 4)
+            c.poly([(88, -178), (115, -170), (88, -162)], (246, 170, 50), 4)
+            c.ell(86, -152, 7, 10, (230, 60, 60), 3)
+        else:
+            c.rect(84, -180, 122, -164, (246, 150, 40), 8, 4)
+        c.eye(60, -182, 9)
+        c.d.arc([c.P(-50, -140), c.P(30, -80)], 200, 340, fill=INK, width=int(5 * c.s))
+    elif kind == "crow":
+        c = C(240, 230, scale, 120, 210); blk = (40, 42, 52)
+        _legs(c, (-10, 15), -55, 50, step, INK, 6)
+        c.ell(0, -95, 65, 42, blk)
+        c.ell(52, -140, 32, 30, blk)
+        c.poly([(80, -146), (118, -138), (80, -128)], (90, 90, 100), 4)
+        c.eye(58, -146, 8)
+        c.poly([(-50, -100), (-110, -120), (-60, -80)], blk, 5)
+    elif kind == "cow":
+        c = C(420, 330, scale, 210, 300); body = (250, 250, 248)
+        _legs(c, (-110, -70, 70, 110), -95, 90, step, (60, 60, 64), 18)
+        c.rect(-150, -210, 150, -90, body, 50)
+        c.ell(-60, -170, 40, 28, INK, 1); c.ell(60, -130, 30, 22, INK, 1)
+        c.ell(165, -215, 60, 55, body)
+        c.ell(190, -185, 40, 26, (244, 180, 190), 5)
+        c.poly([(130, -265), (120, -300), (150, -268)], (230, 210, 170), 5); c.poly([(195, -265), (215, -298), (210, -262)], (230, 210, 170), 5)
+        c.eye(170, -230, 11)
+        c.line([(-150, -190), (-175, -120)], INK, 6)
+    elif kind == "sheep":
+        c = C(340, 290, scale, 170, 260)
+        _legs(c, (-60, -30, 35, 65), -70, 65, step, INK, 12)
+        for dx, dy, r in ((-60, -130, 45), (-10, -150, 50), (45, -130, 45), (0, -105, 55), (-50, -100, 40), (50, -100, 40)):
+            c.ell(dx, dy, r, r, (250, 250, 250), 6)
+        c.ell(100, -150, 38, 45, (60, 60, 66))
+        c.eye(110, -160, 10)
+    else:
+        return animal("dog", step, scale, flip)
+    return c.done(flip)
+
+
+def prop(kind, scale=1.0, text=""):
+    if kind == "sign":
+        f = ImageFont.truetype(FONT, 64)
+        lines = []
+        for part in text.upper().split("|"):
+            lines.append(part.strip())
+        tw = max([f.getlength(l) for l in lines] + [200]) + 80
+        th = len(lines) * 78 + 50
+        c = C(tw + 60, th + 320, scale, (tw + 60) / 2, th + 300)
+        c.rect(-14, -300, 14, 0, (150, 104, 66))
+        c.rect(-tw / 2, -300 - th, tw / 2, -280, (240, 222, 180), 10)
+        for i, l in enumerate(lines):
+            x0, y0 = c.P(-f.getlength(l) / 2, -300 - th + 20 + i * 78)
+            fs = ImageFont.truetype(FONT, int(64 * c.s))
+            c.d.text((x0, y0), l, font=fs, fill=(150, 40, 40) if i == 0 else INK)
+    elif kind == "fence":
+        c = C(900, 300, scale, 450, 280); wood = (226, 190, 140)
+        c.rect(-450, -190, 450, -165, (206, 170, 120), 0, 5); c.rect(-450, -90, 450, -65, (206, 170, 120), 0, 5)
+        for x in range(-440, 450, 70):
+            c.poly([(x, 0), (x, -220), (x + 25, -250), (x + 50, -220), (x + 50, 0)], wood, 5)
+    elif kind == "sack":
+        c = C(220, 260, scale, 110, 240); col = (200, 168, 120)
+        c.poly([(-70, 0), (70, 0), (85, -120), (40, -190), (-40, -190), (-85, -120)], col)
+        c.line([(-40, -170), (40, -170)], (130, 100, 70), 8)
+    elif kind == "crate":
+        c = C(240, 220, scale, 120, 200); col = (190, 140, 90)
+        c.rect(-100, -180, 100, 0, col)
+        c.line([(-100, -180), (100, 0)], (140, 96, 60), 8); c.line([(-100, -90), (100, -90)], (140, 96, 60), 8)
+    elif kind == "table":
+        c = C(560, 280, scale, 280, 260); col = (186, 132, 84)
+        c.rect(-260, -200, 260, -170, col)
+        for x in (-230, 210): c.rect(x, -170, x + 20, 0, (150, 104, 66))
+        for k in range(5): c.ell(-150 + k * 70, -222, 32, 22, (210, 170, 110), 5)
+    elif kind == "bush":
+        c = C(420, 260, scale, 210, 240); g = (96, 168, 84)
+        for dx, dy, r in ((-120, -70, 80), (0, -110, 105), (120, -70, 80), (-60, -50, 70), (60, -50, 70)):
+            c.ell(dx, dy, r, r, g, 6)
+        for dx, dy in ((-80, -120), (40, -160), (110, -90)):
+            c.ell(dx, dy, 14, 14, (240, 90, 110), 4)
+    elif kind == "cake":
+        c = C(260, 260, scale, 130, 240)
+        c.rect(-100, -120, 100, 0, (250, 220, 230), 20); c.rect(-100, -120, 100, -80, (240, 120, 160), 20)
+        c.rect(-6, -175, 6, -120, (120, 180, 240), 0, 4); c.ell(0, -188, 9, 14, (250, 200, 60), 3)
+    elif kind == "trophy":
+        c = C(240, 300, scale, 120, 280); g = (250, 200, 60)
+        c.rect(-60, -40, 60, 0, (150, 104, 66)); c.rect(-12, -110, 12, -40, g)
+        c.d.chord([c.P(-80, -260), c.P(80, -100)], 0, 180, fill=g, outline=INK, width=c.w)
+        c.rect(-80, -182, 80, -176, g, 0, 0)
+    else:
+        return prop("crate", scale, text)
+    return c.done(False)
