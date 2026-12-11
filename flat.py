@@ -446,7 +446,7 @@ def camera_view(frame, cam, tl, dur, keep):
     return img
 
 # ---------------------------------------------------------------- shots
-FRAMING = {"wide": dict(scale=0.92, feet=0.84), "wide3": dict(scale=0.78, feet=0.84), "extrawide": dict(scale=0.62, feet=0.86), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=1.05, head=0.44), "close": dict(scale=1.70, head=0.42)}
+FRAMING = {"wide": dict(scale=0.92, feet=0.84), "wide3": dict(scale=0.78, feet=0.84), "extrawide": dict(scale=0.62, feet=0.86), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=0.95, head=0.44), "close": dict(scale=1.70, head=0.42)}
 
 
 def layout(shot):
@@ -461,7 +461,7 @@ def layout(shot):
     if fr in ("wide", "wide3", "extrawide"):
         xs = {1: [0.5], 2: [0.31, 0.69], 3: [0.24, 0.50, 0.76]}.get(n, [0.5])
     elif fr == "medium":
-        xs = {1: [0.5], 2: [0.30, 0.70]}.get(n, [0.30, 0.70])
+        xs = {1: [0.5], 2: [0.28, 0.72]}.get(n, [0.28, 0.72])
         if n >= 2: fr = "medium2"
     else:
         xs = [0.5]
@@ -588,7 +588,9 @@ def render_shot(args):
             frame.paste(spr, (int(x - fx), int(y - fy)), spr)
         # animals
         for a_ in animals:
-            d_ = float(a_.get("depth", 0.6)); s_ = SS * 1.0 * (1 - 0.5 * d_) * float(a_.get("scale", 1.0))
+            d_ = float(a_.get("depth", 0.6))
+            kf = {"crow": 1.9, "chicken": 1.5, "duck": 1.5, "cat": 1.3, "dog": 1.15, "sheep": 1.1, "pig": 1.1, "cow": 0.95}.get(a_.get("kind"), 1.0)
+            s_ = SS * kf * (1 - 0.5 * d_) * float(a_.get("scale", 1.0)) * (sc / (FRAMING["wide"]["scale"] * SS)) ** 0.5
             u = min(1.0, tl / max(0.1, dur)); act = a_.get("act", "walk")
             x0 = float(a_.get("x", 0.5)); x1 = float(a_.get("to", x0))
             if act in ("walk", "run") and "to" in a_ and a_.get("auto_speed", True):
@@ -602,7 +604,7 @@ def render_shot(args):
             spr, (ax, ay) = ani_sprite(a_.get("kind", "dog"), step, s_, flip)
             bob = -abs(math.sin(tl * (26 if act == "run" else 14))) * 6 if moving else 0
             if act == "peck": bob = -abs(math.sin(tl * 7)) * 10
-            frame.paste(spr, (int(xx * SW - ax), int(ground_y(d_) + bob - ay)), spr)
+            frame.paste(spr, (int(xx * SW - ax), int(ground_y(d_) + bob - ay - float(a_.get("lift", 0)) * SS * (1 - 0.5 * d_))), spr)
         # main cast
         heads = []; xs_now = []
         for k, c in enumerate(cast):

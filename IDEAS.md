@@ -24,7 +24,7 @@ game characters or the hero-is-simply-better formula without a real surprise.
 ## Idea bank (fresh premises; mark USED with the date when you make one; add new ones you invent)
 Facts below are well established; keep the wording careful (no exaggeration).
 
-1. THE CROWS REMEMBER - "In this town, everybody chases the crows away. Except Mia, who says good morning
+1. [USED 2026-12-11 as THE CROWS REMEMBER - twist changed to the disguise/grudge, no gifts] THE CROWS REMEMBER - "In this town, everybody chases the crows away. Except Mia, who says good morning
    to them." Grumpy Gus throws pebbles at them for years; the crows scold HIM every single day and bring
    Mia shiny bottle caps. Fact: crows can recognise and remember individual human faces for years.
    Lesson: people (and crows) remember how you treated them.
@@ -80,5 +80,12 @@ Facts below are well established; keep the wording careful (no exaggeration).
    Fact: saying things out loud helps you remember them (the "production effect"). Lesson: find the way
    that works for you, even if it looks weird.
 
+17. THE APOLOGY TAX - "In this town, every 'sorry' costs one coin." Everybody stops apologising; Pip
+   keeps paying and goes broke - then the whole town owes HIM favours. Lesson: owning your mistakes is an
+   investment. (Fresh absurd rule; no fact needed.)
+18. THE SLOWEST RUNNER WINS - "In this town, the marathon is won by whoever finishes LAST." Everybody crawls;
+   Nia jogs at a steady pace and... Fact: steady pacing uses less energy than stop-and-go sprints.
+   Lesson: steady beats frantic.
+
 ## Used
-- THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11)
+- THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11), THE CROWS REMEMBER (2026-12-11)

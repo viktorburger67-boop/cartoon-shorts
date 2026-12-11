@@ -1,0 +1,947 @@
+{
+"title": "THE CROWS\nREMEMBER",
+"speed": 1.05,
+"random_animals": false,
+"shots": [
+{
+"text": "In this town, everybody hates the crows.",
+"bg": "street",
+"frame": "wide",
+"cam": "punch",
+"label": "The crows picked a side",
+"cast": [
+{
+"who": "gus",
+"face": "angry",
+"pose": "armsup",
+"act": "shake",
+"x": 0.3
+}
+],
+"crowd": [
+{
+"who": "ned",
+"x": 0.75,
+"face": "angry",
+"pose": "point",
+"depth": 0.5,
+"flip": true
+},
+{
+"who": "ivy",
+"x": 1.0,
+"to": 0.6,
+"act": "walk",
+"depth": 0.8,
+"flip": true
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.62,
+"depth": 0.25,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.8,
+"depth": 0.45,
+"act": "peck",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.92,
+"depth": 0.2,
+"act": "idle",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "They steal fries and scream at sunrise.",
+"bg": "street",
+"frame": "wide",
+"props": [
+{
+"kind": "table",
+"x": 0.5,
+"depth": 0.55
+}
+],
+"bubble": {
+"text": "My fries!",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "tim",
+"face": "surprised",
+"pose": "armsup",
+"x": 0.25
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.45,
+"to": 1.1,
+"act": "run",
+"depth": 0.5
+},
+{
+"kind": "crow",
+"x": 0.62,
+"act": "peck",
+"depth": 0.6
+},
+{
+"kind": "crow",
+"x": 0.8,
+"act": "idle",
+"depth": 0.35,
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "Everybody except Mia.",
+"bg": "yard",
+"frame": "close",
+"cam": "punch",
+"cast": [
+{
+"who": "mia",
+"face": "happy"
+}
+],
+"random_animal": false
+},
+{
+"text": "Every morning she walks out and says, \"Good morning, crows.\"",
+"bg": "yard",
+"frame": "wide",
+"cast": [
+{
+"who": "mia",
+"face": "happy",
+"pose": "wave",
+"talk": true,
+"x": 0.3
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.6,
+"depth": 0.25,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.725,
+"depth": 0.4,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.85,
+"depth": 0.55,
+"act": "idle",
+"flip": false
+}
+],
+"random_animal": false
+},
+{
+"text": "Her neighbor Gus thinks she's completely nuts.",
+"bg": "yard",
+"frame": "medium",
+"bubble": {
+"text": "Total weirdo.",
+"who": 0,
+"kind": "think"
+},
+"cast": [
+{
+"who": "gus",
+"face": "smug",
+"pose": "point"
+},
+{
+"who": "mia",
+"face": "happy",
+"pose": "wave",
+"flip": true
+}
+]
+},
+{
+"text": "Because Gus does the opposite.",
+"bg": "yard",
+"frame": "close",
+"cam": "push_face",
+"cast": [
+{
+"who": "gus",
+"face": "angry"
+}
+]
+},
+{
+"text": "Every morning, he throws pebbles at them.",
+"bg": "yard",
+"frame": "wide",
+"cam": "whip_left",
+"cast": [
+{
+"who": "gus",
+"face": "angry",
+"pose": "armsup",
+"act": "shake",
+"x": 0.28
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.6,
+"to": 1.2,
+"act": "run",
+"depth": 0.3
+},
+{
+"kind": "crow",
+"x": 0.75,
+"to": 1.3,
+"act": "run",
+"depth": 0.5
+},
+{
+"kind": "crow",
+"x": 0.5,
+"to": 1.15,
+"act": "run",
+"depth": 0.7
+}
+],
+"random_animal": false
+},
+{
+"text": "Five years. Every single day.",
+"bg": "yard",
+"frame": "extrawide",
+"label": "5 years. Every day.",
+"cast": [
+{
+"who": "gus",
+"face": "angry",
+"pose": "armsup",
+"act": "shake",
+"x": 0.35
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.55,
+"to": 1.2,
+"act": "run",
+"depth": 0.4
+},
+{
+"kind": "crow",
+"x": 0.7,
+"to": 1.3,
+"act": "run",
+"depth": 0.6
+}
+],
+"random_animal": false
+},
+{
+"text": "But the crows had a secret that nobody in town knew.",
+"bg": "yard",
+"frame": "medium",
+"cam": "punch",
+"cast": [
+{
+"who": "mia",
+"face": "curious",
+"pose": "think",
+"x": 0.42
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.82,
+"depth": 0.3,
+"act": "idle",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "Crows remember human faces. For years.",
+"bg": "yard",
+"frame": "extrawide",
+"cam": "crane",
+"label": "Fact: crows remember faces",
+"cast": [],
+"animals": [
+{
+"kind": "crow",
+"x": 0.15,
+"depth": 0.1,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.267,
+"depth": 0.1,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.383,
+"depth": 0.1,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.5,
+"depth": 0.1,
+"act": "peck",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.617,
+"depth": 0.1,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.733,
+"depth": 0.1,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.85,
+"depth": 0.1,
+"act": "peck",
+"flip": false
+}
+],
+"random_animal": false
+},
+{
+"text": "And they tell other crows who to watch out for.",
+"bg": "yard",
+"frame": "extrawide",
+"props": [
+{
+"kind": "sign",
+"text": "WANTED|THIS GUY",
+"x": 0.5,
+"depth": 0.85
+}
+],
+"cast": [],
+"animals": [
+{
+"kind": "crow",
+"x": 0.15,
+"depth": 0.2,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.325,
+"depth": 0.4,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.5,
+"depth": 0.6,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.675,
+"depth": 0.3,
+"act": "peck",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.85,
+"depth": 0.5,
+"act": "idle",
+"flip": false
+}
+],
+"random_animal": false
+},
+{
+"text": "So one Monday, Gus opened his front door.",
+"bg": "yard",
+"frame": "medium",
+"cam": "tilt_down",
+"label": "Monday",
+"cast": [
+{
+"who": "gus",
+"face": "sleepy",
+"pose": "idle"
+}
+],
+"random_animal": false
+},
+{
+"text": "Two hundred crows were waiting on his fence.",
+"bg": "yard",
+"frame": "extrawide",
+"cam": "pull",
+"props": [
+{
+"kind": "fence",
+"x": 0.3,
+"depth": 0.7
+},
+{
+"kind": "fence",
+"x": 0.8,
+"depth": 0.7
+}
+],
+"cast": [
+{
+"who": "gus",
+"face": "scared",
+"pose": "idle",
+"x": 0.5
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.05,
+"depth": 0.7,
+"act": "peck",
+"flip": false,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.162,
+"depth": 0.7,
+"act": "idle",
+"flip": true,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.275,
+"depth": 0.7,
+"act": "idle",
+"flip": false,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.387,
+"depth": 0.7,
+"act": "peck",
+"flip": true,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.5,
+"depth": 0.7,
+"act": "idle",
+"flip": false,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.613,
+"depth": 0.7,
+"act": "idle",
+"flip": true,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.725,
+"depth": 0.7,
+"act": "peck",
+"flip": false,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.837,
+"depth": 0.7,
+"act": "idle",
+"flip": true,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.95,
+"depth": 0.7,
+"act": "idle",
+"flip": false,
+"lift": 225
+},
+{
+"kind": "crow",
+"x": 0.1,
+"depth": 0.3,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.367,
+"depth": 0.5,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.633,
+"depth": 0.433,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.9,
+"depth": 0.367,
+"act": "peck",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "They screamed the second they saw him.",
+"bg": "yard",
+"frame": "close",
+"cam": "whip_right",
+"cast": [
+{
+"who": "gus",
+"face": "scared",
+"act": "shake"
+}
+],
+"random_animal": false
+},
+{
+"text": "They followed him to the bakery. To the bank. To the barber.",
+"bg": "street",
+"frame": "wide",
+"cam": "follow",
+"label": "Bakery. Bank. Barber.",
+"cast": [
+{
+"who": "gus",
+"face": "scared",
+"act": "run",
+"x": 0.3,
+"to": 0.75
+}
+],
+"crowd": [
+{
+"who": "mae",
+"x": 0.85,
+"face": "surprised",
+"depth": 0.7,
+"flip": true
+},
+{
+"who": "pip",
+"x": 0.15,
+"face": "laugh",
+"depth": 0.8
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.05,
+"to": 0.6,
+"act": "run",
+"depth": 0.3
+},
+{
+"kind": "crow",
+"x": -0.05,
+"to": 0.55,
+"act": "run",
+"depth": 0.5
+},
+{
+"kind": "crow",
+"x": 0.1,
+"to": 0.65,
+"act": "run",
+"depth": 0.2
+}
+],
+"random_animal": false
+},
+{
+"text": "Even baby crows knew exactly who he was.",
+"bg": "street",
+"frame": "medium",
+"bubble": {
+"text": "How?!",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "gus",
+"face": "nervous",
+"pose": "shrug"
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.8,
+"depth": 0.2,
+"act": "idle",
+"flip": true,
+"scale": 0.6
+},
+{
+"kind": "crow",
+"x": 0.15,
+"depth": 0.25,
+"act": "peck",
+"scale": 0.6
+}
+],
+"random_animal": false
+},
+{
+"text": "Gus tried a disguise. Sunglasses. A fake beard. A wig.",
+"bg": "street",
+"frame": "wide",
+"label": "Disguise #3",
+"bubble": {
+"text": "Totally invisible.",
+"who": 0,
+"kind": "think"
+},
+"cast": [
+{
+"who": "gus",
+"face": "smug",
+"pose": "hips",
+"x": 0.4
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.65,
+"depth": 0.4,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.775,
+"depth": 0.55,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.9,
+"depth": 0.7,
+"act": "idle",
+"flip": false
+}
+],
+"random_animal": false
+},
+{
+"text": "The crows screamed louder.",
+"bg": "street",
+"frame": "close",
+"cam": "whip_left",
+"cast": [
+{
+"who": "gus",
+"face": "scared",
+"act": "shake"
+}
+],
+"random_animal": false
+},
+{
+"text": "Then Mia walked by, and two hundred crows went completely quiet.",
+"bg": "yard",
+"frame": "extrawide",
+"cam": "follow",
+"cast": [
+{
+"who": "mia",
+"face": "happy",
+"act": "walk",
+"x": 0.2,
+"to": 0.55
+}
+],
+"crowd": [
+{
+"who": "gus",
+"x": 0.85,
+"face": "surprised",
+"depth": 0.4,
+"flip": true
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.1,
+"depth": 0.5,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.26,
+"depth": 0.57,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.42,
+"depth": 0.64,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.58,
+"depth": 0.71,
+"act": "peck",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.74,
+"depth": 0.78,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.9,
+"depth": 0.85,
+"act": "idle",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "Gus begged her. \"What's your secret?\"",
+"bg": "yard",
+"frame": "medium",
+"cast": [
+{
+"who": "gus",
+"face": "sad",
+"pose": "hold",
+"talk": true
+},
+{
+"who": "mia",
+"face": "curious",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "Mia shrugged. \"I just say good morning.\"",
+"bg": "yard",
+"frame": "close",
+"cam": "push_face",
+"cast": [
+{
+"who": "mia",
+"face": "content",
+"pose": "shrug",
+"talk": true
+}
+],
+"random_animal": false
+},
+{
+"text": "So the next day, a very tired Gus walked outside and said it too.",
+"bg": "yard",
+"frame": "wide",
+"label": "Next day",
+"bubble": {
+"text": "G-good morning?",
+"who": 0,
+"kind": "say"
+},
+"cast": [
+{
+"who": "gus",
+"face": "nervous",
+"pose": "wave",
+"talk": true,
+"x": 0.3
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.6,
+"depth": 0.3,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.707,
+"depth": 0.7,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.813,
+"depth": 0.567,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.92,
+"depth": 0.433,
+"act": "peck",
+"flip": true
+}
+],
+"random_animal": false
+},
+{
+"text": "It took him a whole year. But now the crows leave him alone.",
+"bg": "yard",
+"frame": "extrawide",
+"cam": "crane",
+"label": "1 year later",
+"cast": [
+{
+"who": "gus",
+"face": "happy",
+"pose": "wave",
+"x": 0.36
+},
+{
+"who": "mia",
+"face": "happy",
+"pose": "wave",
+"x": 0.64,
+"flip": true
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.1,
+"depth": 0.4,
+"act": "peck",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.3,
+"depth": 0.6,
+"act": "idle",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.5,
+"depth": 0.8,
+"act": "idle",
+"flip": false
+},
+{
+"kind": "crow",
+"x": 0.7,
+"depth": 0.5,
+"act": "peck",
+"flip": true
+},
+{
+"kind": "crow",
+"x": 0.9,
+"depth": 0.7,
+"act": "idle",
+"flip": false
+}
+],
+"random_animal": false
+},
+{
+"text": "Everybody remembers how you treated them. Even the birds.",
+"bg": "yard",
+"frame": "close",
+"cam": "punch",
+"cast": [
+{
+"who": "gus",
+"face": "content"
+}
+],
+"animals": [
+{
+"kind": "crow",
+"x": 0.85,
+"depth": 0.3,
+"act": "idle",
+"flip": true
+}
+],
+"random_animal": false
+}
+]
+}
