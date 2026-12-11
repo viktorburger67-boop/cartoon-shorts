@@ -35,5 +35,13 @@ in 1-2 s and to keep people to the very last word.
 12. POST COPY: the YouTube title and the TikTok caption tease the open loop ("Would you take the penny?") and
     invite a comment; never give away the twist.
 
+## Camera (user request, Dec 11)
+The camera must MOVE even though the cartoon is 2D: flat.py draws a big stage (1.5x the frame) and a virtual
+camera travels inside it every shot - tilt down/up, pans, crane, push to the face, pull out to a wider view,
+fast whips with motion blur, punch-ins, plus a slight handheld drift. It always keeps every character and
+bubble in frame and above the caption band. Pick a move per shot with "cam" (tilt_down, tilt_up, pan_left,
+pan_right, push, push_face, pull, crane, whip_left, whip_right, punch, drift) or leave it out and flat.py picks
+a varied one automatically. Use whips on surprises, tilt_down on new locations, push_face on emotional lines.
+
 Sources: virlo.ai trend tracker ("In This Town Everybody Goes Out Partying... Except", Dec 2026),
 clippie.ai format guide, dev.to "Hook Engineering: the first 3 seconds" (2026).

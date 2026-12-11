@@ -14,7 +14,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-SS = 1.08                      # scene is drawn bigger, the camera crops into it (slow zoom)
+SS = 1.5                       # scene is drawn bigger: a virtual 2D camera travels, tilts and zooms inside it
+BUB = SS / 1.08                # bubbles were designed for the old 1.08 stage
 SW, SH = int(W * SS), int(H * SS)
 K = 2                          # supersampling for smooth sprite edges
 INK = (22, 22, 26)
@@ -358,8 +359,88 @@ def clean(t):
     t = t.upper().replace("’", "'")
     return "".join(ch for ch in t if ch.isalnum() or ch in "'?!- $%").strip()
 
+
+# ---------------------------------------------------------------- virtual camera
+def _ease(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+def _out(u): u = min(1.0, max(0.0, u)); return 1 - (1 - u) ** 3
+
+CAM_MOVES = ("tilt_down", "pan_right", "push", "tilt_up", "pan_left", "pull", "whip_left", "crane", "whip_right", "push_face")
+
+
+def plan_camera(shot, i, fr, act, face, seed):
+    """returns a function tl, dur -> (cx, cy, zoom) in scene px. zoom 1 = whole stage (widest view)."""
+    mv = shot.get("cam") or shot.get("zoom")
+    if mv in (None, "in", "out", "none"):
+        if mv == "none": mv = "drift"
+        elif mv == "out": mv = "pull"
+        else:
+            pool = {"close": ("push_face", "tilt_down", "whip_left", "push_face", "whip_right", "tilt_up"),
+                    "medium": ("pan_right", "push", "whip_right", "pan_left", "tilt_down", "whip_left"),
+                    "medium2": ("pan_right", "push", "pan_left", "whip_right", "pull"),
+                    "wide": ("tilt_down", "pull", "pan_left", "crane", "pan_right", "push"),
+                    "wide3": ("tilt_down", "pull", "pan_right", "crane", "pan_left")}[fr]
+            mv = pool[(i * 7 + seed) % len(pool)]
+    ax, ay = act; fx, fy = face
+    base = {"close": 1.10, "medium": 1.10, "medium2": 1.06, "wide": 1.10, "wide3": 1.04}[fr]
+    rnd = random.Random(seed * 3 + 1)
+    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+
+    def f(tl, dur):
+        u = tl / max(0.05, dur)
+        cx, cy, z = ax, ay, base
+        if mv == "tilt_down":  cy = ay - (SH * 0.22) * (1 - _ease(u * 1.25)); z = base + 0.04 * u
+        elif mv == "tilt_up":  cy = ay + (SH * 0.16) * (1 - _ease(u * 1.25)); z = base + 0.04 * u
+        elif mv == "pan_right": cx = ax - SW * 0.12 + SW * 0.24 * _ease(u)
+        elif mv == "pan_left":  cx = ax + SW * 0.12 - SW * 0.24 * _ease(u)
+        elif mv == "push":     z = base - 0.08 + 0.22 * _ease(u)
+        elif mv == "push_face": cx, cy = fx, fy + (ay - fy) * (1 - _ease(u)); z = base + 0.30 * _ease(u)
+        elif mv == "pull":     z = base + 0.30 - 0.34 * _ease(u)
+        elif mv == "crane":    cy = ay + SH * 0.10 - SH * 0.10 * _ease(u); z = base + 0.22 - 0.22 * _ease(u)
+        elif mv == "whip_left":  cx = ax + SW * 0.45 * (1 - _out(u * 3.2)); z = base + 0.08 * u
+        elif mv == "whip_right": cx = ax - SW * 0.45 * (1 - _out(u * 3.2)); z = base + 0.08 * u
+        elif mv == "punch":    z = base + 0.30 - 0.08 * _out(u * 2)
+        else:                  z = base + 0.03 * u
+        # handheld drift (small, slow) so the frame is never dead still
+        cx += math.sin(tl * 0.9 + ph[0]) * SW * 0.006 + math.sin(tl * 2.1 + ph[1]) * SW * 0.003
+        cy += math.sin(tl * 0.7 + ph[2]) * SH * 0.005 + math.sin(tl * 1.7 + ph[3]) * SH * 0.002
+        return cx, cy, max(1.0, z)
+    return f
+
+
+def _fit(cx, cy, z, keep):
+    x0, x1, y0, y1, topf = keep; m = 30
+    zmax = min(SW / max(1, x1 - x0 + 2 * m), SH / max(1, (y1 - y0) / max(0.4, 0.78 - topf) + 2 * m))   # leave the bottom ~22% for captions
+    z = max(1.0, min(z, zmax))
+    cw, chh = SW / z, SH / z
+    lo, hi = x1 + m - cw / 2, x0 - m + cw / 2
+    cx = (lo + hi) / 2 if lo > hi else min(max(cx, lo), hi)
+    # top of the keep box must be visible; bottom must stay above the caption band
+    lo2 = y1 + m - chh * 0.78 + chh / 2
+    lo, hi = max(lo2, y1 + m - chh / 2), y0 - m - chh * topf + chh / 2
+    cy = (lo + hi) / 2 if lo > hi else min(max(cy, lo), hi)
+    return cx, cy, z
+
+
+def camera_view(frame, cam, tl, dur, keep):
+    cx, cy, z = _fit(*cam(tl, dur), keep)
+    cx0, cy0, _ = _fit(*cam(max(0, tl - 1 / FPS), dur), keep)
+    speed = math.hypot(cx - cx0, cy - cy0)              # scene px per frame
+    def grab(cx, cy, z):
+        cw, chh = SW / z, SH / z
+        cx = min(max(cx, cw / 2), SW - cw / 2); cy = min(max(cy, chh / 2), SH - chh / 2)
+        return frame.crop((int(cx - cw / 2), int(cy - chh / 2), int(cx + cw / 2), int(cy + chh / 2))).resize((W, H), Image.BICUBIC)
+    img = grab(cx, cy, z)
+    if speed > 18:   # fast whip: blend a few sub-frame positions for motion blur
+        acc = np.asarray(img, dtype=np.float32)
+        n = 4
+        for k in range(1, n):
+            a = k / n
+            acc += np.asarray(grab(cx + (cx0 - cx) * a, cy + (cy0 - cy) * a, z), dtype=np.float32)
+        img = Image.fromarray((acc / n).astype(np.uint8))
+    return img
+
 # ---------------------------------------------------------------- shots
-FRAMING = {"wide": dict(scale=1.05, feet=0.85), "wide3": dict(scale=0.84, feet=0.85), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=1.18, head=0.46), "close": dict(scale=1.95, head=0.47)}
+FRAMING = {"wide": dict(scale=0.92, feet=0.84), "wide3": dict(scale=0.78, feet=0.84), "medium": dict(scale=1.45, head=0.50), "medium2": dict(scale=1.05, head=0.44), "close": dict(scale=1.70, head=0.42)}
 
 
 def layout(shot):
@@ -368,9 +449,9 @@ def layout(shot):
     if fr == "wide" and len(cast) >= 3: fr = "wide3"
     n = len(cast)
     if fr in ("wide", "wide3"):
-        xs = {1: [0.5], 2: [0.26, 0.76], 3: [0.17, 0.50, 0.83]}.get(n, [0.5])
+        xs = {1: [0.5], 2: [0.31, 0.69], 3: [0.24, 0.50, 0.76]}.get(n, [0.5])
     elif fr == "medium":
-        xs = {1: [0.5], 2: [0.25, 0.77]}.get(n, [0.25, 0.77])
+        xs = {1: [0.5], 2: [0.30, 0.70]}.get(n, [0.30, 0.70])
         if n >= 2: fr = "medium2"
     else:
         xs = [0.5]
@@ -391,12 +472,33 @@ def render_shot(args):
     blinks = {k: sorted(rnd.uniform(0.4, max(0.5, t1 - t0)) for _ in range(int((t1 - t0) / 2.6) + 1)) for k in range(len(cast))}
     bub = shot.get("bubble")
     bimg = bubble_img(bub["text"], bub.get("kind", "think")) if bub else None
+    if bimg is not None: bimg = bimg.resize((int(bimg.width * BUB), int(bimg.height * BUB)), Image.LANCZOS)
     talk_idx = [k for k, c in enumerate(cast) if c.get("talk")]
     lab = shot.get("label")
     limg = label_img(lab) if lab else None
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                              "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
     sc = F["scale"] * SS
+    # where the action is (scene px): character centre / faces
+    xs = [c["_x"] * SW for c in cast] or [SW / 2]
+    if fr in ("wide", "wide3"):
+        fy = F["feet"] * SH; heady = fy + (HEADY) * sc; acty = (fy + heady) / 2
+    else:
+        heady = F["head"] * SH; acty = heady + R * sc * 0.6
+    cam = plan_camera(shot, i, fr, (sum(xs) / len(xs), acty), (sum(xs) / len(xs), heady), seed)
+    hw = R * sc * (1.45 if fr in ("wide", "wide3") else 1.12)
+    tops = []
+    for c in cast:
+        yfeet = F["feet"] * SH if fr in ("wide", "wide3") else F["head"] * SH - HEADY * sc
+        tops.append(yfeet + TOPY * sc)
+    kx0, kx1 = min(xs) - hw, max(xs) + hw
+    ky0 = (min(tops) if tops else SH * 0.3) - 30
+    ky1 = (F["feet"] * SH + 40) if fr in ("wide", "wide3") else ky0 + R * sc * 2.3
+    if bimg is not None and cast:
+        bxw = bimg.width; bh_ = bimg.height
+        wx = cast[min(bub.get("who", 0), len(cast) - 1)]["_x"] * SW
+        kx0 = min(kx0, wx - bxw / 2 - 20); kx1 = max(kx1, wx + bxw / 2 + 20); ky0 = min(ky0, ky0 - bh_ - 20)
+    keep = (kx0, kx1, ky0, ky1, 0.21 if limg is not None else 0.0)
     for f in range(nfr):
         tl = f / FPS; t = t0 + tl
         frame = bg.copy()
@@ -417,14 +519,8 @@ def render_shot(args):
             bi = bimg.resize((max(1, int(bimg.width * s_)), max(1, int(bimg.height * s_))), Image.LANCZOS) if s_ < 1 else bimg
             bx = int(min(max(hx - bi.width / 2, 30), SW - bi.width - 30)); by = int(max(hy - bi.height - 10, SH * (0.20 if limg is not None else 0.045)))
             frame.paste(bi, (bx, by), bi)
-        # camera: slow zoom
-        p = tl / max(0.01, (t1 - t0))
-        if zoom == "punch": z = 1.14 - 0.035 * (1 - (1 - p) ** 2)
-        else: z = 1.0 + 0.055 * (p if zoom == "in" else (1 - p) if zoom == "out" else 0)
-        cw, chh = SW / z, SH / z
-        fx_ = shot.get("focus_x", 0.5)
-        cx = min(max(fx_ * SW, cw / 2), SW - cw / 2); cy = SH / 2
-        crop = frame.crop((int(cx - cw / 2), int(cy - chh / 2), int(cx + cw / 2), int(cy + chh / 2))).resize((W, H), Image.BILINEAR)
+        # camera: a moving 2D camera inside the big stage (+ motion blur when it moves fast)
+        crop = camera_view(frame, cam, tl, t1 - t0, keep)
         if limg is not None:   # top label (mute-friendly hook / time jumps / counters)
             s_ = min(1.0, 0.6 + 0.4 * tl / 0.12)
             li = limg if s_ >= 1 else limg.resize((max(1, int(limg.width * s_)), max(1, int(limg.height * s_))), Image.BILINEAR)
