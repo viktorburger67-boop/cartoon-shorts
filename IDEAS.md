@@ -1,0 +1,84 @@
+# Story ideas: how to make stories nobody has seen yet
+
+Goal: a premise so fresh that line 1 alone stops the scroll, and a twist that people retell to friends.
+The "In this town, everybody parties. Except me." copies are everywhere: we never use partying, chants,
+game characters or the hero-is-simply-better formula without a real surprise.
+
+## The method (use it every day)
+1. COLLISION: take an ordinary town habit and collide it with ONE surprising, TRUE mechanism from science,
+   nature, psychology, history, money or the body. The true fact must be what powers the twist, so the
+   viewer learns something they will repeat ("wait, is that real?" -> comments, shares, rewatches).
+2. STRANGE BUT LOGICAL RULE: the town rule must be visual, a little absurd, and instantly understood in
+   12 words or fewer ("In this town, the clock tower grows every summer.").
+3. FLIP THE FORMULA sometimes: the town is right and the hero learns; the hero's odd habit causes the
+   problem; the doubter turns out to be the secret hero; the "except me" person is not who you expect
+   (a grandpa, a goldfish owner, the grumpy neighbour).
+4. A SPECIFIC, PERSONAL STAKE in the first 5 seconds: a bet, a lost thing, a deadline, a promise, a secret.
+5. THE TWIST RE-READS LINE 1: after the ending, line 1 means something different. That makes people rewatch.
+6. FRESHNESS CHECK before writing: one WebSearch for the core premise + "short" / "cartoon"; if a similar
+   viral story or the same twist shows up, change the rule, the fact or the twist until it is new.
+7. VARY THE EMOTION day to day: funny, heartwarming, "whoa" (science), satisfying justice, underdog.
+8. Before writing, score 3 premises (1-5 each): scroll-stop line 1, surprise of the twist, true fact people
+   will repeat, emotion, can it be drawn with our cast/backgrounds. Use the best one (needs 18+ of 25).
+
+## Idea bank (fresh premises; mark USED with the date when you make one; add new ones you invent)
+Facts below are well established; keep the wording careful (no exaggeration).
+
+1. THE CROWS REMEMBER - "In this town, everybody chases the crows away. Except Mia, who says good morning
+   to them." Grumpy Gus throws pebbles at them for years; the crows scold HIM every single day and bring
+   Mia shiny bottle caps. Fact: crows can recognise and remember individual human faces for years.
+   Lesson: people (and crows) remember how you treated them.
+2. "SOMEBODY HELP!" - "In this town, when someone shouts 'Somebody help!', everybody waits for somebody
+   else." Except Leo, who learned one trick: point at ONE person and give a job ("You, red cap, call for
+   help!"). Fact: the bystander effect - in a crowd each person feels less responsible; naming one person
+   breaks it. Lesson: be the one who acts, and be specific.
+3. THE GROWING TOWER - "In this town, the iron tower grows every summer." The mayor sells 'growth luck'
+   tickets; Nia measures it with a tape and a thermometer. Fact: metal expands in heat - a tall iron tower
+   can be several centimetres taller on a hot day. Lesson: be curious, test it, don't just believe it.
+4. THE GOLDFISH WHO NEVER FORGOT - "In this town, everybody says goldfish forget everything in 3 seconds."
+   Except Zoe, who trains hers to swim to a bell. Twist: the fish remembers exactly who forgot to feed it.
+   Fact: goldfish can remember things for months. Lesson: don't believe something just because
+   everybody repeats it.
+5. FORGET ON PURPOSE - "In this town, everybody studies the night before the test." Except Max, who
+   studies 5 minutes, waits until he almost forgets, then reviews again. Fact: spaced repetition beats
+   cramming for long-term memory. Twist: the surprise re-test a month later - only Max still knows it.
+   Lesson: learn a little, often.
+6. THE CRICKET THERMOMETER - "In this town, nobody owns a thermometer. We have crickets." Gus wins the
+   weather bet by counting chirps. Fact: crickets chirp faster when it is warmer (you can estimate the
+   temperature from the chirp rate). Lesson: nature is full of clues if you pay attention.
+7. "I DON'T KNOW" - "In this town, nobody ever says 'I don't know'." Except Tim, who says it all the time,
+   then goes and finds out. Twist: the quiz night / the new job - the only one who can actually answer
+   is Tim. Lesson: "I don't know" is how learning starts.
+8. THE RESUME OF FAILURES - "In this town, everybody's resume lists only wins." Except Lou's: "I failed
+   37 times." The boss hires him: "You know 37 ways it doesn't work." Lesson: failures are experience.
+9. THE LONE TREE - "In this town, when it storms, everybody runs under the tallest tree." Except Leo, who
+   drags his friends inside. Lightning hits the tree; nobody is hurt (keep it calm, not scary). Fact:
+   sheltering under a lone tall tree in a thunderstorm is dangerous; go into a building. Lesson: the
+   popular choice isn't always the safe one.
+10. THE RED SHIRT AND THE BULL - "In this town, nobody wears red near the farmer's bull." Except Zoe.
+   Twist: the bull ignores her and chases the guy in blue who is waving his arms. Fact: bulls can't see
+   red the way we do - it's the movement that gets their attention. Comedic chase only, nobody hurt.
+   Lesson: question what "everybody knows".
+11. THE 3000-YEAR-OLD SNACK - "In this town, everybody throws food out after a week." Except Ivy, who
+   keeps great-grandma's sealed jar of honey. Fact: properly sealed honey basically doesn't spoil -
+   archaeologists have found edible honey in ancient tombs. Twist: the town's famous cake recipe needed
+   that exact jar. Lesson: some good things last if you take care of them.
+12. THE SECOND CHANCE TICKET - "In this town, everybody gets one free second chance. Just one." Mae saved
+   hers for 60 years. Twist: she gives it to her grandson on his worst day. Heartwarming.
+   Lesson: the best second chance is the one you give.
+13. THE LAST PAGE FIRST - "In this town, everybody reads the last page of a book first." Except Pip,
+   who reads it in order. Twist: the town's favourite book has a different ending in the middle...
+   Lesson: the journey is the part you actually live.
+14. THE BRIGHTEST KID - "In this town, everybody wants to glow." Fact: human bodies give off a tiny
+   amount of light - far too weak for our eyes to see. Twist: Nia "glows" because she helps people.
+   Lesson: the light people notice is what you do.
+15. THE SLOW SAVER - "In this town, everybody spends their pocket money on Friday." Except Max, who
+   saves and uses the rule of 72 (money at 8% a year doubles in about 9 years). Twist: years later he
+   pays for the whole town's... (find a fresh payoff). Lesson: time is the secret ingredient of money.
+16. THE LOUD READER - "In this town, everybody reads in total silence." Except Gramps, who mumbles every
+   word out loud and gets shushed everywhere. Twist: at the town quiz, Gramps remembers everything.
+   Fact: saying things out loud helps you remember them (the "production effect"). Lesson: find the way
+   that works for you, even if it looks weird.
+
+## Used
+- THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11)
