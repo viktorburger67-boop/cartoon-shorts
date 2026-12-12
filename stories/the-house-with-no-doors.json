@@ -1,0 +1,520 @@
+{
+ "title": "THE HOUSE\nWITH NO DOORS",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, my house is the only one with no doors.",
+   "bg": "living",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "laugh",
+     "pose": "armsup",
+     "x": 0.27
+    },
+    {
+     "who": "max",
+     "face": "idle",
+     "pose": "shrug",
+     "x": 0.73,
+     "flip": true,
+     "talk": true
+    }
+   ],
+   "cam": "punch",
+   "label": "DAD REMOVED EVERY DOOR",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.5,
+     "depth": 0.9,
+     "text": "NO DOORS|DAD'S RULE",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Dad unscrewed every single one. And that's how we almost ruined Mom's birthday.",
+   "bg": "living",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face",
+   "label": "MOM'S BIRTHDAY AT RISK"
+  },
+  {
+   "text": "See, my dad walks into a room and forgets why.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "curious",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.15,
+     "to": 0.55
+    }
+   ],
+   "cam": "follow",
+   "bubble": {
+    "text": "Why am I here?",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Kitchen. Fridge open. Just staring.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.4
+    }
+   ],
+   "cam": "push",
+   "bubble": {
+    "text": "Hello, cheese.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Bedroom. Holding one sock. No idea.",
+   "bg": "bedroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "hold",
+     "x": 0.3
+    }
+   ],
+   "cam": "tilt_down",
+   "animals": [
+    {
+     "kind": "cat",
+     "x": 0.75,
+     "act": "idle",
+     "depth": 0.4,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Ten times a day.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "curious",
+     "pose": "shrug",
+     "act": "walk",
+     "x": 0.2,
+     "to": 0.6
+    },
+    {
+     "who": "gramps",
+     "face": "sleepy",
+     "pose": "idle",
+     "act": "sleep",
+     "x": 0.85
+    }
+   ],
+   "label": "10 TIMES A DAY",
+   "cam": "crane"
+  },
+  {
+   "text": "Gramps said, \"It's the doors. Doors steal your thoughts.\"",
+   "bg": "living",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "cam": "whip_right"
+  },
+  {
+   "text": "So Dad took every door off the house.",
+   "bg": "yard",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "crate",
+     "x": 0.6,
+     "depth": 0.5
+    },
+    {
+     "kind": "sign",
+     "x": 0.7,
+     "depth": 0.6,
+     "scale": 0.85,
+     "text": "FREE DOORS|SLIGHTLY USED"
+    }
+   ],
+   "bubble": {
+    "text": "Problem solved!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "The neighbors walked past slowly.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "happy",
+     "pose": "wave",
+     "x": 0.2
+    }
+   ],
+   "cam": "pan_right",
+   "crowd": [
+    {
+     "who": "leo",
+     "x": 0.5,
+     "to": 0.9,
+     "act": "walk",
+     "depth": 0.5,
+     "face": "curious"
+    },
+    {
+     "who": "nia",
+     "x": 0.35,
+     "to": 0.75,
+     "act": "walk",
+     "depth": 0.75,
+     "face": "surprised"
+    },
+    {
+     "who": "boss",
+     "x": 0.95,
+     "to": 0.6,
+     "act": "walk",
+     "depth": 0.9,
+     "face": "curious",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "It didn't help. Not even a little.",
+   "bg": "living",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "sad",
+     "pose": "idle"
+    }
+   ],
+   "cam": "punch"
+  },
+  {
+   "text": "Then, the night before Mom's birthday, Dad went pale.",
+   "bg": "living",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "scared",
+     "pose": "armsup",
+     "x": 0.4
+    }
+   ],
+   "cam": "whip_left",
+   "label": "MOM'S BIRTHDAY: TOMORROW"
+  },
+  {
+   "text": "He'd hidden her present somewhere smart. Too smart.",
+   "bg": "bedroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "think",
+     "x": 0.3
+    },
+    {
+     "who": "max",
+     "face": "idle",
+     "pose": "hips",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Somewhere... genius.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "He searched the house for two hours.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "scared",
+     "pose": "armsup",
+     "act": "run",
+     "x": 0.1,
+     "to": 0.8
+    }
+   ],
+   "cam": "follow",
+   "label": "2 HOURS LATER",
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.0,
+     "to": 0.65,
+     "act": "run",
+     "depth": 0.4
+    }
+   ]
+  },
+  {
+   "text": "So I looked it up. And here's what nobody tells you.",
+   "bg": "bedroom",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "think"
+    }
+   ],
+   "cam": "punch"
+  },
+  {
+   "text": "Walking through a doorway can make you forget.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.35,
+     "talk": true
+    }
+   ],
+   "label": "FACT: DOORWAYS MAKE YOU FORGET",
+   "cam": "tilt_down"
+  },
+  {
+   "text": "Your brain files the old room away.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "max",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.28,
+     "talk": true
+    },
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "My brain has files?",
+    "who": 1,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "So the doors were never the problem. The doorway was.",
+   "bg": "living",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ],
+   "cam": "whip_right"
+  },
+  {
+   "text": "And the trick? Go back to where you had the thought.",
+   "bg": "living",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.4,
+     "talk": true
+    }
+   ],
+   "cam": "push",
+   "label": "GO BACK WHERE IT STARTED"
+  },
+  {
+   "text": "So I walked Dad backwards through the house.",
+   "bg": "living",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "max",
+     "face": "content",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.6,
+     "to": 0.9
+    },
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.15,
+     "to": 0.45,
+     "flip": true
+    }
+   ],
+   "cam": "follow"
+  },
+  {
+   "text": "To his armchair. He sat down and shouted, \"The freezer!\"",
+   "bg": "living",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "armsup"
+    }
+   ],
+   "cam": "punch",
+   "bubble": {
+    "text": "FREEZER!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Mom's ice cream cake, safe behind the frozen peas.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "mom",
+     "face": "laugh",
+     "pose": "cheer",
+     "x": 0.3
+    },
+    {
+     "who": "dad",
+     "face": "happy",
+     "pose": "armsup",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "cam": "pull",
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.15,
+     "scale": 1.4
+    }
+   ]
+  },
+  {
+   "text": "So if you forget why you walked in, walk back out.",
+   "bg": "bedroom",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "max",
+     "face": "content",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face",
+   "label": "WALK BACK OUT"
+  },
+  {
+   "text": "We still have no doors, though. Dad forgot where he put them.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.5
+    }
+   ],
+   "cam": "pull",
+   "crowd": [
+    {
+     "who": "mom",
+     "x": 0.15,
+     "depth": 0.5,
+     "face": "laugh"
+    },
+    {
+     "who": "max",
+     "x": 0.85,
+     "depth": 0.5,
+     "face": "laugh",
+     "flip": true
+    },
+    {
+     "who": "gramps",
+     "x": 0.3,
+     "act": "sleep",
+     "depth": 0.85,
+     "face": "sleepy"
+    }
+   ]
+  }
+ ]
+}

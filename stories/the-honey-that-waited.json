@@ -1,0 +1,647 @@
+{
+ "title": "THE HONEY\nTHAT WAITED",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, anything older than one week goes in the trash.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "point",
+     "x": 0.27,
+     "talk": true
+    },
+    {
+     "who": "ivy",
+     "face": "scared",
+     "pose": "hold",
+     "x": 0.73,
+     "flip": true
+    }
+   ],
+   "cam": "punch",
+   "label": "SHE HID A 60-YEAR-OLD JAR",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.5,
+     "depth": 0.85,
+     "text": "OLD = TRASH|BY ORDER OF THE MAYOR",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Except one jar of honey that Ivy has hidden for sixty years.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "nervous",
+     "pose": "hold"
+    }
+   ],
+   "cam": "push_face",
+   "label": "HIDDEN FOR 60 YEARS"
+  },
+  {
+   "text": "This winter, that one jar saved the entire town.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "cam": "crane",
+   "label": "WAIT FOR IT...",
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.15,
+     "act": "dance",
+     "depth": 0.6,
+     "face": "laugh"
+    },
+    {
+     "who": "mae",
+     "x": 0.85,
+     "act": "jump",
+     "depth": 0.7,
+     "face": "happy",
+     "flip": true
+    },
+    {
+     "who": "tim",
+     "x": 0.3,
+     "to": 0.7,
+     "act": "walk",
+     "depth": 0.9,
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.78,
+     "depth": 0.9,
+     "text": "WINTER|FESTIVAL"
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday, Mayor Ned checks every fridge.",
+   "bg": "street",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "smug",
+     "pose": "hips",
+     "act": "walk",
+     "x": 0.15,
+     "to": 0.6
+    }
+   ],
+   "cam": "follow",
+   "crowd": [
+    {
+     "who": "lou",
+     "x": 0.85,
+     "depth": 0.6,
+     "face": "nervous",
+     "flip": true
+    },
+    {
+     "who": "pip",
+     "x": 0.95,
+     "act": "crawl",
+     "depth": 0.8,
+     "face": "scared",
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Sniff sniff.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Old cheese? Trash. Old bread? Trash.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "armsup",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "cam": "whip_right",
+   "bubble": {
+    "text": "My bread had a name!",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Gus's lucky socks? Also trash.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "idle"
+    }
+   ],
+   "cam": "punch"
+  },
+  {
+   "text": "But Ivy keeps her grandma's honey under a loose floorboard.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.45
+    }
+   ],
+   "cam": "tilt_down",
+   "bubble": {
+    "text": "Shh. Our secret.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Everybody says it must be rotten by now.",
+   "bg": "street",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "laugh",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "mae",
+     "face": "laugh",
+     "pose": "idle",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.55,
+     "act": "lie",
+     "depth": 0.7,
+     "face": "laugh"
+    }
+   ]
+  },
+  {
+   "text": "Then the big storm came.",
+   "bg": "street_night",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "tim",
+     "face": "scared",
+     "pose": "armsup",
+     "act": "run",
+     "x": 0.2,
+     "to": 0.8
+    }
+   ],
+   "cam": "whip_left",
+   "label": "3 DAYS BEFORE THE FESTIVAL"
+  },
+  {
+   "text": "Snow blocked every road for a week.",
+   "bg": "street_night",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "pip",
+     "face": "sad",
+     "pose": "idle",
+     "act": "crawl",
+     "x": 0.12,
+     "to": 0.35
+    }
+   ],
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.62,
+     "act": "fall",
+     "depth": 0.6,
+     "face": "surprised",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.82,
+     "depth": 0.9,
+     "text": "ROAD CLOSED|SORRY"
+    }
+   ]
+  },
+  {
+   "text": "And the festival needs one thing: the famous honey cake.",
+   "bg": "shop",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "mae",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    }
+   ],
+   "cam": "pan_right",
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.68,
+     "depth": 0.5
+    },
+    {
+     "kind": "cake",
+     "x": 0.68,
+     "depth": 0.48
+    }
+   ]
+  },
+  {
+   "text": "But every shop in town was out of honey.",
+   "bg": "shop",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "pip",
+     "face": "sad",
+     "pose": "shrug",
+     "x": 0.4
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.8,
+     "depth": 0.8,
+     "text": "NO HONEY|NOT EVEN A DROP"
+    }
+   ],
+   "bubble": {
+    "text": "Try the bees?",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "So the whole town turned to Ivy.",
+   "bg": "street",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "nervous",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "cam": "crane",
+   "crowd": [
+    {
+     "who": "ned",
+     "x": 0.15,
+     "depth": 0.5,
+     "face": "curious"
+    },
+    {
+     "who": "mae",
+     "x": 0.85,
+     "depth": 0.5,
+     "face": "curious",
+     "flip": true
+    },
+    {
+     "who": "lou",
+     "x": 0.25,
+     "depth": 0.85,
+     "face": "curious"
+    },
+    {
+     "who": "tim",
+     "x": 0.75,
+     "depth": 0.85,
+     "face": "curious",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Ned laughed. It's sixty years old!",
+   "bg": "street",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "laugh",
+     "pose": "point"
+    }
+   ],
+   "cam": "whip_right",
+   "bubble": {
+    "text": "Ew. Ancient goo.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Ivy opened the lid in front of everyone.",
+   "bg": "street",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.3
+    },
+    {
+     "who": "ned",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "cam": "push",
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.5,
+     "depth": 0.8,
+     "face": "curious"
+    }
+   ]
+  },
+  {
+   "text": "It was golden, sweet, and perfect.",
+   "bg": "street",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "hold"
+    }
+   ],
+   "cam": "punch",
+   "label": "STILL PERFECT"
+  },
+  {
+   "text": "Because sealed honey almost never spoils.",
+   "bg": "clinic",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    }
+   ],
+   "cam": "tilt_down",
+   "label": "FACT: HONEY CAN LAST DECADES",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.7,
+     "depth": 0.55,
+     "scale": 0.85,
+     "text": "HONEY|TOO SWEET FOR GERMS"
+    }
+   ]
+  },
+  {
+   "text": "It has almost no water, and so much sugar,",
+   "bg": "clinic",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "happy",
+     "pose": "think",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "tim",
+     "face": "curious",
+     "pose": "idle",
+     "x": 0.7,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "that germs simply can't grow in it.",
+   "bg": "clinic",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "tim",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ],
+   "cam": "punch",
+   "bubble": {
+    "text": "Take THAT, germs.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "The cake was saved. The festival was saved.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "laugh",
+     "pose": "cheer",
+     "x": 0.5
+    }
+   ],
+   "cam": "pull",
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.15,
+     "act": "dance",
+     "depth": 0.5,
+     "face": "laugh"
+    },
+    {
+     "who": "mae",
+     "x": 0.85,
+     "act": "jump",
+     "depth": 0.6,
+     "face": "happy",
+     "flip": true
+    },
+    {
+     "who": "pip",
+     "x": 0.3,
+     "act": "spin",
+     "depth": 0.85,
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.72,
+     "depth": 0.4
+    },
+    {
+     "kind": "cake",
+     "x": 0.72,
+     "depth": 0.38
+    }
+   ]
+  },
+  {
+   "text": "Then Ivy read the recipe card.",
+   "bg": "shop",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "curious",
+     "pose": "hold",
+     "x": 0.45,
+     "talk": true
+    }
+   ],
+   "cam": "drift"
+  },
+  {
+   "text": "Honey cake. By Mayor Ned's great grandpa. In eighteen ninety.",
+   "bg": "shop",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ],
+   "cam": "whip_left",
+   "label": "RECIPE FROM 1890"
+  },
+  {
+   "text": "The town's favorite thing was the oldest thing in it.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.5
+    }
+   ],
+   "cam": "pull",
+   "crowd": [
+    {
+     "who": "lou",
+     "x": 0.2,
+     "depth": 0.6,
+     "face": "laugh"
+    },
+    {
+     "who": "tim",
+     "x": 0.8,
+     "depth": 0.7,
+     "face": "laugh",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "That night, Ned changed the rule.",
+   "bg": "street_night",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "content",
+     "pose": "point",
+     "x": 0.25
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.66,
+     "depth": 0.55,
+     "scale": 0.85,
+     "text": "NEW RULE:|ONLY BAD THINGS GO"
+    }
+   ],
+   "bubble": {
+    "text": "Socks stay too.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Old doesn't mean bad. Sometimes it's just been waiting for you.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "content",
+     "pose": "hold"
+    }
+   ],
+   "cam": "push_face",
+   "label": "OLD ISN'T BAD"
+  }
+ ]
+}

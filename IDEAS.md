@@ -59,7 +59,7 @@ Facts below are well established; keep the wording careful (no exaggeration).
    Twist: the bull ignores her and chases the guy in blue who is waving his arms. Fact: bulls can't see
    red the way we do - it's the movement that gets their attention. Comedic chase only, nobody hurt.
    Lesson: question what "everybody knows".
-11. THE 3000-YEAR-OLD SNACK - "In this town, everybody throws food out after a week." Except Ivy, who
+11. [USED 2026-12-12 as THE HONEY THAT WAITED - 60-year-old jar saves the winter festival; twist: the beloved recipe is from 1890] THE 3000-YEAR-OLD SNACK - "In this town, everybody throws food out after a week." Except Ivy, who
    keeps great-grandma's sealed jar of honey. Fact: properly sealed honey basically doesn't spoil -
    archaeologists have found edible honey in ancient tombs. Twist: the town's famous cake recipe needed
    that exact jar. Lesson: some good things last if you take care of them.
@@ -87,5 +87,20 @@ Facts below are well established; keep the wording careful (no exaggeration).
    Nia jogs at a steady pace and... Fact: steady pacing uses less energy than stop-and-go sprints.
    Lesson: steady beats frantic.
 
+19. THE THERMOS SNOWMAN - "In this town, everybody builds snowmen in coats and scarves to keep them warm." Except
+   Tim, who laughs - until his naked snowman melts first. Fact: insulation doesn't make heat, it slows heat moving
+   in OR out - a coat keeps a snowman cold for longer. Twist: the town was right for the wrong reason.
+   Lesson: understand why something works, not just that it works.
+20. THE FIVE-SECOND RULE - "In this town, food on the floor is fine if you pick it up in five seconds." Nia times it
+   with a stopwatch; Gramps eats a cookie off the floor proudly. Fact: germs can move onto wet food in under a
+   second - the five-second rule is a myth (wetter food picks up more). Funny, clean, no gross close-ups.
+   Lesson: a catchy rule isn't the same as a true rule.
+21. THE YAWNING CONTEST - "In this town, whoever yawns first at the meeting pays for everybody's lunch." Ned never
+   yawns... until Lou yawns at him on purpose. Fact: yawning is contagious - seeing (or even reading about) a yawn
+   can make you yawn. Lesson: we copy the people around us more than we think - choose them well.
+22. THE DOOR THAT FORGOT (sequel hook for THE HOUSE WITH NO DOORS) - Dad finally puts the doors back... on the
+   wrong rooms.
+
 ## Used
 - THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11), THE CROWS REMEMBER (2026-12-11)
+- THE HONEY THAT WAITED (2026-12-12, idea 11), THE HOUSE WITH NO DOORS (2026-12-12, new: doorway effect + context-dependent memory)
