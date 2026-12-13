@@ -1,0 +1,625 @@
+{
+ "title": "THE YAWN\nCHAMPION",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, whoever yawns first at Monday's meeting buys everyone lunch.",
+   "bg": "office",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.27
+    },
+    {
+     "who": "gus",
+     "face": "sleepy",
+     "pose": "shrug",
+     "x": 0.73,
+     "flip": true
+    }
+   ],
+   "cam": "punch",
+   "label": "FIRST YAWN PAYS FOR LUNCH",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.5,
+     "depth": 0.9,
+     "text": "MONDAY MEETING|NO YAWNING",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Ned hasn't paid once in twenty years.",
+   "bg": "office",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "smug",
+     "pose": "idle",
+     "talk": false
+    }
+   ],
+   "cam": "push_face",
+   "label": "20 YEARS. ZERO YAWNS."
+  },
+  {
+   "text": "So new guy Lou bet his paycheck he'd break him.",
+   "bg": "office",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "ned",
+     "face": "curious",
+     "pose": "hips",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "label": "LOU BETS HIS PAYCHECK",
+   "bubble": {
+    "text": "Easy money.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Week one, Lou tried boring him.",
+   "bg": "office",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.35
+    },
+    {
+     "who": "ned",
+     "face": "idle",
+     "pose": "idle",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "cam": "tilt_down",
+   "label": "WEEK 1",
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.15,
+     "act": "sleep",
+     "depth": 0.6,
+     "face": "sleepy"
+    },
+    {
+     "who": "pip",
+     "x": 0.88,
+     "act": "idle",
+     "depth": 0.7,
+     "face": "sleepy"
+    }
+   ]
+  },
+  {
+   "text": "A slideshow called Spreadsheets, Part Nine.",
+   "bg": "office",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.68,
+     "depth": 0.85,
+     "text": "SPREADSHEETS|PART 9 OF 40",
+     "scale": 1.0
+    }
+   ],
+   "cam": "pan_right"
+  },
+  {
+   "text": "Three people fell asleep. Ned took notes.",
+   "bg": "office",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.12,
+     "act": "sleep",
+     "depth": 0.5,
+     "face": "sleepy"
+    },
+    {
+     "who": "mae",
+     "x": 0.88,
+     "act": "sleep",
+     "depth": 0.6,
+     "face": "sleepy"
+    }
+   ],
+   "bubble": {
+    "text": "Fascinating!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Week two, Lou brought a sleepy cat.",
+   "bg": "office",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.28
+    },
+    {
+     "who": "ned",
+     "face": "curious",
+     "pose": "idle",
+     "x": 0.74,
+     "flip": true
+    }
+   ],
+   "label": "WEEK 2",
+   "cam": "whip_left",
+   "animals": [
+    {
+     "kind": "cat",
+     "x": 0.5,
+     "act": "idle",
+     "depth": 0.3
+    }
+   ]
+  },
+  {
+   "text": "The cat yawned. The whole room yawned.",
+   "bg": "office",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sleepy",
+     "pose": "armsup",
+     "x": 0.3
+    },
+    {
+     "who": "ivy",
+     "face": "sleepy",
+     "pose": "shrug",
+     "x": 0.7,
+     "flip": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "pip",
+     "x": 0.1,
+     "act": "shake",
+     "depth": 0.7,
+     "face": "sleepy"
+    },
+    {
+     "who": "mae",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.7,
+     "face": "sleepy"
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cat",
+     "x": 0.5,
+     "act": "idle",
+     "depth": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Gus paid for lunch. Again. Ned didn't even blink.",
+   "bg": "office",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face",
+   "bubble": {
+    "text": "My wallet is crying.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Week three, Lou wrote the word yawn on every wall.",
+   "bg": "office",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    }
+   ],
+   "label": "WEEK 3",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.7,
+     "depth": 0.85,
+     "text": "YAWN YAWN|YAWN YAWN",
+     "scale": 1.0
+    }
+   ],
+   "cam": "pan_left"
+  },
+  {
+   "text": "Because even reading about yawning can make you yawn.",
+   "bg": "office",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "sleepy",
+     "pose": "shrug",
+     "x": 0.5
+    }
+   ],
+   "label": "TRUE: READING 'YAWN' CAN DO IT"
+  },
+  {
+   "text": "Are you yawning right now? Ned wasn't.",
+   "bg": "office",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ],
+   "cam": "whip_right",
+   "bubble": {
+    "text": "Nice try, Lou.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Lou was almost out of money.",
+   "bg": "street",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "sad",
+     "pose": "shrug",
+     "act": "walk",
+     "x": 0.2,
+     "to": 0.6
+    }
+   ],
+   "cam": "follow",
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.9,
+     "to": 0.6,
+     "act": "walk",
+     "depth": 0.6,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.85,
+     "depth": 0.9,
+     "text": "RENT DUE|FRIDAY",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Then the doctor told him a secret.",
+   "bg": "clinic",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "idle",
+     "pose": "point",
+     "x": 0.28,
+     "talk": true
+    },
+    {
+     "who": "lou",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "cam": "tilt_down"
+  },
+  {
+   "text": "Yawns spread most between people who are close.",
+   "bg": "clinic",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "smug",
+     "pose": "think",
+     "talk": true
+    }
+   ],
+   "cam": "punch",
+   "label": "YAWNS SPREAD BETWEEN FRIENDS"
+  },
+  {
+   "text": "Family catches them fastest. Then friends. Strangers, much less.",
+   "bg": "clinic",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.25
+    },
+    {
+     "who": "lou",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "label": "FAMILY > FRIENDS > STRANGERS"
+  },
+  {
+   "text": "Ned wasn't a champion. He just had no friends at work.",
+   "bg": "office",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "sad",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face",
+   "label": "THE REAL REASON"
+  },
+  {
+   "text": "So Lou stopped trying to beat him.",
+   "bg": "office",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "content",
+     "pose": "wave",
+     "x": 0.3
+    },
+    {
+     "who": "ned",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Hi. Coffee?",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Lunch together. Fixed his printer. Laughed at his fish jokes.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "laugh",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.15,
+     "to": 0.45
+    },
+    {
+     "who": "ned",
+     "face": "happy",
+     "pose": "point",
+     "act": "walk",
+     "x": 0.5,
+     "to": 0.8,
+     "talk": true
+    }
+   ],
+   "cam": "follow",
+   "label": "WEEK 4... WEEK 12",
+   "animals": [
+    {
+     "kind": "duck",
+     "x": 0.95,
+     "to": 0.7,
+     "act": "walk",
+     "depth": 0.4,
+     "flip": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mae",
+     "x": 0.85,
+     "act": "dance",
+     "depth": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Three months later, Monday meeting. Lou yawned.",
+   "bg": "office",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "sleepy",
+     "pose": "armsup",
+     "x": 0.27
+    },
+    {
+     "who": "ned",
+     "face": "idle",
+     "pose": "idle",
+     "x": 0.73,
+     "flip": true
+    }
+   ],
+   "label": "MONTH 3",
+   "cam": "tilt_down"
+  },
+  {
+   "text": "And Ned yawned right back.",
+   "bg": "office",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "sleepy",
+     "pose": "armsup"
+    }
+   ],
+   "cam": "whip_left",
+   "bubble": {
+    "text": "Oh no.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Lou won the bet. Ned paid for lunch. First time ever.",
+   "bg": "shop",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "laugh",
+     "pose": "armsup",
+     "x": 0.3
+    },
+    {
+     "who": "lou",
+     "face": "happy",
+     "pose": "cheer",
+     "x": 0.7,
+     "flip": true
+    }
+   ],
+   "label": "FIRST LUNCH IN 20 YEARS",
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.1,
+     "act": "dance",
+     "depth": 0.6,
+     "face": "happy"
+    },
+    {
+     "who": "ivy",
+     "x": 0.9,
+     "act": "jump",
+     "depth": 0.6,
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "depth": 0.15,
+     "scale": 1.0
+    },
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.12,
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "He said it was the best money he ever lost.",
+   "bg": "shop",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "cam": "push",
+   "bubble": {
+    "text": "Lunch is on me!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "So watch who catches your yawns. Those are your people.",
+   "bg": "street",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "content",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face"
+  }
+ ]
+}

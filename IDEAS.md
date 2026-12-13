@@ -91,16 +91,29 @@ Facts below are well established; keep the wording careful (no exaggeration).
    Tim, who laughs - until his naked snowman melts first. Fact: insulation doesn't make heat, it slows heat moving
    in OR out - a coat keeps a snowman cold for longer. Twist: the town was right for the wrong reason.
    Lesson: understand why something works, not just that it works.
-20. THE FIVE-SECOND RULE - "In this town, food on the floor is fine if you pick it up in five seconds." Nia times it
+20. [USED 2026-12-13 as THE FIVE SECOND RULE - twist: Gramps secretly swapped every dropped snack for 50 years] THE FIVE-SECOND RULE - "In this town, food on the floor is fine if you pick it up in five seconds." Nia times it
    with a stopwatch; Gramps eats a cookie off the floor proudly. Fact: germs can move onto wet food in under a
    second - the five-second rule is a myth (wetter food picks up more). Funny, clean, no gross close-ups.
    Lesson: a catchy rule isn't the same as a true rule.
-21. THE YAWNING CONTEST - "In this town, whoever yawns first at the meeting pays for everybody's lunch." Ned never
+21. [USED 2026-12-13 as THE YAWN CHAMPION - twist: yawns spread most between people who are close; Ned never yawned because he had no friends at work] THE YAWNING CONTEST - "In this town, whoever yawns first at the meeting pays for everybody's lunch." Ned never
    yawns... until Lou yawns at him on purpose. Fact: yawning is contagious - seeing (or even reading about) a yawn
    can make you yawn. Lesson: we copy the people around us more than we think - choose them well.
 22. THE DOOR THAT FORGOT (sequel hook for THE HOUSE WITH NO DOORS) - Dad finally puts the doors back... on the
    wrong rooms.
 
+23. THE QUIET CHAMPION OF THE LIBRARY - "In this town, the library fines you for every sound." Ivy chews gum so
+   she never hums... Fact: chewing gum can help some people focus (keep careful). Twist TBD. Lesson: small habits shape focus.
+24. THE ROOM-TEMPERATURE PROMISE - "In this town, everybody keeps their butter in the fridge, except Mae's bakery."
+   Fact: salted butter keeps safely for a few days at room temperature in a covered dish; cold butter tears bread.
+   Twist: the soft-butter bakery wins the toast contest. Lesson: know WHY a rule exists before you follow it.
+25. THE COUNT-TO-TEN TOWN - "In this town, anyone who gets angry must count to ten out loud before speaking."
+   Leo counts in his head and the town thinks he never counts. Twist: the mayor's big argument ends at "seven".
+   Fact: a short pause lets the first rush of anger fade (keep careful). Lesson: give your temper ten seconds.
+26. THE SHADOW SUNDIAL - "In this town, nobody owns a watch. We tell time by Gus's shadow." In winter the
+   shadow is long at noon and everyone shows up wrong. Fact: the sun is lower in winter, so noon shadows are longer.
+   Lesson: the same clue can mean different things in different seasons.
+
 ## Used
 - THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11), THE CROWS REMEMBER (2026-12-11)
 - THE HONEY THAT WAITED (2026-12-12, idea 11), THE HOUSE WITH NO DOORS (2026-12-12, new: doorway effect + context-dependent memory)
+- THE YAWN CHAMPION (2026-12-13, idea 21), THE FIVE SECOND RULE (2026-12-13, idea 20)

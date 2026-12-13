@@ -1,0 +1,521 @@
+{
+ "title": "THE FIVE\nSECOND RULE",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, dropped food is safe if you grab it within five seconds.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.27,
+     "talk": true
+    },
+    {
+     "who": "mia",
+     "face": "scared",
+     "pose": "shrug",
+     "x": 0.73,
+     "flip": true
+    }
+   ],
+   "cam": "punch",
+   "label": "THE FIVE-SECOND RULE",
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.5,
+     "depth": 0.9,
+     "text": "5 SECOND RULE|SINCE 1976",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "My gramps invented that rule.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face",
+   "label": "INVENTED BY GRAMPS"
+  },
+  {
+   "text": "At the science fair, I had to prove him wrong. In front of everyone.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "label": "SCIENCE FAIR: FRIDAY",
+   "bubble": {
+    "text": "He's going to cry.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Dropped toast? Three seconds. Fine.",
+   "bg": "kitchen",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.3,
+     "act": "nod"
+    },
+    {
+     "who": "mom",
+     "face": "idle",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "cam": "tilt_down",
+   "label": "3 SECONDS"
+  },
+  {
+   "text": "Dropped cookie? Four seconds. Delicious.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "laugh",
+     "pose": "hold"
+    }
+   ],
+   "cam": "whip_right",
+   "bubble": {
+    "text": "Still crunchy!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "The dog has never gotten a single crumb.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.3,
+     "act": "idle",
+     "depth": 0.3
+    }
+   ],
+   "bubble": {
+    "text": "Not one crumb.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "So for my project, I tested it.",
+   "bg": "classroom",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "cam": "tilt_down",
+   "label": "THE EXPERIMENT"
+  },
+  {
+   "text": "Dry cracker. Wet watermelon. Stopwatch.",
+   "bg": "classroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "curious",
+     "pose": "point",
+     "x": 0.25
+    },
+    {
+     "who": "leo",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.78,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "depth": 0.15,
+     "scale": 0.9
+    }
+   ],
+   "cam": "pan_right",
+   "bubble": {
+    "text": "Can I eat it after?",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "And here's what nobody tells you.",
+   "bg": "classroom",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ],
+   "cam": "whip_left"
+  },
+  {
+   "text": "Germs don't wait five seconds. They can jump on in less than one.",
+   "bg": "classroom",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "angry",
+     "pose": "point",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "cam": "punch",
+   "label": "GERMS: UNDER 1 SECOND"
+  },
+  {
+   "text": "Wet food picks up way more.",
+   "bg": "classroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "idle",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    },
+    {
+     "who": "teach",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "label": "WET FOOD = MORE GERMS"
+  },
+  {
+   "text": "The rule was a myth. And Gramps sat in the front row.",
+   "bg": "classroom",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "wave",
+     "x": 0.3
+    },
+    {
+     "who": "mia",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "cam": "crane",
+   "label": "FRIDAY",
+   "crowd": [
+    {
+     "who": "zoe",
+     "x": 0.1,
+     "act": "idle",
+     "depth": 0.7
+    },
+    {
+     "who": "max",
+     "x": 0.55,
+     "act": "idle",
+     "depth": 0.8
+    },
+    {
+     "who": "nia",
+     "x": 0.92,
+     "act": "sleep",
+     "depth": 0.7,
+     "face": "sleepy"
+    }
+   ]
+  },
+  {
+   "text": "I almost didn't say it.",
+   "bg": "classroom",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "nervous",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face"
+  },
+  {
+   "text": "But I did. The whole room gasped.",
+   "bg": "classroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "teach",
+     "face": "surprised",
+     "pose": "armsup",
+     "x": 0.25
+    },
+    {
+     "who": "leo",
+     "face": "scared",
+     "pose": "armsup",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "cam": "whip_right",
+   "crowd": [
+    {
+     "who": "zoe",
+     "x": 0.5,
+     "act": "shake",
+     "depth": 0.7,
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "text": "Gramps just smiled and stood up.",
+   "bg": "classroom",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "idle",
+     "x": 0.5
+    }
+   ],
+   "cam": "push"
+  },
+  {
+   "text": "I know, he said. I always knew.",
+   "bg": "classroom",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "idle",
+     "talk": true
+    }
+   ],
+   "cam": "push_face"
+  },
+  {
+   "text": "Then he opened his jacket. It was full of cookies.",
+   "bg": "classroom",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "laugh",
+     "pose": "armsup",
+     "x": 0.3
+    },
+    {
+     "who": "mia",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "cam": "whip_left",
+   "props": [
+    {
+     "kind": "sack",
+     "x": 0.48,
+     "depth": 0.2,
+     "scale": 0.7
+    }
+   ],
+   "bubble": {
+    "text": "Always carry backups.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "For fifty years, whenever a kid dropped a snack and cried,",
+   "bg": "living",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "idle",
+     "pose": "idle",
+     "x": 0.7,
+     "flip": true
+    },
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "idle",
+     "x": 0.25,
+     "act": "lie"
+    }
+   ],
+   "cam": "tilt_down",
+   "label": "50 YEARS AGO..."
+  },
+  {
+   "text": "Gramps counted to five and secretly swapped it.",
+   "bg": "living",
+   "frame": "medium",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "label": "THE SECRET SWAP",
+   "bubble": {
+    "text": "One... two... swap!",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "The rule was never about germs. It was about tears.",
+   "bg": "living",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face"
+  },
+  {
+   "text": "Mom went pale. She'd eaten floor toast for thirty years.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cast": [
+    {
+     "who": "mom",
+     "face": "scared",
+     "pose": "armsup",
+     "x": 0.27
+    },
+    {
+     "who": "dad",
+     "face": "laugh",
+     "pose": "idle",
+     "x": 0.73,
+     "flip": true
+    }
+   ],
+   "cam": "whip_right",
+   "bubble": {
+    "text": "THIRTY YEARS?!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "I won second place. The dog finally got a cookie.",
+   "bg": "yard",
+   "frame": "extrawide",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "cheer",
+     "pose": "armsup",
+     "x": 0.3
+    },
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "wave",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "label": "2ND PLACE",
+   "props": [
+    {
+     "kind": "trophy",
+     "x": 0.45,
+     "depth": 0.15,
+     "scale": 0.8
+    }
+   ],
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.58,
+     "act": "run",
+     "to": 0.9,
+     "depth": 0.2
+    }
+   ]
+  },
+  {
+   "text": "So check the rules you grew up with. Some are myths. Some are love in disguise.",
+   "bg": "yard",
+   "frame": "close",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "content",
+     "pose": "idle"
+    }
+   ],
+   "cam": "push_face"
+  }
+ ]
+}
