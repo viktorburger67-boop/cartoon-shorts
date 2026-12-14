@@ -823,11 +823,14 @@ def main():
     HYPE = story.get("style") == "hype"
     if story.get("chars") == "stick":  # our own stickman cast with costumes (flatstick.py), same geometry
         import flatstick
-        global draw_char, STICK
+        global draw_char, STICK, R, LEG, TH, TW, HEADY, TOPY
         STICK = True
         def draw_char(who, *a_):
             base, outfit, team = (who.split("|") + [None, None])[:3]
             return flatstick.draw_char(base, *a_, cast=CAST, outfit=outfit or None, team=team or None)
+        R, LEG, TH, TW, HEADY, TOPY = flatstick.R, flatstick.LEG, flatstick.TH, flatstick.TW, flatstick.HEADY, flatstick.TOPY
+        FRAMING["wide"]["scale"] = 0.74; FRAMING["wide3"]["scale"] = 0.64; FRAMING["extrawide"]["scale"] = 0.50
+        FRAMING["medium"]["scale"] = 1.75; FRAMING["medium2"]["scale"] = 1.15; FRAMING["close"]["scale"] = 2.30
     elif story.get("chars") == "egg":    # deadpan egg-head style with detailed clothes (flategg.py), same geometry
         import flategg
         draw_char = lambda *a_: flategg.draw_char(*a_, cast=CAST)
@@ -836,7 +839,6 @@ def main():
         draw_char = lambda *a_: flattoon.draw_char(*a_, cast=CAST)
     elif story.get("chars") == "real":   # more realistic character style (flatreal.py)
         import flatreal
-        global R, LEG, TH, TW, HEADY, TOPY
         draw_char = lambda *a_: flatreal.draw_char(*a_, cast=CAST)
         R, LEG, TH, TW, HEADY, TOPY = flatreal.R, flatreal.LEG, flatreal.TH, flatreal.TW, flatreal.HEADY, flatreal.TOPY
         FRAMING["close"]["scale"] = 2.55; FRAMING["medium"]["scale"] = 2.05; FRAMING["medium2"]["scale"] = 1.40
