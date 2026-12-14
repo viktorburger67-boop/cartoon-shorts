@@ -812,6 +812,12 @@ def main():
     RANDOM_ANIMALS = bool(story.get("random_animals", True))
     global HYPE
     HYPE = story.get("style") == "hype"
+    if story.get("chars") == "real":   # more realistic character style (flatreal.py)
+        import flatreal
+        global draw_char, R, LEG, TH, TW, HEADY, TOPY
+        draw_char = lambda *a_: flatreal.draw_char(*a_, cast=CAST)
+        R, LEG, TH, TW, HEADY, TOPY = flatreal.R, flatreal.LEG, flatreal.TH, flatreal.TW, flatreal.HEADY, flatreal.TOPY
+        FRAMING["close"]["scale"] = 2.55; FRAMING["medium"]["scale"] = 2.05; FRAMING["medium2"]["scale"] = 1.40
     with Pool(min(8, os.cpu_count() or 2)) as pool: files = pool.map(render_shot, jobs)
     if only: return
     # quick cross-dissolves when the location changes (or "trans": "dissolve"), durations unchanged
