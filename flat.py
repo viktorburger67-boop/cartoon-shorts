@@ -275,7 +275,9 @@ def grain(img, seed, amt=7):
 
 import flatbg
 import flatextras
+import flathype
 RANDOM_ANIMALS = True
+HYPE = False
 
 
 def bg_image(kind, seed=1):
@@ -517,8 +519,16 @@ def render_shot(args):
     nfr = max(1, int(round(dur * FPS)))
     fr, cast = layout(shot)
     F = FRAMING[fr]
-    bg = bg_image(shot.get("bg", "street"), seed=shot.get("seed", seed))
+    hfx = set(shot.get("fx", flathype.auto_fx(shot, i, fr) if HYPE else []))
+    if "burst" in hfx:
+        c0 = (shot.get("cast") or [{}])[0].get("face", "surprised")
+        bg = flathype.burst_bg(SW, SH, shot.get("fxcolor", flathype.FACE_COLOR.get(c0, "yellow")), seed)
+    else:
+        bg = bg_image(shot.get("bg", "street"), seed=shot.get("seed", seed))
     rnd = random.Random(seed)
+    stamp = shot.get("stamp")
+    simg = flathype.stamp_img(stamp["text"], stamp.get("color", "red"), CAPFONT, int(stamp.get("size", 190)), float(stamp.get("angle", -8))) if stamp else None
+    lines_cache = {}
     blinks = {k: sorted(rnd.uniform(0.4, max(0.5, dur)) for _ in range(int(dur / 2.6) + 1)) for k in range(len(cast))}
     bub = shot.get("bubble")
     bimg = bubble_img(bub["text"], bub.get("kind", "think")) if bub else None
@@ -620,7 +630,14 @@ def render_shot(args):
                 spr, (fx, fy) = rot_sprite(("m", c["who"], face, pose, blink, mouth, round(sc, 2), bool(c.get("flip")), step), spr, fx, fy, ang)
                 if act in ("sleep", "lie", "fall") and abs(ang) > 45: y -= TW * sc * 0.45
             frame.paste(spr, (int(x - fx), int(y - fy)), spr)
-            heads.append((x, y + TOPY * sc)); xs_now.append(x)
+            hy_ = y + TOPY * sc
+            if c.get("tag") and abs(ang) <= 45:
+                tg = c["tag"] if isinstance(c["tag"], dict) else {"text": str(c["tag"])}
+                txt_, pop_ = flathype.tag_text(tg, tl)
+                ti = flathype.tag_img(txt_, CAPFONT, (40 * SS + 30 * sc) * (1 + 0.25 * pop_), tg.get("color", "red"))
+                frame.paste(ti, (int(x - ti.width / 2), int(hy_ - 18 * sc - ti.height)), ti)
+                hy_ -= 18 * sc + flathype.tag_img(txt_, CAPFONT, 40 * SS + 30 * sc, tg.get("color", "red")).height
+            heads.append((x, hy_)); xs_now.append(x)
             if abs(ang) > 45:   # lying: the whole body is horizontal, keep it all in frame
                 xs_now.append(x - (fx - 0) + spr.width * 0.5 - spr.width * 0.5 + (spr.width - fx)); xs_now.append(x - fx)
             if act == "sleep":
@@ -661,6 +678,28 @@ def render_shot(args):
             crop = camera_view(frame, cam_now, tl, dur, keep)
         else:
             crop = camera_view(frame, cam, tl, dur, keep)
+        if hfx or HYPE:   # hype edit: speed lines, beat pulse, shake, flash
+            if "lines" in hfx:
+                kk = int(tl * 15)
+                if kk not in lines_cache: lines_cache.clear(); lines_cache[kk] = flathype.speed_lines(W, H, seed * 31 + kk)
+                crop = crop.convert("RGBA"); crop.alpha_composite(lines_cache[kk]); crop = crop.convert("RGB")
+            s_z, dx_, dy_ = 1.0, 0.0, 0.0
+            if HYPE:
+                for cw0, cw1, _ in caps:
+                    if 0 <= t - cw0 < 0.16 and cw0 > t0 + 0.05: s_z += 0.035 * (1 - (t - cw0) / 0.16)
+            if "shake" in hfx and tl < 0.45:
+                amp = 26 * (1 - tl / 0.45); rs = random.Random(seed * 1000 + f)
+                dx_, dy_ = rs.uniform(-amp, amp), rs.uniform(-amp, amp); s_z = max(s_z, 1.04)
+            if s_z != 1.0 or dx_ or dy_: crop = flathype.affine(crop, s_z, dx_, dy_)
+            if "flash" in hfx and tl < 0.12:
+                crop = Image.blend(crop.convert("RGB"), Image.new("RGB", (W, H), (255, 255, 255)), 0.85 * (1 - tl / 0.12))
+        if simg is not None:   # sticker word that slams in
+            at_ = float(stamp.get("at", 0.15))
+            if tl >= at_:
+                u_ = min(1.0, (tl - at_) / 0.12); sc_ = 1.0 + 0.8 * (1 - _out(u_))
+                si = simg.resize((max(1, int(simg.width * sc_)), max(1, int(simg.height * sc_))), Image.BILINEAR) if sc_ != 1 else simg
+                sx = float(stamp.get("x", 0.72)) * W; sy = float(stamp.get("y", 0.30)) * H
+                crop = crop.convert("RGBA"); crop.alpha_composite(si, (int(min(max(sx - si.width / 2, 0), W - si.width)), int(min(max(sy - si.height / 2, 0), H - si.height)))); crop = crop.convert("RGB")
         if limg is not None:   # top label (mute-friendly hook / time jumps / counters)
             s_ = min(1.0, 0.6 + 0.4 * tl / 0.12)
             li = limg if s_ >= 1 else limg.resize((max(1, int(limg.width * s_)), max(1, int(limg.height * s_))), Image.BILINEAR)
@@ -771,6 +810,8 @@ def main():
     from multiprocessing import Pool
     global RANDOM_ANIMALS
     RANDOM_ANIMALS = bool(story.get("random_animals", True))
+    global HYPE
+    HYPE = story.get("style") == "hype"
     with Pool(min(8, os.cpu_count() or 2)) as pool: files = pool.map(render_shot, jobs)
     if only: return
     # quick cross-dissolves when the location changes (or "trans": "dissolve"), durations unchanged
