@@ -278,9 +278,12 @@ import flatextras
 import flathype
 RANDOM_ANIMALS = True
 HYPE = False
+STICK = False
 
 
 def bg_image(kind, seed=1):
+    import flatpaint
+    if kind in flatpaint.KINDS: return flatpaint.bg_image(kind, seed, SW, SH)
     return flatbg.bg_image(kind, seed, SW, SH)
 
 
@@ -519,6 +522,12 @@ def render_shot(args):
     nfr = max(1, int(round(dur * FPS)))
     fr, cast = layout(shot)
     F = FRAMING[fr]
+    if STICK:   # costumes: encode outfit/team into the sprite key
+        def _enc(c):
+            if c.get("outfit") or c.get("team"): c = dict(c, who=f'{c.get("who", "gus")}|{c.get("outfit", "")}|{c.get("team", "")}')
+            return c
+        cast = [_enc(c) for c in cast]
+        shot = dict(shot, crowd=[_enc(c) for c in shot.get("crowd", [])])
     hfx = set(shot.get("fx", flathype.auto_fx(shot, i, fr) if HYPE else []))
     if "burst" in hfx:
         c0 = (shot.get("cast") or [{}])[0].get("face", "surprised")
@@ -812,9 +821,18 @@ def main():
     RANDOM_ANIMALS = bool(story.get("random_animals", True))
     global HYPE
     HYPE = story.get("style") == "hype"
-    if story.get("chars") == "toon":   # glossy toon-3D character style (flattoon.py), same geometry
+    if story.get("chars") == "stick":  # our own stickman cast with costumes (flatstick.py), same geometry
+        import flatstick
+        global draw_char, STICK
+        STICK = True
+        def draw_char(who, *a_):
+            base, outfit, team = (who.split("|") + [None, None])[:3]
+            return flatstick.draw_char(base, *a_, cast=CAST, outfit=outfit or None, team=team or None)
+    elif story.get("chars") == "egg":    # deadpan egg-head style with detailed clothes (flategg.py), same geometry
+        import flategg
+        draw_char = lambda *a_: flategg.draw_char(*a_, cast=CAST)
+    elif story.get("chars") == "toon":   # glossy toon-3D character style (flattoon.py), same geometry
         import flattoon
-        global draw_char
         draw_char = lambda *a_: flattoon.draw_char(*a_, cast=CAST)
     elif story.get("chars") == "real":   # more realistic character style (flatreal.py)
         import flatreal

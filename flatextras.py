@@ -178,6 +178,38 @@ def prop(kind, scale=1.0, text=""):
         c.rect(-60, -40, 60, 0, (150, 104, 66)); c.rect(-12, -110, 12, -40, g)
         c.d.chord([c.P(-80, -260), c.P(80, -100)], 0, 180, fill=g, outline=INK, width=c.w)
         c.rect(-80, -182, 80, -176, g, 0, 0)
+    elif kind == "tower":        # a white marble bell tower that leans; text = number of floors (default 8)
+        floors = int(text) if str(text).isdigit() else 8
+        fh = 120; w = 260; H = floors * fh + 80
+        c = C(900, H + 160, scale, 300, H + 140)
+        ang = math.radians(float(5.5))
+        def T(x, y): return (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang))
+        c.poly([T(-w / 2 - 20, 0), T(w / 2 + 20, 0), T(w / 2 + 20, -40), T(-w / 2 - 20, -40)], (226, 222, 210))
+        for f in range(floors):
+            y0 = -40 - f * fh; y1 = y0 - fh; ww = w if f < floors - 1 else w * 0.78
+            body = (246, 242, 230) if f % 2 == 0 else (238, 234, 222)
+            c.poly([T(-ww / 2, y0), T(ww / 2, y0), T(ww / 2, y1), T(-ww / 2, y1)], body, 5)
+            c.poly([T(ww * 0.18, y0), T(ww / 2, y0), T(ww / 2, y1), T(ww * 0.18, y1)], (214, 210, 198), 0)
+            c.poly([T(-ww / 2 - 10, y1 + 10), T(ww / 2 + 10, y1 + 10), T(ww / 2 + 10, y1), T(-ww / 2 - 10, y1)], (226, 222, 210), 4)
+            n = 5 if f < floors - 1 else 4
+            for k in range(n):
+                ax = -ww / 2 + ww * (k + 0.5) / n; aw = ww / n * 0.30
+                c.poly([T(ax - aw, y0 - 14), T(ax + aw, y0 - 14), T(ax + aw, y1 + 40), T(ax, y1 + 22), T(ax - aw, y1 + 40)], (120, 116, 110), 0)
+        if floors >= 6:
+            yb = -40 - floors * fh
+            c.poly([T(-w * 0.30, yb), T(w * 0.30, yb), T(w * 0.30, yb - 60), T(-w * 0.30, yb - 60)], (240, 236, 226), 5)
+    elif kind == "anvil":
+        c = C(420, 300, scale, 210, 280); m = (70, 74, 86)
+        c.rect(-60, -110, 60, 0, (110, 80, 54), 8)
+        c.poly([(-170, -200), (120, -200), (170, -170), (60, -150), (60, -110), (-60, -110), (-60, -150), (-120, -170)], m)
+        c.line([(-150, -192), (100, -192)], (150, 156, 170), 6)
+    elif kind == "banner":       # text = colour name
+        col = {"red": (200, 52, 52), "blue": (52, 96, 200), "teal": (34, 140, 140), "green": (52, 150, 90), "gold": (220, 170, 40),
+               "purple": (120, 64, 170)}.get(text or "red", (200, 52, 52))
+        c = C(260, 900, scale, 60, 880)
+        c.rect(-10, -860, 10, 0, (130, 92, 60), 0, 5)
+        c.poly([(10, -840), (190, -840), (190, -520), (100, -580), (10, -520)], col)
+        c.ell(100, -720, 44, 44, (250, 240, 210), 5)
     else:
         return prop("crate", scale, text)
     return c.done(False)
