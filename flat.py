@@ -812,9 +812,13 @@ def main():
     RANDOM_ANIMALS = bool(story.get("random_animals", True))
     global HYPE
     HYPE = story.get("style") == "hype"
-    if story.get("chars") == "real":   # more realistic character style (flatreal.py)
+    if story.get("chars") == "toon":   # glossy toon-3D character style (flattoon.py), same geometry
+        import flattoon
+        global draw_char
+        draw_char = lambda *a_: flattoon.draw_char(*a_, cast=CAST)
+    elif story.get("chars") == "real":   # more realistic character style (flatreal.py)
         import flatreal
-        global draw_char, R, LEG, TH, TW, HEADY, TOPY
+        global R, LEG, TH, TW, HEADY, TOPY
         draw_char = lambda *a_: flatreal.draw_char(*a_, cast=CAST)
         R, LEG, TH, TW, HEADY, TOPY = flatreal.R, flatreal.LEG, flatreal.TH, flatreal.TW, flatreal.HEADY, flatreal.TOPY
         FRAMING["close"]["scale"] = 2.55; FRAMING["medium"]["scale"] = 2.05; FRAMING["medium2"]["scale"] = 1.40
@@ -833,7 +837,24 @@ def main():
     open(f"{wd}/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in files))
     open(f"{wd}/alist.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in segs))
     subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/list.txt" -c copy "{wd}/video.mp4"', shell=True, check=True)
-    subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/alist.txt" -af "apad=pad_dur=0.6,loudnorm=I=-14:TP=-1.5" -ar 44100 -c:a aac -b:a 192k "{wd}/voice.m4a"', shell=True, check=True)
+    mood = story.get("music", "none")
+    if mood and mood != "none":   # original synthesised background music, ducked under the voice (flatmusic.py)
+        import flatmusic
+        subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/alist.txt" -af "apad=pad_dur=0.6" -ar 44100 -ac 1 "{wd}/voice_full.wav"', shell=True, check=True)
+        with wave.open(f"{wd}/voice_full.wav") as wf: v = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
+        mus = flatmusic.make(len(v) / 44100, mood, seed=int(story.get("music_seed", 7)))
+        mus = np.pad(mus, (0, max(0, len(v) - len(mus))))[:len(v)]
+        act = np.abs(v) > 0.02
+        vr = float(np.sqrt(np.mean(v[act] ** 2))) if act.any() else 0.1
+        mr = float(np.sqrt(np.mean(mus ** 2))) or 1.0
+        lvl = float(story.get("music_level", 0.20)) * vr / mr
+        mix = v + flatmusic.duck(mus, v, depth=0.5, level=lvl)[:len(v)]
+        mix = mix / max(1.0, float(np.max(np.abs(mix))) / 0.98)
+        with wave.open(f"{wd}/mix.wav", "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(44100); wf.writeframes((mix * 32767).astype(np.int16).tobytes())
+        subprocess.run(f'ffmpeg -loglevel error -y -i "{wd}/mix.wav" -af "loudnorm=I=-14:TP=-1.5" -ar 44100 -c:a aac -b:a 192k "{wd}/voice.m4a"', shell=True, check=True)
+    else:
+        subprocess.run(f'ffmpeg -loglevel error -y -f concat -safe 0 -i "{wd}/alist.txt" -af "apad=pad_dur=0.6,loudnorm=I=-14:TP=-1.5" -ar 44100 -c:a aac -b:a 192k "{wd}/voice.m4a"', shell=True, check=True)
     subprocess.run(f'ffmpeg -loglevel error -y -i "{wd}/video.mp4" -i "{wd}/voice.m4a" -map 0:v -map 1:a -c:v copy -c:a copy -shortest -movflags +faststart "{out}"', shell=True, check=True)
     print("done", out, flush=True)
 

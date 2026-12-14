@@ -1,0 +1,563 @@
+{
+ "title": "FORTY YEARS\nOF FRUITCAKE",
+ "speed": 1.05,
+ "random_animals": false,
+ "shots": [
+  {
+   "text": "Everyone can see how many lies you told today.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "ZERO LIES... SO FAR",
+   "cast": [
+    {
+     "who": "max",
+     "face": "scared",
+     "pose": "idle",
+     "act": "shake",
+     "x": 0.3,
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 0,
+      "to": 0,
+      "color": "green"
+     }
+    },
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.53,
+     "depth": 0.1,
+     "scale": 1.4
+    }
+   ]
+  },
+  {
+   "text": "Mine said zero. Then Grandma brought the fruitcake.",
+   "bg": "living",
+   "frame": "close",
+   "cam": "whip_right",
+   "label": "CHRISTMAS DAY",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "hold"
+    }
+   ]
+  },
+  {
+   "text": "Same fruitcake, every Christmas, for forty years.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "40 YEARS OF FRUITCAKE",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "depth": 0.2
+    },
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.2,
+     "scale": 1.1
+    },
+    {
+     "kind": "sign",
+     "x": 0.18,
+     "depth": 0.4,
+     "text": "MERRY|CHRISTMAS",
+     "scale": 0.9
+    }
+   ],
+   "crowd": [
+    {
+     "who": "dad",
+     "x": 0.85,
+     "act": "idle",
+     "depth": 0.6,
+     "face": "nervous",
+     "flip": true
+    },
+    {
+     "who": "mom",
+     "x": 0.72,
+     "act": "idle",
+     "depth": 0.7,
+     "face": "nervous",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Grandma's counter always said one. Nobody knew why.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "push",
+   "label": "GRANDMA: 1 LIE ???",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "smug",
+     "pose": "idle",
+     "x": 0.3,
+     "tag": {
+      "text": "LIES: 1"
+     }
+    },
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "???",
+    "color": "yellow",
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "text": "Dad took a bite. Delicious!",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cam": "whip_left",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "cheer",
+     "talk": true,
+     "tag": {
+      "text": "LIES: 7"
+     }
+    }
+   ],
+   "stamp": {
+    "text": "YUM?!",
+    "color": "orange",
+    "x": 0.8,
+    "y": 0.56
+   }
+  },
+  {
+   "text": "His counter jumped to eight.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cam": "punch",
+   "label": "DAD: 8 LIES",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "scared",
+     "pose": "idle",
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 7,
+      "to": 8,
+      "at": 0.2,
+      "roll": 0.2
+     }
+    }
+   ],
+   "stamp": {
+    "text": "+1",
+    "color": "red",
+    "x": 0.8,
+    "y": 0.3,
+    "at": 0.3
+   }
+  },
+  {
+   "text": "Mom said, best one yet! Nine.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cam": "pan_right",
+   "label": "MOM: 9 LIES",
+   "cast": [
+    {
+     "who": "mom",
+     "face": "happy",
+     "pose": "armsup",
+     "talk": true,
+     "x": 0.3,
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 8,
+      "to": 9,
+      "at": 0.6,
+      "roll": 0.2
+     }
+    },
+    {
+     "who": "dad",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.75,
+     "flip": true,
+     "tag": {
+      "text": "LIES: 8"
+     }
+    }
+   ]
+  },
+  {
+   "text": "Even the dog left the house.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "point",
+     "x": 0.82,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.12,
+     "depth": 0.1,
+     "scale": 1.2
+    }
+   ],
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.55,
+     "to": 0.05,
+     "act": "run",
+     "depth": 0.55,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "NOPE",
+    "color": "red",
+    "x": 0.3,
+    "y": 0.45,
+    "at": 0.4
+   }
+  },
+  {
+   "text": "Then Grandma asked me. Do you love it?",
+   "bg": "living",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "THE QUESTION",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "idle",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "text": "Everyone stared at my zero.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "max",
+     "face": "scared",
+     "pose": "idle",
+     "act": "shake",
+     "x": 0.5,
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 0,
+      "to": 0,
+      "color": "green"
+     }
+    }
+   ],
+   "crowd": [
+    {
+     "who": "dad",
+     "x": 0.15,
+     "act": "idle",
+     "depth": 0.6,
+     "face": "scared"
+    },
+    {
+     "who": "mom",
+     "x": 0.3,
+     "act": "idle",
+     "depth": 0.7,
+     "face": "scared"
+    },
+    {
+     "who": "ivy",
+     "x": 0.8,
+     "act": "idle",
+     "depth": 0.6,
+     "face": "curious",
+     "flip": true
+    },
+    {
+     "who": "gramps",
+     "x": 0.92,
+     "act": "sleep",
+     "depth": 0.8,
+     "face": "sleepy",
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cat",
+     "x": 0.65,
+     "act": "idle",
+     "depth": 0.3,
+     "flip": true
+    }
+   ],
+   "fx": [
+    "lines"
+   ]
+  },
+  {
+   "text": "So I said it. Grandma, it tastes like a brick.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "whip_right",
+   "label": "STILL 0 LIES",
+   "cast": [
+    {
+     "who": "max",
+     "face": "nervous",
+     "pose": "shrug",
+     "talk": true,
+     "x": 0.3,
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 0,
+      "to": 0,
+      "color": "green"
+     }
+    },
+    {
+     "who": "ivy",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "BRICK",
+    "color": "orange",
+    "x": 0.5,
+    "y": 0.58,
+    "at": 0.9
+   }
+  },
+  {
+   "text": "Silence. Then Grandma burst out laughing.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "punch",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "laugh",
+     "pose": "armsup",
+     "act": "jump",
+     "x": 0.3
+    },
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "fx": [
+    "flash",
+    "shake",
+    "lines"
+   ]
+  },
+  {
+   "text": "Finally! I hate fruitcake!",
+   "bg": "living",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "GRANDMA HATES IT TOO",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "laugh",
+     "pose": "idle",
+     "talk": true
+    }
+   ],
+   "stamp": {
+    "text": "!!!",
+    "color": "yellow",
+    "x": 0.82,
+    "y": 0.28,
+    "at": 0.2
+   }
+  },
+  {
+   "text": "Forty years ago, Grandpa said he loved it.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cam": "drift",
+   "label": "40 YEARS AGO",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "cheer",
+     "x": 0.3
+    },
+    {
+     "who": "ivy",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.53,
+     "depth": 0.1,
+     "scale": 1.1
+    }
+   ]
+  },
+  {
+   "text": "Everyone turned to Grandpa. His counter said one.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "whip_left",
+   "label": "GRANDPA: 1 LIE",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.3,
+     "tag": {
+      "text": "LIES: 1"
+     }
+    },
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "?!",
+    "color": "red",
+    "x": 0.8,
+    "y": 0.3,
+    "at": 0.5
+   }
+  },
+  {
+   "text": "I only said it to be polite, he whispered.",
+   "bg": "living",
+   "frame": "close",
+   "cam": "push_face",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "sad",
+     "pose": "idle",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "text": "One polite lie. Forty years of fruitcake.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "1 LIE = 40 FRUITCAKES",
+   "cast": [
+    {
+     "who": "max",
+     "face": "laugh",
+     "pose": "cheer",
+     "x": 0.5,
+     "tag": {
+      "text": "LIES: {n}",
+      "from": 0,
+      "to": 0,
+      "color": "green"
+     }
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.22,
+     "depth": 0.15,
+     "scale": 1.0
+    }
+   ],
+   "crowd": [
+    {
+     "who": "ivy",
+     "x": 0.75,
+     "act": "dance",
+     "depth": 0.6,
+     "face": "laugh"
+    },
+    {
+     "who": "gramps",
+     "x": 0.9,
+     "act": "dance",
+     "depth": 0.7,
+     "face": "laugh",
+     "flip": true
+    },
+    {
+     "who": "dad",
+     "x": 0.1,
+     "act": "lie",
+     "depth": 0.7,
+     "face": "content"
+    }
+   ]
+  }
+ ],
+ "style": "hype",
+ "chars": "toon",
+ "music": "playful"
+}
