@@ -1,0 +1,602 @@
+{
+ "title": "THE LUNCH\nSHADOW",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, nobody eats lunch until Gus's shadow is as tall as Gus.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "NO LUNCH TILL HIS SHADOW SAYS",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.3
+    },
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "point",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "I'm not THAT short.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Then December came. And his shadow never got that short.",
+   "bg": "street",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "DECEMBER: NO LUNCH",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "scared",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The answer was hiding on the oldest sign in town.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "THE OLDEST SIGN...",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.7,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.3,
+     "depth": 0.35,
+     "text": "???|EST. 1902",
+     "scale": 1.0
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mae",
+     "x": 0.95,
+     "act": "idle",
+     "depth": 0.9,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "But nobody looked. For three whole weeks.",
+   "bg": "street",
+   "frame": "wide",
+   "label": "DAY 21: NO LUNCH",
+   "cast": [
+    {
+     "who": "tim",
+     "face": "sad",
+     "pose": "idle",
+     "act": "lie",
+     "x": 0.2
+    },
+    {
+     "who": "mae",
+     "face": "sad",
+     "pose": "shrug",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "I can smell soup...",
+    "who": 1,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "The baker cried into his bread.",
+   "bg": "shop",
+   "frame": "medium",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "sad",
+     "pose": "hold",
+     "act": "shake"
+    }
+   ],
+   "bubble": {
+    "text": "Not yet, baguette.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "So the town tried everything.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "tilt_down",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.5
+    }
+   ],
+   "crowd": [
+    {
+     "who": "lou",
+     "x": 0.15,
+     "act": "run",
+     "to": 0.4,
+     "depth": 0.7
+    },
+    {
+     "who": "mae",
+     "x": 0.85,
+     "act": "jump",
+     "depth": 0.8
+    },
+    {
+     "who": "pip",
+     "x": 0.35,
+     "act": "dance",
+     "depth": 0.95
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.9,
+     "to": 0.6,
+     "act": "walk",
+     "depth": 0.4,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Gus stood on a crate. His shadow grew too.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "pan_right",
+   "label": "PLAN A: CRATE",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "happy",
+     "pose": "armsup",
+     "x": 0.35
+    },
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "hips",
+     "x": 0.8,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "crate",
+     "x": 0.35,
+     "depth": 0.1,
+     "scale": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Lou lent him a tall hat. The shadow got a tall hat.",
+   "bg": "street",
+   "frame": "medium",
+   "cam": "whip_left",
+   "label": "PLAN B: TALL HAT",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    },
+    {
+     "who": "gus",
+     "face": "surprised",
+     "pose": "shrug",
+     "x": 0.72,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Shadow is winning.",
+    "who": 1,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Tim snuck a sandwich. The street gasped.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "whip_right",
+   "cast": [
+    {
+     "who": "tim",
+     "face": "nervous",
+     "pose": "hold",
+     "act": "run",
+     "x": 0.15,
+     "to": 0.55
+    }
+   ],
+   "crowd": [
+    {
+     "who": "ivy",
+     "x": 0.85,
+     "act": "idle",
+     "depth": 0.6,
+     "face": "surprised",
+     "flip": true
+    },
+    {
+     "who": "pip",
+     "x": 0.7,
+     "act": "fall",
+     "depth": 0.8,
+     "face": "surprised"
+    }
+   ],
+   "bubble": {
+    "text": "It's for my dog!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Then the doctor did the math.",
+   "bg": "clinic",
+   "frame": "medium",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "curious",
+     "pose": "think"
+    }
+   ],
+   "bubble": {
+    "text": "Carry the sun...",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "And here's what nobody tells you. In winter, the sun stays low all day.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "punch",
+   "label": "WINTER SUN STAYS LOW",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "surprised",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mae",
+     "x": 0.8,
+     "act": "idle",
+     "depth": 0.7,
+     "flip": true
+    },
+    {
+     "who": "gus",
+     "x": 0.62,
+     "act": "idle",
+     "depth": 0.6,
+     "face": "curious",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "So even at noon, shadows stay long.",
+   "bg": "street",
+   "frame": "close",
+   "cam": "push_face",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And on the shortest day of the year, noon shadows are the longest.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "pull",
+   "label": "SHORTEST DAY = LONGEST SHADOW",
+   "cast": [
+    {
+     "who": "doc",
+     "face": "idle",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    },
+    {
+     "who": "ned",
+     "face": "scared",
+     "pose": "armsup",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "At this rate, nobody would eat lunch for months.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "crane",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "sad",
+     "pose": "idle",
+     "act": "lie",
+     "x": 0.2
+    }
+   ],
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.6,
+     "act": "sleep",
+     "depth": 0.7,
+     "face": "sleepy"
+    },
+    {
+     "who": "lou",
+     "x": 0.85,
+     "act": "crawl",
+     "depth": 0.8
+    }
+   ],
+   "animals": [
+    {
+     "kind": "chicken",
+     "x": 0.45,
+     "act": "peck",
+     "depth": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Then Ivy scrubbed the founder's very first sign.",
+   "bg": "yard",
+   "frame": "wide",
+   "cam": "tilt_down",
+   "label": "THE FIRST SIGN",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "curious",
+     "pose": "point",
+     "x": 0.8,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.36,
+     "depth": 0.5,
+     "text": "LUNCH WHEN THE SHADOW|IS SHORTEST",
+     "scale": 1.0
+    }
+   ]
+  },
+  {
+   "text": "It didn't say short. It said shortest.",
+   "bg": "yard",
+   "frame": "close",
+   "cam": "punch",
+   "label": "NOT SHORT. SHORTEST.",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Because every day, summer or winter, shadows are shortest at noon.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "drift",
+   "label": "SHADOWS: SHORTEST AT NOON",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.25,
+     "talk": true
+    },
+    {
+     "who": "gus",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Somebody had copied the rule wrong.",
+   "bg": "street",
+   "frame": "medium",
+   "cam": "whip_left",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "hips",
+     "x": 0.3
+    },
+    {
+     "who": "lou",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Not me. Probably.",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "The man who copied it? Gus's grandpa. He had terrible handwriting.",
+   "bg": "street",
+   "frame": "close",
+   "cam": "whip_right",
+   "label": "GUS'S GRANDPA DID IT",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "nervous",
+     "pose": "idle"
+    }
+   ],
+   "bubble": {
+    "text": "He spelled pie P-Y.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "At noon, the whole town watched his shadow stop shrinking.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "12:00",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "content",
+     "pose": "idle",
+     "x": 0.5
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mae",
+     "x": 0.15,
+     "act": "idle",
+     "depth": 0.7
+    },
+    {
+     "who": "tim",
+     "x": 0.3,
+     "act": "idle",
+     "depth": 0.85
+    },
+    {
+     "who": "pip",
+     "x": 0.75,
+     "act": "idle",
+     "depth": 0.75,
+     "flip": true
+    },
+    {
+     "who": "ivy",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.9,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "And everybody ate. Even the pig.",
+   "bg": "street",
+   "frame": "wide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "laugh",
+     "pose": "cheer",
+     "act": "dance",
+     "x": 0.25
+    },
+    {
+     "who": "gus",
+     "face": "happy",
+     "pose": "armsup",
+     "act": "jump",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "depth": 0.3
+    },
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.3,
+     "scale": 0.7
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.55,
+     "act": "idle",
+     "depth": 0.2
+    }
+   ]
+  },
+  {
+   "text": "So if a rule stops making sense, go read the original.",
+   "bg": "street",
+   "frame": "medium",
+   "cam": "push_face",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "smug",
+     "pose": "point",
+     "talk": false
+    }
+   ]
+  }
+ ]
+}

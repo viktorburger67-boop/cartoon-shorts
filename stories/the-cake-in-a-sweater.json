@@ -1,0 +1,643 @@
+{
+ "title": "THE CAKE IN\nA SWEATER",
+ "speed": 1.05,
+ "random_animals": true,
+ "shots": [
+  {
+   "text": "In this town, my gramps puts a sweater on the ice cream cake.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "GRAMPS DRESSES THE CAKE",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.28
+    },
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "point",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.5,
+     "depth": 0.1,
+     "scale": 1.2
+    },
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.1,
+     "scale": 1.4
+    }
+   ],
+   "bubble": {
+    "text": "It's cashmere.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "I bet my whole allowance it would melt first.",
+   "bg": "kitchen",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "I BET MY ALLOWANCE",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And on my sister's birthday, somebody paid.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "whip_right",
+   "label": "MIA'S BIRTHDAY...",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.3
+    },
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Gramps knits sweaters for everything cold.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "tilt_down",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.3
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cat",
+     "x": 0.75,
+     "act": "idle",
+     "depth": 0.3,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Purl two, love you.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "The milk. The butter. The ice cubes.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cam": "pan_right",
+   "label": "THE MILK HAS A SCARF",
+   "cast": [
+    {
+     "who": "mom",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.3
+    },
+    {
+     "who": "dad",
+     "face": "content",
+     "pose": "shrug",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "Even the mailman's popsicle wears a scarf.",
+   "bg": "street",
+   "frame": "extrawide",
+   "cam": "crane",
+   "cast": [
+    {
+     "who": "leo",
+     "face": "happy",
+     "pose": "wave",
+     "x": 0.7,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.3,
+     "depth": 0.35,
+     "text": "POPSICLE SCARVES|2 FOR 1",
+     "scale": 1.0
+    }
+   ],
+   "crowd": [
+    {
+     "who": "boss",
+     "x": 0.55,
+     "to": 0.9,
+     "act": "walk",
+     "depth": 0.8
+    },
+    {
+     "who": "nia",
+     "x": 0.95,
+     "act": "dance",
+     "depth": 0.9
+    }
+   ],
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.5,
+     "to": 0.9,
+     "act": "run",
+     "depth": 0.5
+    }
+   ]
+  },
+  {
+   "text": "But everybody knows sweaters make things warm.",
+   "bg": "bedroom",
+   "frame": "close",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ],
+   "bubble": {
+    "text": "I'm basically a scientist.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "That's literally their job.",
+   "bg": "bedroom",
+   "frame": "wide",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "max",
+     "face": "laugh",
+     "pose": "shrug",
+     "x": 0.3
+    },
+    {
+     "who": "leo",
+     "face": "laugh",
+     "pose": "point",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "So for Mia's party, we did a test.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cam": "tilt_down",
+   "label": "THE TEST",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.25
+    },
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "zoe",
+     "x": 0.45,
+     "act": "dance",
+     "depth": 0.8
+    },
+    {
+     "who": "nia",
+     "x": 0.6,
+     "act": "jump",
+     "depth": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Two ice cream cakes. Same table. Next to the fireplace.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "pan_left",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.2
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.62,
+     "depth": 0.1,
+     "scale": 1.3
+    },
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.1,
+     "scale": 1.3
+    },
+    {
+     "kind": "cake",
+     "x": 0.74,
+     "depth": 0.1,
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Mine, naked. Gramps's, in a tiny green sweater.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.28
+    },
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "hold",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "It has a pocket.",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Ten minutes. Mine started sweating.",
+   "bg": "living",
+   "frame": "close",
+   "cam": "whip_left",
+   "label": "10 MINUTES",
+   "cast": [
+    {
+     "who": "max",
+     "face": "nervous",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Thirty minutes. The dog was licking the table.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "follow",
+   "label": "30 MINUTES",
+   "cast": [
+    {
+     "who": "dad",
+     "face": "surprised",
+     "pose": "point",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "x": 0.35,
+     "depth": 0.3
+    }
+   ],
+   "animals": [
+    {
+     "kind": "dog",
+     "x": 0.35,
+     "act": "idle",
+     "depth": 0.25
+    }
+   ]
+  },
+  {
+   "text": "One hour. Mine was soup.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "punch",
+   "label": "1 HOUR",
+   "cast": [
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "shrug",
+     "x": 0.3
+    },
+    {
+     "who": "mia",
+     "face": "angry",
+     "pose": "hips",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "My birthday soup?!",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Gramps's cake? Still perfect.",
+   "bg": "living",
+   "frame": "close",
+   "cam": "whip_right",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And here's what nobody tells you. A sweater doesn't make heat.",
+   "bg": "classroom",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "SWEATERS DON'T MAKE HEAT",
+   "cast": [
+    {
+     "who": "teach",
+     "face": "idle",
+     "pose": "point",
+     "x": 0.28,
+     "talk": true
+    },
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "You do.",
+   "bg": "classroom",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "YOU MAKE THE HEAT",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Wool just slows heat from moving in or out.",
+   "bg": "classroom",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "WOOL SLOWS HEAT",
+   "cast": [
+    {
+     "who": "teach",
+     "face": "happy",
+     "pose": "point",
+     "x": 0.3,
+     "talk": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "zoe",
+     "x": 0.6,
+     "act": "idle",
+     "depth": 0.7,
+     "flip": true
+    },
+    {
+     "who": "leo",
+     "x": 0.8,
+     "act": "sleep",
+     "depth": 0.8,
+     "face": "sleepy"
+    },
+    {
+     "who": "nia",
+     "x": 0.95,
+     "act": "idle",
+     "depth": 0.9,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "On you, it keeps your heat in. On a cake, it keeps the room's heat out.",
+   "bg": "living",
+   "frame": "wide",
+   "cam": "pull",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "happy",
+     "pose": "idle",
+     "x": 0.25
+    },
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "think",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.5,
+     "depth": 0.1,
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "text": "I paid Gramps my allowance.",
+   "bg": "living",
+   "frame": "medium",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "hold",
+     "x": 0.3
+    },
+    {
+     "who": "gramps",
+     "face": "laugh",
+     "pose": "cheer",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Yarn money!",
+    "who": 1,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Then I asked how he knew the science.",
+   "bg": "yard",
+   "frame": "wide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.15,
+     "to": 0.4
+    },
+    {
+     "who": "gramps",
+     "face": "content",
+     "pose": "idle",
+     "x": 0.78,
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "chicken",
+     "x": 0.55,
+     "act": "peck",
+     "depth": 0.6
+    }
+   ]
+  },
+  {
+   "text": "He shrugged. Science? My grandma did it. I just checked that it worked.",
+   "bg": "yard",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "NO SCIENCE. JUST CHECKING.",
+   "cast": [
+    {
+     "who": "gramps",
+     "face": "smug",
+     "pose": "shrug",
+     "talk": true
+    }
+   ]
+  },
+  {
+   "text": "Mia got the coldest birthday cake in history.",
+   "bg": "living",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "HAPPY BIRTHDAY MIA",
+   "cast": [
+    {
+     "who": "mia",
+     "face": "laugh",
+     "pose": "cheer",
+     "act": "jump",
+     "x": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "cake",
+     "x": 0.3,
+     "depth": 0.1,
+     "scale": 1.3
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mom",
+     "x": 0.15,
+     "act": "dance",
+     "depth": 0.8
+    },
+    {
+     "who": "dad",
+     "x": 0.85,
+     "act": "dance",
+     "depth": 0.8,
+     "flip": true
+    },
+    {
+     "who": "zoe",
+     "x": 0.7,
+     "act": "idle",
+     "depth": 0.9
+    }
+   ]
+  },
+  {
+   "text": "So before you laugh at a weird rule, test it. My ice cream wears a sweater now.",
+   "bg": "kitchen",
+   "frame": "medium",
+   "cam": "push_face",
+   "cast": [
+    {
+     "who": "max",
+     "face": "content",
+     "pose": "hold",
+     "talk": false
+    }
+   ],
+   "bubble": {
+    "text": "Size small.",
+    "who": 0,
+    "kind": "think"
+   }
+  }
+ ]
+}

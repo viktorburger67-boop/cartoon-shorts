@@ -87,7 +87,7 @@ Facts below are well established; keep the wording careful (no exaggeration).
    Nia jogs at a steady pace and... Fact: steady pacing uses less energy than stop-and-go sprints.
    Lesson: steady beats frantic.
 
-19. THE THERMOS SNOWMAN - "In this town, everybody builds snowmen in coats and scarves to keep them warm." Except
+19. [USED 2026-12-14 as THE CAKE IN A SWEATER - reworked: Gramps knits sweaters for the ice cream cake; birthday melt test by the fireplace; twist: Gramps never knew the science, he just kept checking that it worked] THE THERMOS SNOWMAN - "In this town, everybody builds snowmen in coats and scarves to keep them warm." Except
    Tim, who laughs - until his naked snowman melts first. Fact: insulation doesn't make heat, it slows heat moving
    in OR out - a coat keeps a snowman cold for longer. Twist: the town was right for the wrong reason.
    Lesson: understand why something works, not just that it works.
@@ -109,11 +109,22 @@ Facts below are well established; keep the wording careful (no exaggeration).
 25. THE COUNT-TO-TEN TOWN - "In this town, anyone who gets angry must count to ten out loud before speaking."
    Leo counts in his head and the town thinks he never counts. Twist: the mayor's big argument ends at "seven".
    Fact: a short pause lets the first rush of anger fade (keep careful). Lesson: give your temper ten seconds.
-26. THE SHADOW SUNDIAL - "In this town, nobody owns a watch. We tell time by Gus's shadow." In winter the
+26. [USED 2026-12-14 as THE LUNCH SHADOW - lunch when Gus's shadow is as tall as Gus; December never allows it; twist: the founder's sign said SHORTEST (noon), Gus's grandpa copied it wrong] THE SHADOW SUNDIAL - "In this town, nobody owns a watch. We tell time by Gus's shadow." In winter the
    shadow is long at noon and everyone shows up wrong. Fact: the sun is lower in winter, so noon shadows are longer.
    Lesson: the same clue can mean different things in different seasons.
+
+27. THE HICCUP HOLIDAY - "In this town, whoever hiccups at dinner has to tell a secret." Mae hiccups for a week straight and
+   the whole town learns everything. Twist: she was faking them to finally say the one secret she was scared to say.
+   Fact (keep careful): hiccups are sudden spasms of the diaphragm; most stop on their own. Lesson: brave words come easier in small steps.
+28. THE QUIET ALARM - "In this town, nobody sets an alarm. We wake up when Pip's rooster crows." The rooster crows earlier and
+   earlier in spring. Fact: roosters have an internal body clock and tend to crow before dawn even without light cues.
+   Twist: the rooster was right; the town clock was slow. Lesson: listen to the clock inside you, but check it.
+29. THE WARM HANDS CLUB - "In this town, kids must hold a warm mug for one minute before they're allowed to argue."
+   Fact (careful: one well-known study, keep vague): people often feel friendlier when physically warm. Twist: Dad and
+   Gramps' 20-year argument ends because the mug was empty. Lesson: calm the body first, then talk.
 
 ## Used
 - THE PENNY THAT DOUBLED (2026-12-11), THE MISTAKE NOTEBOOK (2026-12-11), THE RANDOM TUESDAY (2026-12-11), THE CROWS REMEMBER (2026-12-11)
 - THE HONEY THAT WAITED (2026-12-12, idea 11), THE HOUSE WITH NO DOORS (2026-12-12, new: doorway effect + context-dependent memory)
 - THE YAWN CHAMPION (2026-12-13, idea 21), THE FIVE SECOND RULE (2026-12-13, idea 20)
+- THE LUNCH SHADOW (2026-12-14, idea 26: low winter sun, noon shadows longest at the solstice), THE CAKE IN A SWEATER (2026-12-14, idea 19 reworked: insulation slows heat both ways)
