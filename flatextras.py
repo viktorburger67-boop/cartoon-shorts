@@ -86,9 +86,9 @@ def animal(kind, step=0, scale=1.0, flip=False):
         c.eye(70, -165, 10); c.eye(100, -165, 10)
         c.poly([(84, -150), (94, -150), (89, -143)], (240, 140, 160), 3)
         for dy in (-148, -140): c.line([(105, dy), (135, dy - 4)], INK, 3)
-    elif kind in ("chicken", "duck"):
-        c = C(240, 260, scale, 120, 240)
-        body = (250, 250, 250) if kind == "chicken" else (250, 214, 80)
+    elif kind in ("chicken", "duck", "goldduck"):
+        c = C(240, 300, scale, 120, 280)
+        body = (250, 250, 250) if kind == "chicken" else ((236, 172, 24) if kind == "goldduck" else (250, 214, 80))
         _legs(c, (-15, 15), -70, 62, step, (240, 160, 50), 8)
         c.ell(0, -110, 70, 52, body)
         c.ell(55, -175, 36, 36, body)
@@ -100,6 +100,12 @@ def animal(kind, step=0, scale=1.0, flip=False):
             c.rect(84, -180, 122, -164, (246, 150, 40), 8, 4)
         c.eye(60, -182, 9)
         c.d.arc([c.P(-50, -140), c.P(30, -80)], 200, 340, fill=INK, width=int(5 * c.s))
+        if kind == "goldduck":    # the hidden golden duck: shine, tiny crown and sparkles
+            c.d.arc([c.P(-40, -150), c.P(20, -110)], 200, 290, fill=(255, 240, 170), width=int(8 * c.s))
+            c.poly([(38, -206), (44, -236), (55, -214), (66, -238), (72, -206)], (255, 214, 60), 3)
+            for sx_, sy_, r_ in ((-80, -200, 16), (100, -240, 12), (-60, -40, 10), (110, -120, 9)):
+                c.poly([(sx_, sy_ - r_ * 1.8), (sx_ + r_ * 0.4, sy_ - r_ * 0.4), (sx_ + r_ * 1.8, sy_), (sx_ + r_ * 0.4, sy_ + r_ * 0.4),
+                        (sx_, sy_ + r_ * 1.8), (sx_ - r_ * 0.4, sy_ + r_ * 0.4), (sx_ - r_ * 1.8, sy_), (sx_ - r_ * 0.4, sy_ - r_ * 0.4)], (255, 250, 210), 2)
     elif kind == "crow":
         c = C(240, 230, scale, 120, 210); blk = (40, 42, 52)
         _legs(c, (-10, 15), -55, 50, step, INK, 6)

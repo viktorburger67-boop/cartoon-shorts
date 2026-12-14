@@ -606,9 +606,10 @@ def render_shot(args):
                 if act in ("sleep", "lie"): y -= TW * s_ * 0.45
             frame.paste(spr, (int(x - fx), int(y - fy)), spr)
         # animals
+        akeep = []
         for a_ in animals:
             d_ = float(a_.get("depth", 0.6))
-            kf = {"crow": 1.9, "chicken": 1.5, "duck": 1.5, "cat": 1.3, "dog": 1.15, "sheep": 1.1, "pig": 1.1, "cow": 0.95}.get(a_.get("kind"), 1.0)
+            kf = {"crow": 1.9, "chicken": 1.5, "duck": 1.5, "goldduck": 1.5, "cat": 1.3, "dog": 1.15, "sheep": 1.1, "pig": 1.1, "cow": 0.95}.get(a_.get("kind"), 1.0)
             s_ = SS * kf * (1 - 0.5 * d_) * float(a_.get("scale", 1.0)) * (sc / (FRAMING["wide"]["scale"] * SS)) ** 0.5
             u = min(1.0, tl / max(0.1, dur)); act = a_.get("act", "walk")
             x0 = float(a_.get("x", 0.5)); x1 = float(a_.get("to", x0))
@@ -624,6 +625,8 @@ def render_shot(args):
             bob = -abs(math.sin(tl * (26 if act == "run" else 14))) * 6 if moving else 0
             if act == "peck": bob = -abs(math.sin(tl * 7)) * 10
             frame.paste(spr, (int(xx * SW - ax), int(ground_y(d_) + bob - ay - float(a_.get("lift", 0)) * SS * (1 - 0.5 * d_))), spr)
+            if a_.get("keep", float(a_.get("scale", 1.0)) >= 1.5):   # big story animals stay in frame
+                akeep += [xx * SW - ax + 40, xx * SW - ax + spr.width - 40]
         # main cast
         heads = []; xs_now = []
         for k, c in enumerate(cast):
@@ -657,6 +660,7 @@ def render_shot(args):
                     zx = hxp + ph_ * 80 * SS; zy = y - TW * sc * 0.6 - ph_ * 260 * SS
                     d2.text((zx, zy), "Z", font=cfont(int((50 + 40 * ph_) * SS)), fill=(255, 255, 255), stroke_width=int(6 * SS), stroke_fill=INK)
         for spr, px, py in fg_props: frame.paste(spr, (int(px), int(py)), spr)
+        if akeep and xs_now: xs_now = xs_now + akeep
         if bimg is not None:
             who = bub.get("who", 0); hx, hy = heads[min(who, len(heads) - 1)] if heads else (SW / 2, SH * 0.3)
             pop = min(1.0, tl / 0.14); s_ = 0.7 + 0.3 * pop
@@ -700,6 +704,8 @@ def render_shot(args):
                 amp = 26 * (1 - tl / 0.45); rs = random.Random(seed * 1000 + f)
                 dx_, dy_ = rs.uniform(-amp, amp), rs.uniform(-amp, amp); s_z = max(s_z, 1.04)
             if s_z != 1.0 or dx_ or dy_: crop = flathype.affine(crop, s_z, dx_, dy_)
+            if "rewind" in hfx:
+                crop = flathype.rewind(crop, tl, seed * 977 + f, CAPFONT)
             if "flash" in hfx and tl < 0.12:
                 crop = Image.blend(crop.convert("RGB"), Image.new("RGB", (W, H), (255, 255, 255)), 0.85 * (1 - tl / 0.12))
         if simg is not None:   # sticker word that slams in

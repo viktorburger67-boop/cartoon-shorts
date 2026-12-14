@@ -127,3 +127,22 @@ def auto_fx(shot, i, fr):
     if cam in ("punch", "whip_left", "whip_right"): fx |= {"shake"} | ({"flash"} if i else set())
     if fr == "close" and face in ("surprised", "scared", "angry", "laugh"): fx |= {"burst", "lines"}
     return fx
+
+
+def rewind(img, tl, seed, fpath):
+    """VHS rewind look: RGB split, glitch bands, scanlines, a blinking << REWIND tag"""
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    out = a.copy()
+    out[..., 0] = np.roll(a[..., 0], -10, axis=1); out[..., 2] = np.roll(a[..., 2], 10, axis=1)
+    rnd = random.Random(seed)
+    H, W = a.shape[:2]
+    for _ in range(6):
+        y = rnd.randint(0, H - 40); h = rnd.randint(8, 50); dx = rnd.randint(-60, 60)
+        out[y:y + h] = np.roll(out[y:y + h], dx, axis=1)
+    out[::4] = (out[::4] * 0.78).astype(np.int16)
+    out = (out * 0.9 + np.array([10, 14, 40])).clip(0, 255)
+    im = Image.fromarray(out.astype(np.uint8))
+    if int(tl * 4) % 2 == 0:
+        d = ImageDraw.Draw(im); f = font(fpath, 110)
+        d.text((60, 300), "<< REWIND", font=f, fill=(255, 255, 255), stroke_width=10, stroke_fill=(20, 20, 30))
+    return im

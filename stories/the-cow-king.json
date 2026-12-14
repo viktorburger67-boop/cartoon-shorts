@@ -1,0 +1,584 @@
+{
+ "title": "THE COW KING",
+ "style": "hype",
+ "chars": "stick",
+ "music": "playful",
+ "speed": 1.05,
+ "random_animals": false,
+ "shots": [
+  {
+   "text": "This is Max. He's the king now. And that's his cow.",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "HOW DID HE GET HERE?",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "hips",
+     "outfit": "king",
+     "x": 0.25
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.66,
+     "act": "idle",
+     "depth": 0.45,
+     "flip": true,
+     "scale": 2.3
+    }
+   ],
+   "stamp": {
+    "text": "?!",
+    "color": "yellow",
+    "x": 0.82,
+    "y": 0.3,
+    "at": 1.2
+   }
+  },
+  {
+   "text": "Let's rewind.",
+   "bg": "throne",
+   "frame": "close",
+   "fx": [
+    "rewind"
+   ],
+   "label": "3 HOURS EARLIER",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "idle",
+     "outfit": "king"
+    }
+   ]
+  },
+  {
+   "text": "Three hours ago, Max just wanted milk.",
+   "bg": "village",
+   "frame": "wide",
+   "cam": "follow",
+   "label": "3 HOURS EARLIER",
+   "cast": [
+    {
+     "who": "max",
+     "face": "content",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.2,
+     "to": 0.55
+    }
+   ],
+   "animals": [
+    {
+     "kind": "chicken",
+     "x": 0.85,
+     "act": "peck",
+     "depth": 0.5,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Just milk. Easy.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "The shop was sold out.",
+   "bg": "village",
+   "frame": "medium",
+   "cam": "whip_right",
+   "cast": [
+    {
+     "who": "pip",
+     "face": "nervous",
+     "pose": "shrug",
+     "outfit": "merchant",
+     "x": 0.3
+    },
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "SOLD OUT",
+    "color": "red",
+    "x": 0.5,
+    "y": 0.27,
+    "at": 0.3
+   }
+  },
+  {
+   "text": "So Max bought the whole cow.",
+   "bg": "farm",
+   "frame": "wide",
+   "cam": "punch",
+   "cast": [
+    {
+     "who": "max",
+     "face": "happy",
+     "pose": "cheer",
+     "x": 0.25,
+     "tag": {
+      "text": "COINS: {n}",
+      "from": 20,
+      "to": 0,
+      "at": 0.3,
+      "roll": 0.6,
+      "color": "gold"
+     }
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.68,
+     "act": "idle",
+     "depth": 0.45,
+     "flip": true,
+     "scale": 2.3
+    }
+   ],
+   "stamp": {
+    "text": "+1 COW",
+    "color": "green",
+    "x": 0.72,
+    "y": 0.47,
+    "at": 0.8
+   }
+  },
+  {
+   "text": "The cow ate the royal garden.",
+   "bg": "courtyard",
+   "frame": "wide",
+   "cam": "pan_right",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "point",
+     "outfit": "knight",
+     "team": "teal",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.28,
+     "act": "peck",
+     "depth": 0.45,
+     "scale": 2.3
+    }
+   ],
+   "props": [
+    {
+     "kind": "bush",
+     "x": 0.12,
+     "depth": 0.3,
+     "scale": 0.8
+    }
+   ],
+   "bubble": {
+    "text": "THE ROSES!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Three knights chased the cow. Max chased the knights.",
+   "bg": "courtyard",
+   "frame": "extrawide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "max",
+     "face": "scared",
+     "pose": "armsup",
+     "act": "run",
+     "x": 0.05,
+     "to": 0.45
+    }
+   ],
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.2,
+     "to": 0.75,
+     "act": "run",
+     "depth": 0.5,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "angry"
+    },
+    {
+     "who": "tim",
+     "x": 0.1,
+     "to": 0.65,
+     "act": "run",
+     "depth": 0.7,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "angry"
+    },
+    {
+     "who": "ned",
+     "x": 0.3,
+     "to": 0.85,
+     "act": "run",
+     "depth": 0.6,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "angry"
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.55,
+     "to": 1.15,
+     "act": "run",
+     "depth": 0.45,
+     "scale": 2.3
+    },
+    {
+     "kind": "goldduck",
+     "x": 0.78,
+     "act": "idle",
+     "depth": 0.9,
+     "flip": true,
+     "scale": 1.0,
+     "lift": 930,
+     "keep": false
+    }
+   ]
+  },
+  {
+   "text": "Straight into the throne room.",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "whip_left",
+   "animals": [
+    {
+     "kind": "cow",
+     "x": -0.1,
+     "to": 0.6,
+     "act": "run",
+     "depth": 0.45,
+     "scale": 2.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "lou",
+     "face": "surprised",
+     "pose": "idle",
+     "outfit": "king",
+     "x": 0.82,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "MOO",
+    "color": "white",
+    "x": 0.25,
+    "y": 0.3,
+    "at": 0.4
+   }
+  },
+  {
+   "text": "Now, this king had not laughed in thirty years.",
+   "bg": "throne",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "0 LAUGHS IN 30 YEARS",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "sad",
+     "pose": "idle",
+     "outfit": "king",
+     "tag": {
+      "text": "LAUGHS: 0",
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "text": "He promised his crown to anyone who could change that.",
+   "bg": "throne",
+   "frame": "medium",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "idle",
+     "pose": "point",
+     "outfit": "king",
+     "x": 0.3,
+     "talk": true
+    },
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Wait. Really?",
+    "who": 1,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "The cow slipped on the red carpet.",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "punch",
+   "fx": [
+    "shake",
+    "lines"
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.2,
+     "to": 0.7,
+     "act": "run",
+     "depth": 0.45,
+     "scale": 2.3
+    }
+   ],
+   "cast": [
+    {
+     "who": "max",
+     "face": "scared",
+     "pose": "armsup",
+     "x": 0.85,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "SLIP!",
+    "color": "orange",
+    "x": 0.4,
+    "y": 0.3,
+    "at": 0.2
+   }
+  },
+  {
+   "text": "Slid across the whole room.",
+   "bg": "throne",
+   "frame": "extrawide",
+   "cam": "whip_right",
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.1,
+     "to": 0.85,
+     "act": "run",
+     "depth": 0.45,
+     "scale": 2.3
+    }
+   ],
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.15,
+     "act": "fall",
+     "depth": 0.7,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "surprised"
+    },
+    {
+     "who": "tim",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.8,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "surprised",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "And landed right in the king's lap.",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "punch",
+   "fx": [
+    "flash",
+    "shake"
+   ],
+   "cast": [
+    {
+     "who": "lou",
+     "face": "surprised",
+     "pose": "armsup",
+     "outfit": "king",
+     "x": 0.7,
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.42,
+     "act": "idle",
+     "depth": 0.45,
+     "scale": 2.3
+    }
+   ],
+   "stamp": {
+    "text": "BONK",
+    "color": "red",
+    "x": 0.3,
+    "y": 0.28,
+    "at": 0.3
+   }
+  },
+  {
+   "text": "The king laughed so hard he fell off his throne.",
+   "bg": "throne",
+   "frame": "close",
+   "cam": "push_face",
+   "fxcolor": "pink",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "laugh",
+     "pose": "idle",
+     "outfit": "king",
+     "tag": {
+      "text": "LAUGHS: {n}",
+      "from": 0,
+      "to": 1,
+      "at": 0.6,
+      "roll": 0.2,
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "text": "A promise is a promise.",
+   "bg": "throne",
+   "frame": "medium",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "lou",
+     "face": "happy",
+     "pose": "hold",
+     "outfit": "king",
+     "x": 0.3
+    },
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.75,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "I just wanted milk.",
+    "who": 1,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Max's first royal law?",
+   "bg": "courtyard",
+   "frame": "extrawide",
+   "cam": "crane",
+   "label": "LAW #1",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "outfit": "king",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "crowd": [
+    {
+     "who": "pip",
+     "x": 0.15,
+     "act": "idle",
+     "depth": 0.6,
+     "outfit": "merchant",
+     "face": "curious"
+    },
+    {
+     "who": "gus",
+     "x": 0.85,
+     "act": "idle",
+     "depth": 0.6,
+     "outfit": "knight",
+     "team": "teal",
+     "face": "curious",
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "cow",
+     "x": 0.78,
+     "act": "idle",
+     "depth": 0.45,
+     "flip": true,
+     "scale": 2.3
+    }
+   ]
+  },
+  {
+   "text": "Every shop must always have milk.",
+   "bg": "village",
+   "frame": "wide",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "max",
+     "face": "content",
+     "pose": "hips",
+     "outfit": "king",
+     "x": 0.78,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "sign",
+     "x": 0.36,
+     "depth": 0.2,
+     "text": "LAW #1|ALWAYS HAVE MILK",
+     "scale": 0.85
+    }
+   ],
+   "stamp": {
+    "text": "!!!",
+    "color": "yellow",
+    "x": 0.8,
+    "y": 0.28,
+    "at": 0.4
+   }
+  }
+ ]
+}
