@@ -30,7 +30,14 @@
 - F2 SOUNDS FAKE, IS TRUE: a real, well-documented odd event from history or nature, told fast as a cartoon (generic cast, no real likeness); the strangest detail goes first.
 - F3 WHAT IF WORLD: one impossible rule for everyone (everyone sees a lie counter over your head; everyone has a 3-second rewind), and the hero is the one person it backfires on.
 - F4 RELATABLE CHAOS (1st person): a school/family situation escalates with a counter (Dad's diet, DAY 1-14), deadpan, a warm twist.
+- F6 WHY DID HE...? A strange but real decision ("Why He Bent A Pipeline Into Loops"-type curiosity, never their topics) explained by
+  a clever true reason. The title IS the question. Fits the costumed stickmen and painted kingdom/village worlds. Proven genre: 10M+ views.
+- F7 PARADOX KINGDOM: an old public-domain paradox told as a short kingdom tale with a twist; end by asking viewers to pick a side.
 - F5 MINI MYSTERY: a clean, slightly eerie rule ("Never answer the first knock") with a wholesome or funny reveal.
+
+## Titles (Dec 14)
+- Title Case curiosity question or claim, under 55 characters, no hashtags and no emoji in the title (#shorts goes in the description):
+  "Why The Farmer Built A Wiggly Wall", "The Donkey That Couldn't Choose".
 
 ## Scoreboard (update every run from Windsor YouTube data: average_view_percentage, engaged_views / views, likes, shares)
 - 2026-12-14 baseline: best PENNY (F1) 74 %, DISCIPLINE 76 %, KING/BEAR (F2) 65-66 %; worst town-rule stories 40-47 %.

@@ -144,3 +144,24 @@ Note: older ideas above can be reused only without the "In this town," opener, r
 36. [F4] "Day 1 of Dad's no-sugar challenge." Counter DAY 1 -> DAY 9; the whole family hides candy; twist: Dad was the
     one hiding it, to stop himself.
 37. [F5] "Never open the fridge at midnight." Leo does. Gramps is in there... eating the birthday cake, with a flashlight.
+
+## BIG BANK (2026-12-14) - kingdom/history formats that fit the new stickman cast, costumes and painted worlds
+F6 WHY DID HE...? (a strange real decision with a clever true reason; title = the question)
+38. Why The Farmer Built A Wiggly Wall - a wavy (crinkle crankle) wall can be one brick thick and still stand, so it uses fewer
+    bricks than a straight wall that must be thicker. Bg farm/village. Counter: BRICKS USED.
+39. Why They Stopped Building This Tower For 100 Years - the tower in Pisa began to lean after 3 floors; wars stopped the work for
+    almost a century, the soft soil settled and firmed up, and that pause most likely saved it. Bg courtyard + battlefield, prop tower.
+40. Why The Navy Wrapped Its Ships In Copper - copper sheets on the hull kept shipworms and barnacles off, so ships stayed fast
+    ("copper-bottomed" = reliable). Bg sea/ship. Verify details before use.
+41. Why Every Lighthouse Blinks Differently - each lighthouse has its own flash pattern so sailors at night know exactly which one
+    they see. Twist: the keeper's "broken" light was the one that saved the ship. Bg sea / street_night.
+42. Why Old Bridges Have Pointy Pillars - pointed "cutwaters" split the river and push debris aside so the pillars last. Bg village.
+F7 PARADOX KINGDOM (an old, public-domain puzzle turned into a kingdom tale; end by asking the viewer to pick a side)
+43. The King's Ship Of A Thousand Planks - every plank of the royal ship is replaced over the years; the carpenter builds a second
+    ship from the old planks. Which one is the king's ship? (Ship of Theseus). Comment bait: A or B.
+44. The Donkey Between Two Haystacks - two perfectly equal haystacks; the royal donkey can't choose... twist ending (Buridan's ass).
+45. The Barber Who Shaves Everyone Who Doesn't Shave Themselves - the king's law makes the barber's job impossible: who shaves the
+    barber? Twist: the barber is the queen's sister / grows the kingdom's first beard. (Barber paradox.)
+46. The Fastest Knight Can't Catch A Turtle - the turtle gets a head start; every time the knight reaches where it was, it moved on
+    (Zeno). Twist: infinitely many steps can still add up to a short time - the knight wins in 11 seconds.
+47. The Dragon's Promise - "I'll give back your crown if you correctly guess what I will do" (crocodile dilemma), clean and funny.
