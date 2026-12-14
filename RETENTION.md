@@ -1,39 +1,42 @@
-# Retention playbook (read before writing EVERY story)
+# Retention playbook (read before writing EVERY story) - REWRITTEN 2026-12-14
 
-The problem: ~60% of viewers leave in the first 5 seconds. Every video must be built to stop the scroll
-in 1-2 s and to keep people to the very last word.
+## What our own numbers say (YouTube, Dec 8-14, via Windsor)
+- Every Short stalls at ~1,150-1,400 views = the test pool. None broke out.
+- engaged_views is only ~50 % of views -> HALF the viewers swipe away in the first 1-3 seconds. The hook is the #1 problem.
+- Average % viewed: 40-76 %. Long (55-65 s) videos lose people in the middle.
+- Shares ~0 and comments ~0 on almost everything. Without shares/comments YouTube and TikTok stop pushing.
+- TikTok via Buffer: 0-11 views per post since Dec 12 -> distribution problem on the account (check in the TikTok app).
+- Winners (copy the TYPE, never the story):
+  - THE PENNY THAT DOUBLED: 74 % viewed, most likes (37) and most subs. A money dilemma the viewer answers in their head ("would you take the penny?") plus growing numbers.
+  - "Motivation won't save you": 76 % viewed. Short, direct, it talks to "you".
+  - Real-history "that sounds fake" stories (THE KING WHO WHIPPED THE OCEAN, the soldier bear): 65-66 % viewed.
+  - High-concept worlds (THE BOY WITH NO THOUGHTS): the most shares (3).
+- Losers: slow "In this town, everybody X" set-ups with a soft lesson (THE CROWS REMEMBER 40 %, THE MISTAKE NOTEBOOK 45 %, THE LOUDEST KID 47 %).
 
-## What the "In this town" wave does (notes, Dec 2026 - never copy)
-- Huge, saturated trend: ~1,750 videos / 475M views on the TikTok sound alone; thousands of channels.
-  Momentum is fading (creators per week down ~70% from the peak), so the plain "everybody X, except me" line
-  is no longer enough on its own. Most copies use blocky game-style 3D kids and the same "huss" chant.
-- The winners pack rule + exception + stakes into ONE line, show the cost of being different, give the odd
-  habit a PUBLIC win in front of a crowd, and end with a callback where the town copies the hero.
-- Our edge: clean 2D flat cartoon (not game-style 3D), a real lesson or true fact, and a twist the viewer
-  doesn't see coming. That is what makes ours different in a feed full of copies.
+## The new rules
+1. NO "In this town," opener any more. The trend is saturated and our own data says it loses half the audience. At most one video a week may use a town rule, and never as the first words.
+2. THE FIRST LINE (<= 10 words, spoken in under 2.5 s) must do one of these: put the viewer in a dilemma ("You get $1,000 now, or a penny that doubles."), make a claim that sounds fake but is true ("This bear was a real soldier."), drop us mid-disaster ("I have ten minutes to hide a cake from Grandma."), or show the result first ("Day 30. Nobody in my class talks to me."). It must contain a number, a "you", a "never" or a clear conflict. No names nobody knows yet, no world-building.
+3. FRAME 0: a character mid-action (run / fall / jump / shake) with a big emotion, plus ONE odd thing (sign, animal, prop). The top label adds new info (a number, the stakes), it never repeats the spoken line.
+4. SHORTER: 90-120 words, 26-38 s, 14-18 shots. Every line raises the stakes or gives a reveal. Cut every sentence that only explains.
+5. ESCALATION EVERY 5-6 s: a counter label ($0.01 -> $5,368,709 / DAY 1 -> DAY 30 / 3 ... 2 ... 1), a reversal, or a new problem.
+6. THE TWIST lands in the last 3-4 s and changes the meaning of the first line. The last line flows straight back into the first line, so the replay feels like one sentence (loops count as extra views).
+7. SHAREABLE: the idea must be something a teen sends to a friend: a dilemma to argue about, a fact that sounds fake, a relatable family/school moment, or a world they want to live in. Ask in the caption a question with 2 clear sides (A or B) so people comment.
+8. A JOKE OR SIGN GAG EVERY ~6 s (bubbles say something extra, never repeat the narration).
+9. FACTS: only well-established ones. Real history (events 100+ years ago, well documented) is allowed; never present living people.
+10. CLEAN AND ORIGINAL: no game/show names or looks, no brands, no copying other creators.
 
-## Rules for every video
-1. FRAME 0 IS THE HOOK. No title card, no intro, no slow establishing shot. The first frame shows a face with
-   a strong emotion or a conflict, and the first word is spoken at 0.0 s.
-2. MUTE-PROOF HOOK. ~2/3 of TikTok views start muted. Shot 1 (and usually 2) gets a top "label" that states
-   the stakes / open loop in 2-6 words (e.g. "DAD BET $10 I'D QUIT", "HE CHOSE THE PENNY").
-3. OPEN A LOOP IN THE FIRST 5 SECONDS. Line 1 = rule ("In this town, ..."), line 2 = the exception plus a
-   stake, bet, mystery or flash-forward that is only resolved at the very end.
-4. A NEW PICTURE EVERY 2-3 SECONDS. 16-18 shots, 1-2 short sentences each. Never 3 shots in a row with the
-   same framing. Use "zoom": "punch" on hooks, surprises and the lesson line.
-5. RE-HOOK IN THE MIDDLE. Around 40-50 % of the video put a line like "But here's what nobody tells you..."
-   or a reversal, plus a punch zoom. Use "label" counters (DAY 1 / DAY 7 / DAY 200, $5.12 -> $5,368,709)
-   so viewers want to see the next number.
-6. A JOKE EVERY ~8 SECONDS. Bubbles say something EXTRA and funny, never repeat the narration.
-7. ESCALATE, THEN PAY OFF IN PUBLIC. Doubters (friend, parent, teacher, boss) -> the hero looks wrong ->
-   the twist proves the lesson in front of everyone -> the doubter switches sides.
-8. END ON THE LESSON, LOOPABLE. Last line is short and quotable and talks to the viewer ("...Like today."),
-   ideally echoing line 1 so the replay feels seamless. No outro, no "follow for more" card.
-9. ONE TRUE FACT, made visual (label), and only if it is certainly correct.
-10. LENGTH 45-60 s (175-200 words). Every line must earn its place; cut anything that doesn't move the story.
-11. CLEAN AND ORIGINAL. No game/show names or looks, no brands, no real people, no copying other creators.
-12. POST COPY: the YouTube title and the TikTok caption tease the open loop ("Would you take the penny?") and
-    invite a comment; never give away the twist.
+## Formats (each day use 2 DIFFERENT ones; one of them should be the current best performer on the scoreboard)
+- F1 WOULD YOU: a dilemma for the viewer in line 1; a character picks the strange option; a number counter climbs; a twist; end on the choice again.
+- F2 SOUNDS FAKE, IS TRUE: a real, well-documented odd event from history or nature, told fast as a cartoon (generic cast, no real likeness); the strangest detail goes first.
+- F3 WHAT IF WORLD: one impossible rule for everyone (everyone sees a lie counter over your head; everyone has a 3-second rewind), and the hero is the one person it backfires on.
+- F4 RELATABLE CHAOS (1st person): a school/family situation escalates with a counter (Dad's diet, DAY 1-14), deadpan, a warm twist.
+- F5 MINI MYSTERY: a clean, slightly eerie rule ("Never answer the first knock") with a wholesome or funny reveal.
+
+## Scoreboard (update every run from Windsor YouTube data: average_view_percentage, engaged_views / views, likes, shares)
+- 2026-12-14 baseline: best PENNY (F1) 74 %, DISCIPLINE 76 %, KING/BEAR (F2) 65-66 %; worst town-rule stories 40-47 %.
+
+Sources: virlo.ai trend tracker ("In This Town..." Dec 2026: creators per week down ~70 % from the peak),
+dev.to "Hook Engineering: the first 3 seconds" (2026), our own YouTube Analytics (Windsor, Dec 8-14).
 
 ## Camera (user request, Dec 11)
 The camera must MOVE even though the cartoon is 2D: flat.py draws a big stage (1.5x the frame) and a virtual

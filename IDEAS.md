@@ -128,3 +128,19 @@ Facts below are well established; keep the wording careful (no exaggeration).
 - THE HONEY THAT WAITED (2026-12-12, idea 11), THE HOUSE WITH NO DOORS (2026-12-12, new: doorway effect + context-dependent memory)
 - THE YAWN CHAMPION (2026-12-13, idea 21), THE FIVE SECOND RULE (2026-12-13, idea 20)
 - THE LUNCH SHADOW (2026-12-14, idea 26: low winter sun, noon shadows longest at the solstice), THE CAKE IN A SWEATER (2026-12-14, idea 19 reworked: insulation slows heat both ways)
+
+## NEW BANK (2026-12-14, after the data review - prefer these; see RETENTION.md formats F1-F5)
+Note: older ideas above can be reused only without the "In this town," opener, reworked into one of the F1-F5 formats.
+30. [F1] "$100 now, or $1 that doubles every day for a week?" Mia takes the dollar; Day 7 = $64, she loses... then
+    the twist: she keeps doubling the HABIT (one push-up, two, four). Fact: doubling 7 times = 128x. Ask: A or B?
+31. [F1] "Would you eat the cookie now, or wait 15 minutes for two?" Leo waits; the dog doesn't. Fact: the famous
+    marshmallow studies (keep careful: later studies show it depends a lot on trust and situation). Twist: trust.
+32. [F2] A town in 1518 that could not stop dancing (the "dancing plague" of Strasbourg, well documented; causes unknown).
+    Keep it light, no deaths mentioned unless careful.
+33. [F2] "This cat was the mayor for 20 years." (honorary cat mayor of Talkeetna, Alaska - verify before use.)
+34. [F3] Everyone has a counter over their head showing how many lies they told today. Max's says 0. That's the problem:
+    he has to tell Grandma what he really thinks of her sweater.
+35. [F3] Everyone can rewind 3 seconds once a day. Zoe saves hers for 9 years. Twist: she uses it to un-say "I quit".
+36. [F4] "Day 1 of Dad's no-sugar challenge." Counter DAY 1 -> DAY 9; the whole family hides candy; twist: Dad was the
+    one hiding it, to stop himself.
+37. [F5] "Never open the fridge at midnight." Leo does. Gramps is in there... eating the birthday cake, with a flashlight.
