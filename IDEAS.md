@@ -165,3 +165,16 @@ F7 PARADOX KINGDOM (an old, public-domain puzzle turned into a kingdom tale; end
 46. The Fastest Knight Can't Catch A Turtle - the turtle gets a head start; every time the knight reaches where it was, it moved on
     (Zeno). Twist: infinitely many steps can still add up to a short time - the knight wins in 11 seconds.
 47. The Dragon's Promise - "I'll give back your crown if you correctly guess what I will do" (crocodile dilemma), clean and funny.
+
+## REWIND BANK (our own format, approved Dec 14 - every video is now a REWIND episode)
+Pattern: "<hero> just wanted <tiny normal thing>. Now <absurd end state>." Open on the end state, "Let's rewind.", a chain of small
+logical mistakes, land on the exact opening picture, one callback line that loops into line 1. Hide ONE golden duck mid-video.
+- [USED 2026-12-14] THE COW KING - Max just wanted milk. Now he's the king, and that's his cow. (throne/village/farm/courtyard)
+48. Max just wanted a nap. Now he's the mayor of the whole town. (bedroom -> street -> city_park)
+49. Mia just wanted to return a library book. Now she's captain of a pirate-free ship. (street -> sea -> ship, outfit captain)
+50. Leo just wanted to skip one class. Now he IS the teacher. (classroom/hallway, the teacher swaps places)
+51. Nia just wanted one goldfish. Now she owns a farm with forty cows. (shop -> farm, counter COWS: 40)
+52. Dad just wanted to grill one burger. Now there's a three-hour line outside the house. (yard -> street, counter LINE)
+53. The dog just wanted the ball. Now he's a knight of the kingdom. (yard -> courtyard -> throne, dog hero, knights)
+54. Gramps just wanted to send one text. Now he's on a boat in the middle of the sea. (living -> sea)
+55. Zoe just wanted the last cookie. Now the whole school is on a field trip to the desert. (kitchen -> classroom -> desert)
