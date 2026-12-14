@@ -71,3 +71,12 @@ Notes from the reference (a ~60 s stick-figure story Short with a moving camera)
 
 Sources: virlo.ai trend tracker ("In This Town Everybody Goes Out Partying... Except", Dec 2026),
 clippie.ai format guide, dev.to "Hook Engineering: the first 3 seconds" (2026).
+
+### 2026-12-14 (evening) - CRAZIER RULE
+The Cow King got only ~500 views: the chain was too polite and logical. New rules for every REWIND episode:
+- The end state must contain 2+ impossible things at once (stole a navy ship + crew of 40 pigs) and a NUMBER.
+- Every step is a BIGGER and dumber jump than the last (x10 escalation), and the hero keeps making the worst possible choice.
+- One unexpected character beats the hero in a silly way (an 84-year-old grandma wins, easily).
+- A PLOT TWIST 3-4 shots before the end that recasts someone from earlier (the grandma is the navy admiral).
+- The last line is a deadpan punchline about the tiny wish ("He still hasn't had any toast.") that loops into line 1.
+- First 2 lines: the end state, then "And all he wanted was <tiny thing>." before "Let's rewind."

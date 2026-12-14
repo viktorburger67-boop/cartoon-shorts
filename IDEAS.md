@@ -169,6 +169,7 @@ F7 PARADOX KINGDOM (an old, public-domain puzzle turned into a kingdom tale; end
 ## REWIND BANK (our own format, approved Dec 14 - every video is now a REWIND episode)
 Pattern: "<hero> just wanted <tiny normal thing>. Now <absurd end state>." Open on the end state, "Let's rewind.", a chain of small
 logical mistakes, land on the exact opening picture, one callback line that loops into line 1. Hide ONE golden duck mid-video.
+- [USED 2026-12-14] THE TOAST DISASTER - Max just wanted toast. Now he stole a navy ship and his crew is forty pigs. Twist: the grandma who beat him for the last toaster is the navy admiral. (kitchen/shop/farm/village/sea/ship)
 - [USED 2026-12-14] THE COW KING - Max just wanted milk. Now he's the king, and that's his cow. (throne/village/farm/courtyard)
 48. Max just wanted a nap. Now he's the mayor of the whole town. (bedroom -> street -> city_park)
 49. Mia just wanted to return a library book. Now she's captain of a pirate-free ship. (street -> sea -> ship, outfit captain)
@@ -178,3 +179,10 @@ logical mistakes, land on the exact opening picture, one callback line that loop
 53. The dog just wanted the ball. Now he's a knight of the kingdom. (yard -> courtyard -> throne, dog hero, knights)
 54. Gramps just wanted to send one text. Now he's on a boat in the middle of the sea. (living -> sea)
 55. Zoe just wanted the last cookie. Now the whole school is on a field trip to the desert. (kitchen -> classroom -> desert)
+
+## CRAZIER BANK (Dec 14: Cow King got only ~500 views - it was too gentle. Every step must be a bigger, dumber, funnier jump, with a PLOT TWIST near the end)
+56. Max just wanted to return a pen. Now he's on the moon-themed parade float and 300 people think he's the mayor. Twist: the pen was the mayor's.
+57. Mia just wanted a quiet library. Now she leads an army of 200 sheep against a castle. Twist: the librarian is the queen.
+58. Leo just wanted one free sample. Now he owns the whole shop and the old owner works for him. Twist: the owner planned it to retire.
+59. Dad just wanted to fix the fence. Now the farm's cows have voted him king. Twist: the cows had the crown the whole time.
+60. Gramps just wanted his glasses. Now he's the captain of a pirate-free ship full of chickens. Twist: the glasses were on his head.

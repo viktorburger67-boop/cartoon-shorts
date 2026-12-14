@@ -1,0 +1,597 @@
+{
+ "title": "THE TOAST\nDISASTER",
+ "style": "hype",
+ "chars": "stick",
+ "music": "hype",
+ "speed": 1.05,
+ "random_animals": false,
+ "shots": [
+  {
+   "text": "This is Max. He stole a navy ship. His crew? Forty pigs.",
+   "bg": "ship",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "HOW DID HE GET HERE?",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "hips",
+     "outfit": "captain",
+     "x": 0.25
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.68,
+     "act": "idle",
+     "depth": 0.42,
+     "flip": true,
+     "scale": 2.4
+    },
+    {
+     "kind": "pig",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.6,
+     "flip": true,
+     "scale": 1.7
+    },
+    {
+     "kind": "pig",
+     "x": 0.48,
+     "act": "idle",
+     "depth": 0.8,
+     "flip": true,
+     "scale": 1.4
+    }
+   ],
+   "stamp": {
+    "text": "40 PIGS",
+    "color": "pink",
+    "x": 0.7,
+    "y": 0.27,
+    "at": 1.0
+   }
+  },
+  {
+   "text": "And all he wanted was toast.",
+   "bg": "ship",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "ALL FOR TOAST",
+   "cast": [
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "idle",
+     "outfit": "captain"
+    }
+   ]
+  },
+  {
+   "text": "Let's rewind.",
+   "bg": "ship",
+   "frame": "close",
+   "fx": [
+    "rewind"
+   ],
+   "label": "THIS MORNING",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "idle",
+     "outfit": "captain"
+    }
+   ]
+  },
+  {
+   "text": "This morning, Max made toast. The toaster exploded.",
+   "bg": "kitchen",
+   "frame": "wide",
+   "cam": "punch",
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "label": "THIS MORNING",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "armsup",
+     "x": 0.35
+    }
+   ],
+   "stamp": {
+    "text": "BOOM",
+    "color": "orange",
+    "x": 0.72,
+    "y": 0.33,
+    "at": 0.9
+   }
+  },
+  {
+   "text": "The shop had one toaster left. A grandma grabbed it too.",
+   "bg": "shop",
+   "frame": "medium",
+   "cam": "whip_right",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "angry",
+     "pose": "hold",
+     "x": 0.28
+    },
+    {
+     "who": "max",
+     "face": "angry",
+     "pose": "hold",
+     "x": 0.74,
+     "flip": true
+    }
+   ],
+   "label": "1 TOASTER LEFT"
+  },
+  {
+   "text": "She was eighty four. She won. Easily.",
+   "bg": "shop",
+   "frame": "wide",
+   "cam": "punch",
+   "fx": [
+    "shake",
+    "flash"
+   ],
+   "label": "84 YEARS OLD",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "laugh",
+     "pose": "cheer",
+     "x": 0.3
+    },
+    {
+     "who": "max",
+     "face": "scared",
+     "pose": "idle",
+     "act": "fall",
+     "x": 0.8,
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "K.O.",
+    "color": "red",
+    "x": 0.68,
+    "y": 0.3,
+    "at": 0.5
+   }
+  },
+  {
+   "text": "She said, find my lost pig. Then it's yours.",
+   "bg": "shop",
+   "frame": "medium",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.28,
+     "talk": true
+    },
+    {
+     "who": "max",
+     "face": "curious",
+     "pose": "idle",
+     "x": 0.74,
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "Her name is Princess.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Max found the pig. And its thirty nine best friends.",
+   "bg": "farm",
+   "frame": "wide",
+   "cam": "pan_right",
+   "cast": [
+    {
+     "who": "max",
+     "face": "surprised",
+     "pose": "armsup",
+     "x": 0.22,
+     "tag": {
+      "text": "PIGS: {n}",
+      "from": 1,
+      "to": 40,
+      "at": 0.8,
+      "roll": 1.2,
+      "color": "pink"
+     }
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.62,
+     "act": "idle",
+     "depth": 0.4,
+     "flip": true,
+     "scale": 2.0
+    },
+    {
+     "kind": "pig",
+     "x": 0.88,
+     "act": "peck",
+     "depth": 0.55,
+     "flip": true,
+     "scale": 1.6
+    },
+    {
+     "kind": "pig",
+     "x": 0.45,
+     "act": "idle",
+     "depth": 0.75,
+     "scale": 1.3
+    },
+    {
+     "kind": "pig",
+     "x": 0.75,
+     "act": "walk",
+     "depth": 0.85,
+     "flip": true,
+     "scale": 1.2
+    },
+    {
+     "kind": "pig",
+     "x": 0.95,
+     "act": "idle",
+     "depth": 0.9,
+     "scale": 1.1
+    }
+   ],
+   "stamp": {
+    "text": "+39",
+    "color": "green",
+    "x": 0.7,
+    "y": 0.27,
+    "at": 1.0
+   }
+  },
+  {
+   "text": "Now they follow him everywhere.",
+   "bg": "village",
+   "frame": "wide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "max",
+     "face": "nervous",
+     "pose": "idle",
+     "act": "walk",
+     "x": 0.35,
+     "to": 0.75
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.05,
+     "to": 0.48,
+     "act": "walk",
+     "depth": 0.42,
+     "scale": 1.8
+    },
+    {
+     "kind": "pig",
+     "x": -0.1,
+     "to": 0.3,
+     "act": "walk",
+     "depth": 0.6,
+     "scale": 1.4
+    },
+    {
+     "kind": "pig",
+     "x": -0.25,
+     "to": 0.12,
+     "act": "walk",
+     "depth": 0.75,
+     "scale": 1.4
+    },
+    {
+     "kind": "goldduck",
+     "x": 0.86,
+     "act": "idle",
+     "depth": 0.9,
+     "flip": true,
+     "scale": 1.0,
+     "lift": 820,
+     "keep": false
+    }
+   ],
+   "crowd": [
+    {
+     "who": "gus",
+     "x": 0.88,
+     "act": "idle",
+     "depth": 0.7,
+     "face": "surprised",
+     "flip": true
+    }
+   ],
+   "bubble": {
+    "text": "This is fine.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "The guards said pigs are banned in town. Max had one minute.",
+   "bg": "village",
+   "frame": "medium",
+   "cam": "whip_left",
+   "cast": [
+    {
+     "who": "ned",
+     "face": "angry",
+     "pose": "point",
+     "outfit": "soldier",
+     "team": "blue",
+     "x": 0.27,
+     "talk": true
+    },
+    {
+     "who": "max",
+     "face": "nervous",
+     "pose": "shrug",
+     "x": 0.74,
+     "flip": true,
+     "tag": {
+      "text": "SECONDS: {n}",
+      "from": 60,
+      "to": 0,
+      "at": 1.2,
+      "roll": 2.0,
+      "color": "red"
+     }
+    }
+   ],
+   "stamp": {
+    "text": "NO PIGS",
+    "color": "red",
+    "x": 0.5,
+    "y": 0.26,
+    "at": 0.3
+   }
+  },
+  {
+   "text": "The only boat big enough for forty pigs? The navy's.",
+   "bg": "sea",
+   "frame": "extrawide",
+   "cam": "pan_right",
+   "trans": "dissolve",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "point",
+     "x": 0.2
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.05,
+     "act": "idle",
+     "depth": 0.4
+    },
+    {
+     "kind": "pig",
+     "x": 0.35,
+     "act": "idle",
+     "depth": 0.6
+    }
+   ],
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.75,
+     "act": "idle",
+     "depth": 0.6,
+     "outfit": "soldier",
+     "team": "blue",
+     "face": "sleepy",
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "NAVY",
+    "color": "blue",
+    "x": 0.72,
+    "y": 0.3,
+    "at": 0.9
+   }
+  },
+  {
+   "text": "Max left a note. Sorry, back by lunch.",
+   "bg": "ship",
+   "frame": "medium",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "max",
+     "face": "happy",
+     "pose": "wave",
+     "outfit": "captain",
+     "x": 0.35
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.8,
+     "act": "idle",
+     "depth": 0.45,
+     "flip": true,
+     "scale": 1.6
+    }
+   ],
+   "bubble": {
+    "text": "SORRY. BACK BY LUNCH.",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Plot twist. That grandma is the admiral of the whole navy.",
+   "bg": "sea",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "PLOT TWIST",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "angry",
+     "pose": "point",
+     "outfit": "captain",
+     "x": 0.4
+    }
+   ],
+   "crowd": [
+    {
+     "who": "ned",
+     "x": 0.15,
+     "act": "idle",
+     "depth": 0.6,
+     "outfit": "soldier",
+     "team": "blue",
+     "face": "angry"
+    },
+    {
+     "who": "tim",
+     "x": 0.75,
+     "act": "idle",
+     "depth": 0.6,
+     "outfit": "soldier",
+     "team": "blue",
+     "face": "angry",
+     "flip": true
+    },
+    {
+     "who": "gus",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.8,
+     "outfit": "soldier",
+     "team": "blue",
+     "face": "angry",
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "ADMIRAL",
+    "color": "yellow",
+    "x": 0.72,
+    "y": 0.3,
+    "at": 0.8
+   }
+  },
+  {
+   "text": "And that was her ship.",
+   "bg": "sea",
+   "frame": "close",
+   "cam": "push_face",
+   "fx": [
+    "burst",
+    "shake"
+   ],
+   "fxcolor": "red",
+   "cast": [
+    {
+     "who": "ivy",
+     "face": "angry",
+     "pose": "idle",
+     "outfit": "captain"
+    }
+   ],
+   "stamp": {
+    "text": "HER SHIP",
+    "color": "red",
+    "x": 0.5,
+    "y": 0.88,
+    "at": 0.4
+   }
+  },
+  {
+   "text": "Which brings us back here.",
+   "bg": "ship",
+   "frame": "wide",
+   "cam": "pull",
+   "label": "NOW",
+   "cast": [
+    {
+     "who": "max",
+     "face": "smug",
+     "pose": "hips",
+     "outfit": "captain",
+     "x": 0.25
+    }
+   ],
+   "animals": [
+    {
+     "kind": "pig",
+     "x": 0.68,
+     "act": "idle",
+     "depth": 0.42,
+     "flip": true,
+     "scale": 2.4
+    },
+    {
+     "kind": "pig",
+     "x": 0.9,
+     "act": "idle",
+     "depth": 0.6,
+     "flip": true,
+     "scale": 1.7
+    },
+    {
+     "kind": "pig",
+     "x": 0.48,
+     "act": "idle",
+     "depth": 0.8,
+     "flip": true,
+     "scale": 1.4
+    }
+   ]
+  },
+  {
+   "text": "And Max? He still hasn't had any toast.",
+   "bg": "ship",
+   "frame": "close",
+   "cam": "push_face",
+   "label": "STILL NO TOAST",
+   "cast": [
+    {
+     "who": "max",
+     "face": "sad",
+     "pose": "idle",
+     "outfit": "captain"
+    }
+   ],
+   "stamp": {
+    "text": "0 TOAST",
+    "color": "yellow",
+    "x": 0.5,
+    "y": 0.88,
+    "at": 0.8
+   }
+  }
+ ]
+}
