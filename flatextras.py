@@ -131,6 +131,18 @@ def animal(kind, step=0, scale=1.0, flip=False):
             c.ell(dx, dy, r, r, (250, 250, 250), 6)
         c.ell(100, -150, 38, 45, (60, 60, 66))
         c.eye(110, -160, 10)
+    elif kind == "camel":
+        c = C(580, 520, scale, 270, 490); fur = (214, 168, 108); dk = (186, 138, 84)
+        _legs(c, (-110, -70, 60, 100), -190, 182, step, dk, 24)
+        c.line([(-150, -270), (-178, -180)], dk, 10)
+        c.ell(0, -255, 160, 82, fur)
+        c.ell(-20, -330, 78, 66, fur); c.ell(-20, -285, 100, 50, fur, 0)
+        c.line([(130, -270), (190, -300), (186, -410)], INK, 74); c.line([(130, -270), (190, -300), (186, -410)], fur, 58)
+        c.poly([(150, -440), (156, -478), (178, -450)], fur, 6)
+        c.ell(206, -420, 58, 42, fur); c.ell(246, -404, 30, 26, (232, 196, 146), 6)
+        c.eye(206, -434, 12); c.line([(190, -454), (222, -450)], INK, 6)
+        c.line([(232, -394), (262, -396)], INK, 5); c.ell(258, -412, 3, 4, INK, 1)
+        c.poly([(-92, -330), (52, -330), (66, -240), (-106, -240)], (196, 56, 62), 6); c.line([(-98, -262), (60, -262)], (250, 208, 80), 8)
     else:
         return animal("dog", step, scale, flip)
     return c.done(flip)
@@ -216,6 +228,85 @@ def prop(kind, scale=1.0, text=""):
         c.rect(-10, -860, 10, 0, (130, 92, 60), 0, 5)
         c.poly([(10, -840), (190, -840), (190, -520), (100, -580), (10, -520)], col)
         c.ell(100, -720, 44, 44, (250, 240, 210), 5)
+    elif kind == "target":       # archery target on a wooden stand; centre is 760 units above the ground
+        c = C(560, 1040, scale, 280, 1010)
+        c.line([(-60, -700), (-170, 0)], INK, 40); c.line([(-60, -700), (-170, 0)], (150, 104, 66), 24)
+        c.line([(60, -700), (170, 0)], INK, 40); c.line([(60, -700), (170, 0)], (150, 104, 66), 24)
+        for r, col in ((215, (250, 250, 248)), (172, (44, 44, 50)), (130, (70, 150, 226)), (88, (226, 56, 56)), (44, (255, 214, 50))):
+            c.ell(0, -760, r, r, col, 8 if r == 215 else 5)
+    elif kind == "arrow":        # flies to the right, origin = the tip
+        c = C(400, 100, scale, 385, 50)
+        c.line([(-350, 0), (-30, 0)], INK, 18); c.line([(-350, 0), (-30, 0)], (200, 150, 96), 8)
+        for sy in (-1, 1): c.poly([(-362, 0), (-330, sy * 30), (-262, sy * 30), (-290, 0)], (226, 56, 56), 5)
+        c.poly([(0, 0), (-52, -24), (-40, 0), (-52, 24)], (176, 184, 198), 6)
+    elif kind in ("bow", "bowdrawn"):    # origin = the grip (hand), faces right
+        c = C(480, 780, scale, 400, 390); wood = (150, 92, 48)
+        pts = []
+        for k in range(25):
+            u = -1 + k / 12; pts.append((-118 * u * u * (1.25 if kind == "bowdrawn" else 1.0), 330 * u))
+        c.line(pts, INK, 34); c.line(pts, wood, 18)
+        a, b = pts[0], pts[-1]
+        if kind == "bowdrawn": c.line([a, (-330, 0), b], (245, 240, 225), 7)
+        else: c.line([a, b], (245, 240, 225), 7)
+        c.line([(0, -38), (0, 38)], (90, 54, 30), 30)
+    elif kind == "phone":        # text "crack" = broken screen; origin = centre
+        c = C(160, 260, scale, 80, 130)
+        c.rect(-62, -112, 62, 112, (34, 36, 46), 22)
+        c.rect(-50, -98, 50, 98, (110, 206, 250), 12, 3)
+        for k in range(6): c.rect(-38 + (k % 3) * 28, -78 + (k // 3) * 32, -18 + (k % 3) * 28, -56 + (k // 3) * 32, ((255, 110, 110), (255, 214, 80), (120, 220, 130))[k % 3], 5, 2)
+        if text == "crack":
+            for q in ([(-50, -60), (-6, -10), (50, -44)], [(-6, -10), (-20, 60), (10, 98)], [(-6, -10), (50, 50)], [(-20, 60), (-50, 30)]): c.line(q, (255, 255, 255), 8); c.line(q, INK, 3)
+    elif kind == "teacup":       # origin = the handle side (hand)
+        c = C(230, 260, scale, 115, 190)
+        for dx in (-24, 14): c.line([(dx, -84), (dx + 14, -112), (dx, -138), (dx + 14, -164)], (255, 255, 255), 9)
+        c.ell(66, -18, 28, 26, None, 12)
+        c.d.chord([c.P(-64, -126), c.P(64, 54)], 0, 180, fill=(250, 250, 246), outline=INK, width=c.w)
+        c.ell(0, -38, 64, 14, (190, 110, 50), 6); c.rect(-30, 46, 30, 58, (250, 250, 246), 4, 5)
+        c.line([(-46, 2), (46, 2)], (70, 150, 226), 8)
+    elif kind == "feathers":
+        c = C(420, 420, scale, 210, 210)
+        for x, y, a in ((-130, -60, 0.6), (-60, -150, -0.5), (40, -120, 0.9), (130, -50, -0.8), (-100, 70, -0.2), (90, 80, 0.4), (0, 130, 1.2)):
+            vx, vy = math.cos(a) * 44, math.sin(a) * 44; nx, ny = -vy * 0.36, vx * 0.36
+            c.poly([(x - vx, y - vy), (x + nx, y + ny), (x + vx, y + vy), (x - nx, y - ny)], (255, 255, 255), 5); c.line([(x - vx, y - vy), (x + vx * 0.6, y + vy * 0.6)], (180, 180, 190), 3)
+    elif kind in ("candle", "candle_out"):      # origin = the bottom of the holder
+        c = C(220, 420, scale, 110, 390)
+        if kind == "candle":
+            for r, a in ((100, 40), (74, 60), (50, 90)):
+                g = Image.new("RGBA", c.im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([c.P(-r, -270 - r), c.P(r, -270 + r)], fill=(255, 220, 110, a)); c.im.alpha_composite(g)
+            c.d = ImageDraw.Draw(c.im)
+        c.rect(-32, -210, 32, -22, (252, 244, 220), 10); c.ell(-32, -150, 10, 26, (252, 244, 220), 5)
+        c.line([(0, -212), (0, -236)], INK, 7)
+        if kind == "candle":
+            c.poly([(0, -330), (30, -268), (18, -230), (-18, -230), (-30, -268)], (255, 160, 40), 6); c.poly([(0, -296), (14, -260), (0, -238), (-14, -260)], (255, 236, 130), 0)
+        else:
+            c.line([(0, -246), (18, -276), (-8, -306), (14, -340), (0, -370)], (235, 235, 240), 12)
+        c.ell(0, -14, 84, 20, (220, 170, 60), 7)
+    elif kind == "soup":         # origin = bottom
+        c = C(260, 260, scale, 130, 240)
+        if text != "cold":
+            for dx in (-34, 12): c.line([(dx, -130), (dx + 16, -160), (dx, -186), (dx + 16, -212)], (255, 255, 255), 10)
+        c.d.chord([c.P(-100, -210), c.P(100, 0)], 0, 180, fill=(190, 90, 60), outline=INK, width=c.w)
+        c.ell(0, -105, 100, 24, (246, 190, 80) if text != "cold" else (150, 190, 220), 7)
+    elif kind == "tent":         # caravan inn tent; text = colour name
+        col = {"red": (206, 70, 60), "blue": (64, 120, 196), "teal": (40, 150, 150), "gold": (226, 170, 60)}.get(text or "red", (206, 70, 60))
+        c = C(1000, 900, scale, 500, 870); cr = (250, 236, 206)
+        c.line([(0, -780), (0, -860)], INK, 12); c.poly([(6, -860), (110, -832), (6, -800)], (255, 214, 60), 6)
+        for k in range(6):
+            x0, x1 = -300 + k * 100, -200 + k * 100; b0, b1 = -420 + k * 140, -280 + k * 140
+            c.poly([(0, -790), (x0 * 1.25, -420), (x1 * 1.25, -420)], col if k % 2 == 0 else cr, 5)
+            c.poly([(x0 * 1.25, -420), (x1 * 1.25, -420), (b1, 0), (b0, 0)], cr if k % 2 == 0 else col, 5)
+        c.poly([(0, -400), (130, 0), (-130, 0)], (70, 44, 40))
+        for k in range(8):
+            x = -375 + k * 94; c.d.chord([c.P(x, -452), c.P(x + 94, -368)], 0, 180, fill=(255, 214, 60) if k % 2 else cr, outline=INK, width=int(5 * c.s))
+    elif kind == "bed":          # text "lumpy" = a sad bed
+        c = C(720, 360, scale, 360, 340); lum = text == "lumpy"
+        c.rect(-330, -270, -296, 0, (150, 104, 66)); c.rect(296, -190, 330, 0, (150, 104, 66))
+        c.rect(-310, -110, 310, -50, (186, 132, 84))
+        if lum:
+            for k in range(6): c.ell(-250 + k * 100, -128, 66, 30 + (k % 2) * 26, (170, 160, 140), 6)
+            c.rect(-310, -128, 310, -84, (170, 160, 140), 0, 0)
+        else:
+            c.rect(-310, -190, 310, -90, (250, 250, 250), 40); c.rect(-120, -200, 314, -90, (96, 160, 230), 40); c.ell(-230, -206, 78, 36, (255, 255, 255), 6)
     else:
         return prop("crate", scale, text)
     return c.done(False)

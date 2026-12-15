@@ -205,7 +205,8 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
     long_sleeve = out in ("hoodie", "suit", "cardigan", "labcoat", "knight", "king", "queen", "wizard", "captain", "shirt", "merchant")
     poses = {"idle": ("pocket", "pocket"), "point": ("pocket", "out"), "armsup": ("up", "up"), "cheer": ("up", "up"),
              "hips": ("hip", "hip"), "shrug": ("shrug", "shrug"), "wave": ("down", "up"), "hold": ("front", "front"),
-             "think": ("down", "front")}
+             "think": ("down", "front"),
+             "aim": ("draw", "out"), "sip": ("down", "mouth")}
     arms = poses.get(pose, ("down", "down"))
     if pose == "idle" and (bottom not in ("shorts", "pants") or long_garment): arms = ("down", "down")
     for sx, kind in zip((-1, 1), arms):
@@ -213,7 +214,8 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
         E, Hn = {"pocket": ((sx * 116, -690), (sx * 108, -500)), "down": ((sx * 118, -690), (sx * 124, -535)),
                  "out": ((sx * 225, -815), (sx * 345, -840)), "up": ((sx * 160, -985), (sx * 192, -1135)),
                  "hip": ((sx * 205, -705), (sx * 108, -600)), "shrug": ((sx * 175, -700), (sx * 265, -820)),
-                 "front": ((sx * 132, -690), (-sx * 26, -660))}[kind]
+                 "front": ((sx * 132, -690), (-sx * 26, -660)),
+                 "draw": ((-250, -830), (10, -838)), "mouth": ((185, -760), (74, -920))}[kind]
         pts = _bez([S, E, Hn], 16) if kind not in ("pocket", "down") else _bez([S, E, Hn], 16)
         if long_sleeve:
             stroke(pts, 54, INK); stroke(pts, 41, col)
@@ -317,7 +319,7 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
         ell(cx + gaze, cy, erx * eye_k, ery * eye_k, INK, 0)
         if face in ("smug", "angry"):
             ly = cy - ery * (0.15 if face == "smug" else 0.35)
-            D().rectangle([P(cx - erx * 1.5, cy - ery * 1.4), P(cx + erx * 1.5, ly)], fill=WHITE)
+            D().rectangle([P(cx - erx * 1.5, min(ly - 1, max(cy - ery * 1.4, hy - rr * 0.14) if hat in ("helmet", "helm") else cy - ery * 1.4)), P(cx + erx * 1.5, ly)], fill=WHITE)
             stroke([(cx - erx * 1.4, ly), (cx + erx * 1.4, ly)], 6)
         if sp.get("glasses"):
             ell(cx, cy, 36, 36, None, 5)
@@ -337,7 +339,10 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
     if out == "king": fh = "goatee"
     if fh == "stache":
         c = sp.get("stache", (90, 60, 40)); my_ = hy + 52
-        shape([(-46, my_), (-26, my_ - 18), (2, my_ - 12), (30, my_ - 18), (50, my_), (24, my_ - 4), (2, my_ - 2), (-22, my_ - 4)], c, 4)
+        if who == "ned" and out == "knight":    # the General: a huge curled moustache
+            shape([(-112, my_ - 34), (-84, my_ - 8), (-40, my_ - 26), (2, my_ - 14), (44, my_ - 26), (88, my_ - 8), (116, my_ - 34), (104, my_ + 14), (48, my_ + 22), (2, my_ + 6), (-44, my_ + 22), (-100, my_ + 14)], c, 5)
+        else:
+            shape([(-46, my_), (-26, my_ - 18), (2, my_ - 12), (30, my_ - 18), (50, my_), (24, my_ - 4), (2, my_ - 2), (-22, my_ - 4)], c, 4)
     if fh == "goatee": shape([(0, hy + 104), (28, hy + 104), (14, hy + 140)], (90, 60, 40), 4)
     if fh == "beard":
         c = (232, 232, 234) if out == "wizard" or who in ("gramps", "capt") else (90, 60, 40)

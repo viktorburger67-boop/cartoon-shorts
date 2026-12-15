@@ -8,7 +8,7 @@ import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-KINDS = ("desert", "meadow", "mountains", "sea", "village", "farm", "castle", "city_park", "battlefield", "courtyard", "throne", "forge", "cozy")
+KINDS = ("desert", "meadow", "mountains", "sea", "village", "farm", "castle", "city_park", "battlefield", "courtyard", "throne", "forge", "cozy", "tent_inside")
 
 
 def _noise(w, h, cell, rng):
@@ -129,9 +129,10 @@ def bg_image(kind, seed, W, H):
         "throne": dict(top=(0, 0, 0), low=(0, 0, 0), near=(0, 0, 0), far=(0, 0, 0), hills=[]),
         "cozy": dict(top=(0, 0, 0), low=(0, 0, 0), near=(0, 0, 0), far=(0, 0, 0), hills=[]),
         "forge": dict(top=(0, 0, 0), low=(0, 0, 0), near=(0, 0, 0), far=(0, 0, 0), hills=[]),
+        "tent_inside": dict(top=(0, 0, 0), low=(0, 0, 0), near=(0, 0, 0), far=(0, 0, 0), hills=[]),
         "city_park": dict(top=(80, 150, 224), low=(226, 236, 242), near=(112, 176, 84), far=(150, 196, 120), hills=[(176, 188, 204)]),
     }[kind]
-    if kind in ("throne", "forge", "cozy"): return _interior(kind, W, H, rng, nrg)
+    if kind in ("throne", "forge", "cozy", "tent_inside"): return _interior(kind, W, H, rng, nrg)
     img = _sky(W, H, hz + 40, pal["top"], pal["low"], rng)
     full = Image.new("RGBA", (W, H), pal["low"] + (255,)); full.alpha_composite(img); img = full
     d = ImageDraw.Draw(img)
@@ -260,6 +261,8 @@ def _interior(kind, W, H, rng, nrg):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 255)); d = ImageDraw.Draw(img)
     if kind == "cozy":
         wall, wall2, floor = (226, 196, 150), (214, 180, 134), (160, 110, 70)
+    elif kind == "tent_inside":
+        wall, wall2, floor = (214, 92, 70), (246, 214, 160), (214, 164, 104)
     elif kind == "throne":
         wall, wall2, floor = (150, 140, 160), (120, 110, 132), (150, 120, 100)
     else:
@@ -267,7 +270,7 @@ def _interior(kind, W, H, rng, nrg):
     # back wall with stone blocks
     d.rectangle([0, 0, W, hz], fill=wall)
     bh = 60
-    for r_ in (range(0, hz // bh + 1) if kind != "cozy" else []):
+    for r_ in (range(0, hz // bh + 1) if kind not in ("cozy", "tent_inside") else []):
         off = (r_ % 2) * 70
         for x in range(-140 + off, W, 140):
             d.rectangle([x + 3, r_ * bh + 3, x + 137, r_ * bh + bh - 3], fill=_mix(wall, wall2, rng.uniform(0.0, 0.5)))
@@ -303,6 +306,21 @@ def _interior(kind, W, H, rng, nrg):
         d.polygon([(tx, ty - 760), (tx + 34, ty - 690), (tx - 34, ty - 690)], fill=(255, 220, 80))
         d.rectangle([tx - 30, ty, tx + 30, ty + 60], fill=(110, 76, 50))
         glow_pts = [(0.70, 0.52), (0.42, 0.45)]
+    elif kind == "tent_inside":      # striped cloth fanning out from the pole, lanterns, rugs and cushions
+        ax_, ay_ = W * 0.5, -H * 0.10
+        for k in range(22):
+            x0, x1 = -W * 0.6 + k * W * 0.1, -W * 0.5 + k * W * 0.1
+            d.polygon([(ax_, ay_), (x0, hz), (x1, hz)], fill=wall if k % 2 else wall2)
+        for k in range(14):
+            x = k * W / 13 - 60; d.chord([x - 10, H * 0.25 - 60, x + W / 13 + 10, H * 0.25 + 60], 0, 180, fill=(250, 206, 90) if k % 2 else (60, 130, 140))
+        d.rectangle([W * 0.5 - 16, 0, W * 0.5 + 16, hz + 10], fill=(128, 84, 52))
+        d.ellipse([W * 0.06, hz + 130, W * 0.94, hz + 560], fill=(150, 46, 62)); d.ellipse([W * 0.12, hz + 170, W * 0.88, hz + 520], fill=(226, 170, 70)); d.ellipse([W * 0.18, hz + 205, W * 0.82, hz + 485], fill=(170, 56, 70))
+        for x, col in ((0.10, (60, 130, 140)), (0.24, (226, 170, 70)), (0.78, (120, 70, 150)), (0.92, (60, 130, 140))):
+            d.rounded_rectangle([x * W - 120, hz - 70, x * W + 120, hz + 60], radius=56, fill=col)
+        for x in (0.20, 0.80):
+            d.line([(x * W, 0), (x * W, H * 0.36)], fill=(90, 60, 40), width=8)
+            d.rounded_rectangle([x * W - 46, H * 0.36, x * W + 46, H * 0.36 + 130], radius=24, fill=(255, 224, 120), outline=(90, 60, 40), width=10)
+        glow_pts = [(0.20, 0.38), (0.80, 0.38), (0.5, 0.62)]
     elif kind == "throne":
         # red carpet to the throne
         d.polygon([(W * 0.42, hz), (W * 0.58, hz), (W * 0.80, H), (W * 0.20, H)], fill=(170, 36, 46))

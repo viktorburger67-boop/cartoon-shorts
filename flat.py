@@ -287,6 +287,20 @@ def bg_image(kind, seed=1):
     return flatbg.bg_image(kind, seed, SW, SH)
 
 
+def light_grade(img, light):
+    """per-shot "light": sunset | dusk | night - regrades the background only, the cast stays bright"""
+    a = np.asarray(img.convert("RGB"), np.float32); h = a.shape[0]
+    y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    if light == "night": return Image.fromarray((a * np.array([0.40, 0.45, 0.66], np.float32) + np.array([8, 12, 34], np.float32)).clip(0, 255).astype(np.uint8)).convert(img.mode)
+    top, mid, gnd = {"sunset": ((236, 120, 96), (255, 206, 120), (255, 190, 128)), "dusk": ((92, 66, 150), (250, 150, 110), (196, 130, 150))}[light]
+    u = np.clip(y / 0.6, 0, 1)
+    sky = np.array(top, np.float32) * (1 - u) + np.array(mid, np.float32) * u
+    col = np.where(y < 0.6, sky, np.array(gnd, np.float32))
+    lum = a.mean(axis=2, keepdims=True) / 190.0
+    k = np.where(y < 0.6, 0.80, 0.52)
+    return Image.fromarray((a * (col / 255) * (1 - k) + col * lum * k).clip(0, 255).astype(np.uint8)).convert(img.mode)
+
+
 # ---------------------------------------------------------------- captions and bubbles
 _FC = {}
 def cfont(sz, path=CAPFONT):
@@ -534,6 +548,7 @@ def render_shot(args):
         bg = flathype.burst_bg(SW, SH, shot.get("fxcolor", flathype.FACE_COLOR.get(c0, "yellow")), seed)
     else:
         bg = bg_image(shot.get("bg", "street"), seed=shot.get("seed", seed))
+        if shot.get("light"): bg = light_grade(bg, shot["light"])
     rnd = random.Random(seed)
     stamp = shot.get("stamp")
     simg = flathype.stamp_img(stamp["text"], stamp.get("color", "red"), CAPFONT, int(stamp.get("size", 190)), float(stamp.get("angle", -8))) if stamp else None
@@ -552,7 +567,10 @@ def render_shot(args):
     # ---- static layer: background + props (behind everybody)
     stage = bg.copy()
     fg_props = []
+    live_props = []     # props that move, are held, are timed, or stand in front of the cast
     for pr in shot.get("props", []):
+        if pr.get("char") or pr["kind"] in ("target", "arrow", "bow", "bowdrawn") or any(k_ in pr for k_ in ("held", "y", "front", "from", "until")):
+            live_props.append(pr); continue
         d_ = float(pr.get("depth", 0.6))
         spr, (ax, ay) = prop_sprite(pr["kind"], SS * 0.95 * (1 - 0.5 * d_) * float(pr.get("scale", 1.0)), pr.get("text", ""))
         x = float(pr.get("x", 0.5)) * SW
@@ -575,7 +593,10 @@ def render_shot(args):
     def actor_state(c, tl, k):
         """position, pose, rotation, step, extra y for an acting character"""
         act = c.get("act", "idle"); u = min(1.0, tl / max(0.1, dur))
-        pose = c.get("pose", "idle"); face = c.get("face", "idle"); ang = 0; dy = 0; step = 0; dx = 0
+        pose = c.get("pose", "idle"); face = c.get("face", "idle")
+        for q_ in c.get("seq", []):      # [{"at": s, "pose": ..., "face": ...}] changes inside one shot
+            if tl >= float(q_["at"]): pose = q_.get("pose", pose); face = q_.get("face", face)
+        ang = 0; dy = 0; step = 0; dx = 0
         if act in ("walk", "run", "crawl"):
             per = {"walk": 0.16, "run": 0.09, "crawl": 0.22}[act]
             step = 1 + int(tl / per) % 2
@@ -590,6 +611,30 @@ def render_shot(args):
         elif act == "spin": ang = (tl * 360 * 1.5) % 360
         elif act == "nod": dy = -abs(math.sin(tl * 6)) * 10
         return act, pose, face, ang, dy, step, dx, u
+
+    def draw_live(frame, tl, layer, states):
+        """layer 0 = behind the cast, 1 = in front. "held": cast index + dx/dy in character units (feet = 0, up = negative);
+        otherwise x (0-1 of the stage) and y (0-1) or the cast ground line; "to"/"ty"/"trot" with "at"/"dur" (and "ease": "gravity") move it."""
+        for pr in live_props:
+            if (1 if (pr.get("front") or "held" in pr or pr["kind"] == "arrow") else 0) != layer: continue
+            if tl < float(pr.get("from", -1)) or tl >= float(pr.get("until", 1e9)): continue
+            scl = sc * float(pr.get("scale", 1.0))
+            u = min(1.0, max(0.0, (tl - float(pr.get("at", 0))) / max(0.02, float(pr.get("dur", 0.3)))))
+            if pr.get("ease") == "gravity": u = u * u
+            rot = float(pr.get("rot", 0)); rot += (float(pr.get("trot", rot)) - rot) * u
+            if "held" in pr:
+                st_ = states.get(int(pr["held"]))
+                if st_ is None: continue
+                hx_, hy__, fl = st_; m_ = -1 if fl else 1
+                px, py = hx_ + m_ * float(pr.get("dx", 0)) * sc, hy__ + float(pr.get("dy", 0)) * sc
+            else:
+                fl = bool(pr.get("flip")); x0 = float(pr.get("x", 0.5)); px = (x0 + (float(pr.get("to", x0)) - x0) * u) * SW
+                if "y" in pr: y0 = float(pr["y"]); py = (y0 + (float(pr.get("ty", y0)) - y0) * u) * SH
+                else: py = F.get("feet", 0.84) * SH
+            spr, (ax, ay) = prop_sprite(pr["kind"], scl, pr.get("text", ""))
+            if fl: spr, ax = spr.transpose(Image.FLIP_LEFT_RIGHT), spr.width - ax
+            if int(rot): spr, (ax, ay) = rot_sprite(("p", pr["kind"], pr.get("text", ""), round(scl, 2), fl), spr, ax, ay, rot)
+            frame.paste(spr, (int(px - ax), int(py - ay)), spr)
 
     zfont_ = cfont(90)
     for f in range(nfr):
@@ -609,7 +654,7 @@ def render_shot(args):
         akeep = []
         for a_ in animals:
             d_ = float(a_.get("depth", 0.6))
-            kf = {"crow": 1.9, "chicken": 1.5, "duck": 1.5, "goldduck": 1.5, "cat": 1.3, "dog": 1.15, "sheep": 1.1, "pig": 1.1, "cow": 0.95}.get(a_.get("kind"), 1.0)
+            kf = {"crow": 1.9, "chicken": 1.5, "duck": 1.5, "goldduck": 1.5, "cat": 1.3, "dog": 1.15, "sheep": 1.1, "pig": 1.1, "cow": 0.95, "camel": 0.95}.get(a_.get("kind"), 1.0)
             s_ = SS * kf * (1 - 0.5 * d_) * float(a_.get("scale", 1.0)) * (sc / (FRAMING["wide"]["scale"] * SS)) ** 0.5
             u = min(1.0, tl / max(0.1, dur)); act = a_.get("act", "walk")
             x0 = float(a_.get("x", 0.5)); x1 = float(a_.get("to", x0))
@@ -627,8 +672,11 @@ def render_shot(args):
             frame.paste(spr, (int(xx * SW - ax), int(ground_y(d_) + bob - ay - float(a_.get("lift", 0)) * SS * (1 - 0.5 * d_))), spr)
             if a_.get("keep", float(a_.get("scale", 1.0)) >= 1.5):   # big story animals stay in frame
                 akeep += [xx * SW - ax + 40, xx * SW - ax + spr.width - 40]
+        for pr in live_props:
+            if pr.get("keep", pr["kind"] == "target"): akeep += [float(pr.get("x", 0.5)) * SW - 225 * sc * float(pr.get("scale", 1)), float(pr.get("x", 0.5)) * SW + 225 * sc * float(pr.get("scale", 1))]
+        draw_live(frame, tl, 0, {})
         # main cast
-        heads = []; xs_now = []
+        heads = []; xs_now = []; states = {}
         for k, c in enumerate(cast):
             blink = any(0 <= tl - b < 0.12 for b in blinks[k])
             act, pose, face, ang, dy, step, dx, u = actor_state(c, tl, k)
@@ -642,6 +690,7 @@ def render_shot(args):
                 spr, (fx, fy) = rot_sprite(("m", c["who"], face, pose, blink, mouth, round(sc, 2), bool(c.get("flip")), step), spr, fx, fy, ang)
                 if act in ("sleep", "lie", "fall") and abs(ang) > 45: y -= TW * sc * 0.45
             frame.paste(spr, (int(x - fx), int(y - fy)), spr)
+            states[k] = (x, y, bool(c.get("flip")))
             hy_ = y + TOPY * sc
             if c.get("tag") and abs(ang) <= 45:
                 tg = c["tag"] if isinstance(c["tag"], dict) else {"text": str(c["tag"])}
@@ -659,6 +708,7 @@ def render_shot(args):
                     hxp = x + (-1 if not c.get("flip") else 1) * (-HEADY) * sc * -1.0
                     zx = hxp + ph_ * 80 * SS; zy = y - TW * sc * 0.6 - ph_ * 260 * SS
                     d2.text((zx, zy), "Z", font=cfont(int((50 + 40 * ph_) * SS)), fill=(255, 255, 255), stroke_width=int(6 * SS), stroke_fill=INK)
+        draw_live(frame, tl, 1, states)
         for spr, px, py in fg_props: frame.paste(spr, (int(px), int(py)), spr)
         if akeep and xs_now: xs_now = xs_now + akeep
         if bimg is not None:
