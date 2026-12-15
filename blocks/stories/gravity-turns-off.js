@@ -64,4 +64,4 @@ const shots=[
 [w(159)-.1,(d,u)=>{bg('B');light('day');clock.position.set(-.1,0,-3.4);tick(-5+Math.floor(d*2.2));P('isaac',{x:-.95,z:.6,ry:.2,f:{eye:'open',mouth:'flat',brow:'up',ly:-.4},L:[.9,-.1],R:[.9,-.1]});P('marie',{x:.95,z:.6,ry:-.2,f:{eye:'half',mouth:'smirk',brow:'smug'},L:[.9,-.1],R:[.9,-.1]});C(0,2.6,mix(7.2,6.5,u),0,3.1,0,46)}],
 [w(164)-.12,(d,u)=>{bg('L');light('day');pole.visible=true;pole.position.set(0,0,-.4);const k=K(d,.1,.7);hang('isaac',.05,2.75,.1,PI-.6*k-(1-k)*.2,{f:{eye:'wide',mouth:'grin',brow:'up'}});P('marie',{x:-1.35,z:.3,ry:.3,f:{eye:'half',mouth:'smirk',brow:'smug'},L:[.9,-.1],R:[.9,-.1]});pegs.visible=true;pegs.position.set(-1.35,0,.3);pegs.rotation.y=.3;drift(sand,1.5,1.2+d*.6,1,1.1);drift(dog,-1.6,5.0+d*.3,-1.6,.4);C(mix(-.5,.1,S(u)),2.3,mix(8.8,8.1,S(u)),-.1,3.2,0,47,-.03)}],
 ];
-export default {shots,hold:1.5,endText:'what would you grab?'};
+export default {thumb:{at:1.0,lines:[['GRAVITY','#fff'],['OFF!','#ff4a45']]},shots,hold:1.5,endText:'what would you grab?'};

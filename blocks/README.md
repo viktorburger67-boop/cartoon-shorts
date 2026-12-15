@@ -15,6 +15,11 @@ game's characters, logos or another creator's story.
 5. Build: `nohup bash build.sh <slug> /tmp/<slug> /tmp/<slug>/out.mp4 > /tmp/<slug>/build.log 2>&1 &` (12-16 min). Wait for BUILD DONE, then look at `/tmp/<slug>/qa.jpg`.
    After changing one shot, delete only the affected `seg_*.mp4` and build again.
 
+## Thumbnail (every video)
+Add `thumb:{at:<seconds of the strongest frame>, lines:[['GRAVITY','#fff'],['OFF!','#ff4a45']]}` to the story's export: 2 short lines, 4 words at most, a shocked face
+in the upper half, nothing that spoils the twist. `node render.mjs <slug> /tmp/<slug> thumb` writes `/tmp/<slug>/thumb.jpg` (1080x1920, under 2 MB, without captions). LOOK at it.
+After the build run `bash cover.sh /tmp/<slug> /tmp/<slug>/out.mp4` ONCE: it adds the thumbnail as the last 0.1 s and prints COVER_MS for TikTok.
+
 ## Story file
     import * as E from '../engine.js'; import {quick} from '../avatars.js';
     quick('ada', {...}); const shots=[[startTime,(d,u)=>{...}], ...]; export default {shots, hold:1.5, endText:'short question?'};

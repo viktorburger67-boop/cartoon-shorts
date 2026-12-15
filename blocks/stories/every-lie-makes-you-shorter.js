@@ -98,4 +98,4 @@ const shots=[
 [w(156)-.15,(d,u)=>{light('room',B,0,8);const k=K(d,.0,.5),s=E.T>w(161)+.2;sun.intensity=mix(1.5,1.1,u);hemi.intensity=mix(1.5,1.1,u);P('pip',{x:B+.35,z:0,n:0,hy:d<.9?mix(.5,0,k):0,hx:.05,f:{eye:s?'open':'half',mouth:s?'smirk':'flat',brow:s?'smug':'sad',lx:d<.9?-1:d<1.5?1:0,ly:0},L:[1.0,-.5],R:[1.0,-.5]});C(B+mix(.1,.35,S(u)),1.25,mix(4.6,3.0,S(u)),B+.35,1.2,0,42,mix(0,.05,u))}],
 ];
 
-export default {shots,hold:1.3,endText:'what was her lie?',reset(){cast.rosa.hat.visible=false;cast.rosa.bun.visible=true}};
+export default {thumb:{at:3.02,lines:[['EVERY LIE','#fff'],['-1 BLOCK','#ff4a45']]},shots,hold:1.3,endText:'what was her lie?',reset(){cast.rosa.hat.visible=false;cast.rosa.bun.visible=true}};
