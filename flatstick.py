@@ -319,7 +319,7 @@ def draw_char(who, face="idle", pose="idle", blink=False, mouth=None, scale=1.0,
         ell(cx + gaze, cy, erx * eye_k, ery * eye_k, INK, 0)
         if face in ("smug", "angry"):
             ly = cy - ery * (0.15 if face == "smug" else 0.35)
-            D().rectangle([P(cx - erx * 1.5, min(ly - 1, max(cy - ery * 1.4, hy - rr * 0.14) if hat in ("helmet", "helm") else cy - ery * 1.4)), P(cx + erx * 1.5, ly)], fill=WHITE)
+            D().rectangle([P(cx - erx * 1.5, min(ly - 1, max(cy - ery * 1.4, hy - rr * (0.14 if hat else 0.25)) if hat in ("helmet", "helm") or (hair == "cap" and not hat) else cy - ery * 1.4)), P(cx + erx * 1.5, ly)], fill=WHITE)
             stroke([(cx - erx * 1.4, ly), (cx + erx * 1.4, ly)], 6)
         if sp.get("glasses"):
             ell(cx, cy, 36, 36, None, 5)

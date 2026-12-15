@@ -186,3 +186,21 @@ logical mistakes, land on the exact opening picture, one callback line that loop
 58. Leo just wanted one free sample. Now he owns the whole shop and the old owner works for him. Twist: the owner planned it to retire.
 59. Dad just wanted to fix the fence. Now the farm's cows have voted him king. Twist: the cows had the crown the whole time.
 60. Gramps just wanted his glasses. Now he's the captain of a pirate-free ship full of chickens. Twist: the glasses were on his head.
+
+## PARABLE BANK (from Dec 15 every video is a PARABLE EXPLAINER: hook paradox, comic incident, clue, everyday analogy, callback line)
+- [USED 2026-12-15] THE ARCHER WHO DOESN'T HESITATE - choking under pressure; Max the tea seller beats the General; analogy: catching a falling phone.
+- [USED 2026-12-15] THE GIRL WHO NEVER FINISHED A STORY - open loops / the pull to resume something interrupted; Nia's desert inn is always full because she blows
+  out the candle one sentence too early; analogy: a cliffhanger at 1 AM; last line "Come back tomorrow."
+61. THE BAKER WHO DROPPED THE CAKE - pratfall effect: a perfect baker sells nothing; the skilled one who trips in front of everyone gets the queue (it only works because
+    he is already good). Village market, hero Tim. Analogy: the presenter who laughs at their own typo.
+62. THE WOBBLIEST CHAIR IN THE KINGDOM - IKEA effect: the king swaps a golden throne for a crooked chair he built himself. Throne/forge, hero Max as the carpenter. Analogy: the ugly mug you made.
+63. THE STAIN NOBODY SAW - spotlight effect: Leo hides a stain all school day; at the end nobody can even remember his shirt. School, hero Leo. Analogy: rewatching your own voice message.
+64. THE WELL THAT WAS ALMOST WATER - sunk cost: Gus digs a dry well for 20 years because he has already dug 19; Mia walks ten steps away and digs a new one. Farm. Analogy: finishing a terrible movie.
+65. SOMEBODY SAVE THE DUCK - bystander effect: forty people on the beach watch a toy boat drift off; Zoe points at ONE person. Beach. Analogy: the group chat question nobody answers.
+66. THE HUNDRED-COIN HAT - anchoring: the merchant puts one absurd price first, so the next hat feels cheap. Market, hero Ivy. Analogy: the crossed-out price.
+
+## New engine features (Dec 15)
+Props: target, arrow, bow, bowdrawn, phone (text "crack"), teacup, feathers, candle, candle_out, soup (text "cold"), tent (text = colour), bed (text "lumpy"). Animal: camel. Background: tent_inside.
+Poses: aim, sip. Cast "seq": [{"at": s, "pose": ..., "face": ...}] changes the pose inside a shot. Shot "light": sunset | dusk | night.
+Live props: "held": cast index + dx/dy in character units, or x/y (stage fractions) with to/ty/rot/trot, at, dur, "ease": "gravity", "from"/"until", "front", "char" (ground line), "keep".
+Word timing: use psalign.py story.json voice.mp3 words.json (pip install pocketsphinx). align.py drifted by up to 1.9 s on the archer video.

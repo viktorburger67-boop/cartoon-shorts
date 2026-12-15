@@ -1,0 +1,1154 @@
+{
+ "title": "THE STORY SHE\nNEVER FINISHED",
+ "style": "hype",
+ "chars": "stick",
+ "music": "mystery",
+ "speed": 1.05,
+ "random_animals": false,
+ "shots": [
+  {
+   "text": "She has never finished a single story.",
+   "bg": "tent_inside",
+   "frame": "wide",
+   "cam": "punch",
+   "label": "STORIES FINISHED: 0",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7
+    }
+   ],
+   "crowd": [
+    {
+     "who": "leo",
+     "x": 0.2,
+     "depth": 0.6,
+     "act": "shake",
+     "face": "angry",
+     "outfit": "peasant",
+     "team": "blue"
+    },
+    {
+     "who": "mia",
+     "x": 0.8,
+     "depth": 0.6,
+     "act": "shake",
+     "face": "angry",
+     "outfit": "peasant",
+     "team": "red",
+     "flip": true
+    }
+   ],
+   "fx": [
+    "lines",
+    "shake"
+   ]
+  },
+  {
+   "text": "And her inn is full every night.",
+   "bg": "desert",
+   "frame": "extrawide",
+   "cam": "pan_right",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "happy",
+     "pose": "wave",
+     "x": 0.24
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "teal",
+     "x": 0.5,
+     "depth": 0.75,
+     "scale": 1.25
+    }
+   ],
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.44,
+     "depth": 0.6,
+     "act": "jump",
+     "face": "happy",
+     "outfit": "peasant",
+     "team": "red"
+    },
+    {
+     "who": "mae",
+     "x": 0.56,
+     "depth": 0.62,
+     "act": "idle",
+     "face": "happy",
+     "outfit": "merchant",
+     "team": "purple"
+    },
+    {
+     "who": "doc",
+     "x": 0.67,
+     "depth": 0.65,
+     "act": "idle",
+     "face": "happy",
+     "outfit": "peasant",
+     "team": "orange"
+    }
+   ],
+   "stamp": {
+    "text": "FULL",
+    "color": "green",
+    "x": 0.7,
+    "y": 0.3,
+    "at": 0.5
+   }
+  },
+  {
+   "text": "Across the road, Gus has softer beds. Free soup.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "whip_right",
+   "label": "GUS'S FANCY INN",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.77,
+     "outfit": "merchant",
+     "seq": [
+      {
+       "at": 2.3,
+       "pose": "hold",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "gold",
+     "x": 0.68,
+     "depth": 0.95,
+     "scale": 1.1
+    },
+    {
+     "kind": "bed",
+     "x": 0.34,
+     "depth": 0.1,
+     "scale": 0.95
+    },
+    {
+     "kind": "soup",
+     "held": 0,
+     "dx": -26,
+     "dy": -610,
+     "scale": 0.9,
+     "from": 2.3
+    }
+   ],
+   "stamp": {
+    "text": "FREE!",
+    "color": "orange",
+    "x": 0.3,
+    "y": 0.36,
+    "at": 2.4
+   }
+  },
+  {
+   "text": "His guests stay one night... and leave.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "follow",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "shrug",
+     "x": 0.24,
+     "outfit": "merchant",
+     "tag": {
+      "text": "NIGHTS: 1",
+      "color": "red"
+     }
+    }
+   ],
+   "crowd": [
+    {
+     "who": "leo",
+     "x": 0.5,
+     "depth": 0.3,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "blue",
+     "to": 1.15
+    },
+    {
+     "who": "mia",
+     "x": 0.66,
+     "depth": 0.45,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "green",
+     "to": 1.3
+    },
+    {
+     "who": "boss",
+     "x": 0.36,
+     "depth": 0.6,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "purple",
+     "to": 0.95
+    }
+   ],
+   "animals": [
+    {
+     "kind": "camel",
+     "x": 0.75,
+     "to": 1.5,
+     "act": "walk",
+     "depth": 0.75,
+     "keep": false
+    }
+   ],
+   "bubble": {
+    "text": "Was it the soup?",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Then there's Nia. Lumpy beds. Cold soup.",
+   "bg": "tent_inside",
+   "frame": "wide",
+   "cam": "push",
+   "label": "1 STAR INN",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "content",
+     "pose": "shrug",
+     "x": 0.78,
+     "seq": [
+      {
+       "at": 2.1,
+       "pose": "hold"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "bed",
+     "text": "lumpy",
+     "x": 0.34,
+     "depth": 0.1,
+     "scale": 0.95
+    },
+    {
+     "kind": "soup",
+     "text": "cold",
+     "held": 0,
+     "dx": -26,
+     "dy": -610,
+     "scale": 0.9,
+     "from": 2.1
+    }
+   ],
+   "stamp": {
+    "text": "EWW",
+    "color": "green",
+    "x": 0.28,
+    "y": 0.34,
+    "at": 2.3
+   }
+  },
+  {
+   "text": "But each night, she lights one candle and tells a story.",
+   "bg": "tent_inside",
+   "frame": "medium",
+   "cam": "push",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle_out",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "until": 1.2
+    },
+    {
+     "kind": "candle",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "from": 1.2
+    }
+   ]
+  },
+  {
+   "text": "A camel walks into the king's tent,",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "pan_left",
+   "label": "STORY TIME",
+   "cast": [
+    {
+     "who": "boss",
+     "face": "curious",
+     "pose": "idle",
+     "x": 0.8,
+     "outfit": "king",
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "camel",
+     "x": 0.1,
+     "to": 0.36,
+     "act": "walk",
+     "depth": 0.15,
+     "scale": 1.5
+    }
+   ]
+  },
+  {
+   "text": "leans in, and whispers...",
+   "bg": "throne",
+   "frame": "wide",
+   "cam": "push",
+   "label": "STORY TIME",
+   "cast": [
+    {
+     "who": "boss",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.8,
+     "outfit": "king",
+     "flip": true
+    }
+   ],
+   "animals": [
+    {
+     "kind": "camel",
+     "x": 0.36,
+     "act": "peck",
+     "depth": 0.15,
+     "scale": 1.5
+    }
+   ],
+   "bubble": {
+    "text": "Yes...?",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Goodnight, everyone.",
+   "bg": "tent_inside",
+   "frame": "medium",
+   "cam": "punch",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle_out",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7
+    }
+   ],
+   "stamp": {
+    "text": "POOF",
+    "color": "white",
+    "x": 0.76,
+    "y": 0.2,
+    "at": 0.1
+   },
+   "fx": [
+    "shake",
+    "flash"
+   ]
+  },
+  {
+   "text": "The travelers were furious.",
+   "bg": "tent_inside",
+   "frame": "extrawide",
+   "cam": "whip_left",
+   "cast": [
+    {
+     "who": "leo",
+     "face": "angry",
+     "pose": "armsup",
+     "x": 0.2,
+     "act": "shake",
+     "outfit": "peasant",
+     "team": "blue"
+    },
+    {
+     "who": "mia",
+     "face": "angry",
+     "pose": "armsup",
+     "x": 0.5,
+     "act": "jump",
+     "outfit": "peasant",
+     "team": "red"
+    },
+    {
+     "who": "dad",
+     "face": "angry",
+     "pose": "armsup",
+     "x": 0.8,
+     "act": "shake",
+     "outfit": "merchant"
+    }
+   ],
+   "bubble": {
+    "text": "WHAT did it whisper?!",
+    "who": 1,
+    "kind": "say"
+   },
+   "crowd": [
+    {
+     "who": "tim",
+     "x": 0.35,
+     "depth": 0.8,
+     "act": "fall",
+     "face": "scared",
+     "outfit": "peasant",
+     "team": "green"
+    },
+    {
+     "who": "mae",
+     "x": 0.66,
+     "depth": 0.75,
+     "act": "shake",
+     "face": "angry",
+     "outfit": "peasant",
+     "team": "purple"
+    }
+   ],
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "text": "They also stayed another night.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "drift",
+   "cast": [
+    {
+     "who": "leo",
+     "face": "angry",
+     "pose": "hips",
+     "x": 0.28,
+     "outfit": "peasant",
+     "team": "blue",
+     "tag": {
+      "text": "NIGHTS: {n}",
+      "from": 1,
+      "to": 2,
+      "at": 0.6,
+      "roll": 0.2,
+      "color": "yellow"
+     }
+    },
+    {
+     "who": "mia",
+     "face": "angry",
+     "pose": "hips",
+     "x": 0.72,
+     "outfit": "peasant",
+     "team": "red",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "teal",
+     "x": 0.5,
+     "depth": 0.95,
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Then a week. Then a month.",
+   "bg": "desert",
+   "frame": "extrawide",
+   "cam": "crane",
+   "light": "sunset",
+   "label": "STILL HERE",
+   "cast": [
+    {
+     "who": "leo",
+     "face": "sleepy",
+     "pose": "idle",
+     "x": 0.5,
+     "outfit": "peasant",
+     "team": "blue",
+     "tag": {
+      "text": "NIGHTS: {n}",
+      "from": 2,
+      "to": 30,
+      "at": 0.2,
+      "roll": 1.3,
+      "color": "green"
+     }
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "teal",
+     "x": 0.5,
+     "depth": 0.95,
+     "scale": 1.3
+    }
+   ],
+   "crowd": [
+    {
+     "who": "mia",
+     "x": 0.2,
+     "depth": 0.4,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "red",
+     "to": 0.3
+    },
+    {
+     "who": "dad",
+     "x": 0.84,
+     "depth": 0.5,
+     "act": "idle",
+     "face": "idle",
+     "outfit": "merchant",
+     "team": "gold",
+     "flip": true
+    },
+    {
+     "who": "mae",
+     "x": 0.68,
+     "depth": 0.7,
+     "act": "dance",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "purple"
+    },
+    {
+     "who": "tim",
+     "x": 0.32,
+     "depth": 0.75,
+     "act": "jump",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "green"
+    }
+   ],
+   "animals": [
+    {
+     "kind": "chicken",
+     "x": 0.9,
+     "to": 0.6,
+     "act": "walk",
+     "depth": 0.3,
+     "scale": 1.2,
+     "keep": false
+    },
+    {
+     "kind": "goldduck",
+     "x": 0.61,
+     "act": "idle",
+     "depth": 0.9,
+     "lift": 500,
+     "scale": 0.9,
+     "keep": false
+    }
+   ]
+  },
+  {
+   "text": "Gus copied her. He told long stories with perfect endings.",
+   "bg": "tent_inside",
+   "frame": "medium",
+   "cam": "pan_right",
+   "light": "sunset",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "laugh",
+     "pose": "armsup",
+     "x": 0.5,
+     "outfit": "merchant",
+     "talk": true
+    }
+   ],
+   "bubble": {
+    "text": "The end! Ta-da!",
+    "who": 0,
+    "kind": "say"
+   }
+  },
+  {
+   "text": "Everyone clapped. Then everyone left.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "whip_left",
+   "light": "sunset",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "shrug",
+     "x": 0.26,
+     "outfit": "merchant",
+     "tag": {
+      "text": "GUESTS: {n}",
+      "from": 12,
+      "to": 0,
+      "at": 0.9,
+      "roll": 0.9,
+      "color": "red"
+     }
+    }
+   ],
+   "crowd": [
+    {
+     "who": "boss",
+     "x": 0.5,
+     "depth": 0.3,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "purple",
+     "to": 1.3
+    },
+    {
+     "who": "doc",
+     "x": 0.7,
+     "depth": 0.45,
+     "act": "walk",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "orange",
+     "to": 1.45
+    },
+    {
+     "who": "pip",
+     "x": 0.6,
+     "depth": 0.65,
+     "act": "run",
+     "face": "idle",
+     "outfit": "peasant",
+     "team": "blue",
+     "to": 1.2
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "gold",
+     "x": 0.3,
+     "depth": 0.95,
+     "scale": 1.1
+    }
+   ],
+   "stamp": {
+    "text": "BYE",
+    "color": "red",
+    "x": 0.76,
+    "y": 0.3,
+    "at": 1.75
+   }
+  },
+  {
+   "text": "Now look at Nia's candle.",
+   "bg": "tent_inside",
+   "frame": "close",
+   "cam": "push",
+   "light": "sunset",
+   "label": "WATCH THE CANDLE",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.34
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle",
+     "x": 0.74,
+     "y": 0.68,
+     "scale": 0.95,
+     "front": true
+    }
+   ],
+   "fx": []
+  },
+  {
+   "text": "She always blows it out one sentence too early.",
+   "bg": "tent_inside",
+   "frame": "wide",
+   "cam": "push",
+   "light": "sunset",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5,
+     "seq": [
+      {
+       "at": 0.8,
+       "face": "surprised"
+      },
+      {
+       "at": 1.2,
+       "face": "smug"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "until": 1.0
+    },
+    {
+     "kind": "candle_out",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "from": 1.0
+    }
+   ],
+   "crowd": [
+    {
+     "who": "leo",
+     "x": 0.14,
+     "depth": 0.45,
+     "act": "idle",
+     "face": "curious",
+     "outfit": "peasant",
+     "team": "blue"
+    },
+    {
+     "who": "mia",
+     "x": 0.86,
+     "depth": 0.45,
+     "act": "idle",
+     "face": "curious",
+     "outfit": "peasant",
+     "team": "red",
+     "flip": true
+    },
+    {
+     "who": "tim",
+     "x": 0.28,
+     "depth": 0.8,
+     "act": "idle",
+     "face": "surprised",
+     "outfit": "peasant",
+     "team": "green"
+    },
+    {
+     "who": "mae",
+     "x": 0.74,
+     "depth": 0.8,
+     "act": "idle",
+     "face": "surprised",
+     "outfit": "peasant",
+     "team": "purple",
+     "flip": true
+    }
+   ],
+   "stamp": {
+    "text": "TOO EARLY",
+    "color": "yellow",
+    "x": 0.5,
+    "y": 0.15,
+    "at": 1.9
+   }
+  },
+  {
+   "text": "You know this feeling. It's one in the morning.",
+   "bg": "bedroom",
+   "frame": "wide",
+   "cam": "drift",
+   "light": "night",
+   "label": "1:00 AM",
+   "cast": [
+    {
+     "who": "zoe",
+     "face": "sleepy",
+     "pose": "hold",
+     "x": 0.5,
+     "seq": [
+      {
+       "at": 0.9,
+       "face": "idle"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "held": 0,
+     "dx": -10,
+     "dy": -690,
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "text": "Your episode ends on a cliffhanger.",
+   "bg": "bedroom",
+   "frame": "close",
+   "cam": "push_face",
+   "light": "night",
+   "cast": [
+    {
+     "who": "zoe",
+     "face": "surprised",
+     "pose": "idle",
+     "x": 0.5
+    }
+   ],
+   "fx": [
+    "burst",
+    "lines"
+   ],
+   "fxcolor": "purple",
+   "stamp": {
+    "text": "NOOO",
+    "color": "red",
+    "x": 0.5,
+    "y": 0.88,
+    "at": 0.8
+   }
+  },
+  {
+   "text": "You're exhausted. You press next.",
+   "bg": "bedroom",
+   "frame": "medium",
+   "cam": "punch",
+   "light": "night",
+   "cast": [
+    {
+     "who": "zoe",
+     "face": "sleepy",
+     "pose": "hold",
+     "x": 0.5,
+     "seq": [
+      {
+       "at": 0.95,
+       "face": "smug"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "phone",
+     "held": 0,
+     "dx": -10,
+     "dy": -700,
+     "rot": -8,
+     "scale": 1.2
+    }
+   ],
+   "bubble": {
+    "text": "Just one more.",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Your brain hates an open loop.",
+   "bg": "bedroom",
+   "frame": "close",
+   "cam": "push",
+   "light": "night",
+   "label": "THE OPEN LOOP",
+   "cast": [
+    {
+     "who": "zoe",
+     "face": "nervous",
+     "pose": "idle",
+     "x": 0.5
+    }
+   ],
+   "fx": []
+  },
+  {
+   "text": "A finished story lets you go. An unfinished one keeps tugging.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "pull",
+   "light": "dusk",
+   "cast": [
+    {
+     "who": "leo",
+     "face": "content",
+     "pose": "wave",
+     "x": 0.24,
+     "outfit": "peasant",
+     "team": "blue",
+     "seq": [
+      {
+       "at": 1.6,
+       "face": "nervous",
+       "pose": "armsup"
+      }
+     ]
+    },
+    {
+     "who": "mia",
+     "face": "sleepy",
+     "pose": "idle",
+     "x": 0.76,
+     "outfit": "peasant",
+     "team": "red",
+     "flip": true,
+     "seq": [
+      {
+       "at": 1.6,
+       "face": "angry",
+       "pose": "point"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "teal",
+     "x": 0.5,
+     "depth": 0.95,
+     "scale": 1.2
+    }
+   ],
+   "bubble": {
+    "text": "But the camel...!",
+    "who": 0,
+    "kind": "think"
+   }
+  },
+  {
+   "text": "Gus gave people an ending. An ending is permission to leave.",
+   "bg": "desert",
+   "frame": "wide",
+   "cam": "drift",
+   "light": "dusk",
+   "cast": [
+    {
+     "who": "gus",
+     "face": "sad",
+     "pose": "hold",
+     "x": 0.3,
+     "outfit": "merchant"
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "gold",
+     "x": 0.34,
+     "depth": 0.95,
+     "scale": 1.1
+    },
+    {
+     "kind": "soup",
+     "held": 0,
+     "dx": -26,
+     "dy": -600
+    },
+    {
+     "kind": "sign",
+     "text": "GUS'S INN|EMPTY",
+     "x": 0.76,
+     "char": true,
+     "keep": true,
+     "scale": 1.45
+    }
+   ]
+  },
+  {
+   "text": "Nia never gave it.",
+   "bg": "desert",
+   "frame": "extrawide",
+   "cam": "push",
+   "light": "dusk",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hips",
+     "x": 0.5,
+     "tag": {
+      "text": "GUESTS: 99",
+      "color": "green"
+     }
+    }
+   ],
+   "props": [
+    {
+     "kind": "tent",
+     "text": "teal",
+     "x": 0.5,
+     "depth": 0.95,
+     "scale": 1.4
+    }
+   ],
+   "crowd": [
+    {
+     "who": "leo",
+     "x": 0.14,
+     "depth": 0.5,
+     "act": "jump",
+     "face": "curious",
+     "outfit": "peasant",
+     "team": "blue"
+    },
+    {
+     "who": "mia",
+     "x": 0.28,
+     "depth": 0.65,
+     "act": "idle",
+     "face": "curious",
+     "outfit": "peasant",
+     "team": "red"
+    },
+    {
+     "who": "dad",
+     "x": 0.72,
+     "depth": 0.65,
+     "act": "idle",
+     "face": "curious",
+     "outfit": "merchant",
+     "team": "gold",
+     "flip": true
+    },
+    {
+     "who": "tim",
+     "x": 0.86,
+     "depth": 0.5,
+     "act": "jump",
+     "face": "curious",
+     "outfit": "peasant",
+     "team": "green",
+     "flip": true
+    }
+   ]
+  },
+  {
+   "text": "So what did the camel whisper?",
+   "bg": "tent_inside",
+   "frame": "medium",
+   "cam": "push_face",
+   "label": "SO...?",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "happy",
+     "pose": "hold",
+     "x": 0.5,
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Come back tomorrow.",
+   "bg": "tent_inside",
+   "frame": "medium",
+   "cam": "punch",
+   "cast": [
+    {
+     "who": "nia",
+     "face": "smug",
+     "pose": "hold",
+     "x": 0.5
+    }
+   ],
+   "props": [
+    {
+     "kind": "candle",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "until": 0.5
+    },
+    {
+     "kind": "candle_out",
+     "held": 0,
+     "dx": -26,
+     "dy": -650,
+     "scale": 0.7,
+     "from": 0.5
+    }
+   ],
+   "stamp": {
+    "text": "POOF",
+    "color": "white",
+    "x": 0.76,
+    "y": 0.2,
+    "at": 0.55
+   },
+   "fx": []
+  }
+ ]
+}

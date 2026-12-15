@@ -41,6 +41,13 @@
 
 ## Scoreboard (update every run from Windsor YouTube data: average_view_percentage, engaged_views / views, likes, shares)
 - 2026-12-14 baseline: best PENNY (F1) 74 %, DISCIPLINE 76 %, KING/BEAR (F2) 65-66 %; worst town-rule stories 40-47 %.
+- 2026-12-15 (Windsor, 14 days; videos from Dec 13-14 have no retention data yet). Best % viewed: THE HOUSE WITH NO DOORS 105.5 % (engaged/views 57 %),
+  DISCIPLINE 76.5 % (53 %), PENNY 74.4 % (59 %), HONEY 66.7 % (59 %, most likes 44 and subs 5). Worst: THE CROWS REMEMBER 40.0 % (57 %), MISTAKE NOTEBOOK 44.4 % (62 %).
+- PARABLE vs REWIND: no verdict yet. REWIND views after about 15 h (Buffer): Cow King 1,231, Toast Disaster 1,046 = the usual 1,000-1,400 test pool. First parables went out today; compare % viewed from Dec 17 on.
+- TikTok WARNING: all 8 Buffer posts from Dec 12-14 show 0-1 views, while posts made in the app itself got 165 (Dec 10) and 84 (Dec 11). It is the account or the posting route, not the content.
+- Today's parables: A THE ARCHER WHO DOESN'T HESITATE (choking / overthinking, Max, courtyard, playful, 48.5 s) and B THE GIRL WHO NEVER FINISHED A STORY (open loops, Nia, desert inn, mystery, 53.8 s).
+  The channel already had a similar sleepy-archer Short, posted directly on YouTube on Dec 14 at 22:25 CET: compare the two.
+- Next: 165 words for playful stories (160 words gave only 48.5 s), keep the concrete everyday analogy, test an ending that asks for a comment without narrating it.
 
 Sources: virlo.ai trend tracker ("In This Town..." Dec 2026: creators per week down ~70 % from the peak),
 dev.to "Hook Engineering: the first 3 seconds" (2026), our own YouTube Analytics (Windsor, Dec 8-14).
