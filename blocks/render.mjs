@@ -1,0 +1,12 @@
+import {createRequire} from 'module';const rq=createRequire('/opt/npm-tools/');const {chromium}=rq('playwright');import http from 'http';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';import {spawn} from 'child_process';
+const [story,WD,mode,a,c]=process.argv.slice(2);process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+const T={html:'text/html',js:'text/javascript',json:'application/json',woff2:'font/woff2'};
+const srv=http.createServer((q,r)=>{try{const u=q.url.split('?')[0];const p=u.startsWith('/work/')?WD+u.slice(5):'.'+u;r.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream'});r.end(fs.readFileSync(p))}catch{r.writeHead(404);r.end()}}).listen(0);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await b.newPage();pg.on('console',m=>{if((m.type()=='error'||m.type()=='warning')&&!/GL Driver|GPU stall/.test(m.text()))console.log(m.text().slice(0,400))});pg.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,400)));
+await pg.goto(`http://localhost:${srv.address().port}/index.html?story=${story}&dir=work&seed=${process.env.SEED||1}`);await pg.waitForFunction('window.ready',{timeout:60000});const info=await pg.evaluate('info');
+const get=async f=>Buffer.from((await pg.evaluate(f=>grab(f),f)).split(',')[1],'base64');
+if(mode=='info')console.log(JSON.stringify(info));
+if(mode=='still'){fs.mkdirSync(WD+'/st',{recursive:true});let fr=a=='mid'?info.shots.map((s,i)=>Math.round((s+((info.shots[i+1]??info.END)-s)*(+c||.5))*30)):a.split(',').map(Number);const t=Date.now();for(const f of fr)fs.writeFileSync(`${WD}/st/${String(f).padStart(5,'0')}.jpg`,await get(f));console.log(fr.length,'stills',(Date.now()-t)/fr.length,'ms each',info.N)}
+if(mode=='render'){const s=+a,e=Math.min(+c,info.N),out=WD+`/seg_${String(s).padStart(5,'0')}`;const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','17','-preset','veryfast','-threads','1','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out+'.tmp.mp4'],{stdio:['pipe','inherit','inherit']});
+ for(let f=s;f<e;f++){if(!ff.stdin.write(await get(f)))await new Promise(r=>ff.stdin.once('drain',r));if((f-s)%60==0)console.log(f)}ff.stdin.end();await new Promise((r,j)=>ff.on('exit',c=>c?j(c):r()));fs.renameSync(out+'.tmp.mp4',out+'.mp4');console.log('done',s,e)}
+await b.close();srv.close();
