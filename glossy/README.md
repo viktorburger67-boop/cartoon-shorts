@@ -26,13 +26,13 @@ Reference episode: `episodes/pirate` ("This Pirate Never Spilled A Drop", 47 s).
 - Wide: camera z 8-9.6. Medium: 6-7.5. Close-up: 3.6-5. For 3 people side by side keep x within +-0.9 and camera z above 6.8, otherwise they are cut off.
 - `blur:1` with a big cut-away drawing in `fx` is the "how it works" scene.
 
-## What makes it work (from a 3.5M-view reference; copy the recipe, never its characters, scenes or words)
-1. Action inside the first half second, then 3 quick proofs of the impossible skill in under 8 s, each ending with the same short payoff word.
-2. A question the viewer needs answered ("how?"), explained only in the last third.
-3. The experts copy the WRONG thing: 3 attempts, each bigger and dumber, each with a physical gag (spill, fall, hurt foot).
-4. A nobody does it with ordinary gear. One huge final test, with zooms on each word.
-5. A close-up cut-away of the real, TRUE reason, with green and red arrows.
-6. The last line runs straight into the first line; the last frame has the hero where frame 0 has him. The trick is visible from the first second, so people rewatch.
+## Keep / change (user, Dec 15)
+KEEP: the look, the narrator and his speed, the sound-effect functions and mix levels, the visual effects. CHANGE every time: idea, story shape, place, cast, props, gags, melody. No pirates, ships or soup again.
+
+## What works (from a 3.5M-view reference; never copy its characters, scenes or words)
+- Action inside the first half second; a question the viewer needs answered; every attempt bigger and dumber; physical gags that work without sound.
+- If there is a true reason to explain, show it in a close-up cut-away in the last third.
+- The end flows back into the start. The pirate plot itself is only one of many possible shapes, at most once a week.
 
 ## Traps already solved
 - Set G.globalAlpha only between G.save/G.restore in character extras; `sil` restores it for the shadow and reflection passes.
