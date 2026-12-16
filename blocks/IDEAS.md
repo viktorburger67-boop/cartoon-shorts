@@ -15,3 +15,8 @@
 - Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid
 - the doctor nobody believed: Semmelweis and washing hands
 - the penny that doubles for 30 days: $5,368,709.12
+
+## Glossy
+- (story, shape 1) In this kingdom whoever sneezes becomes king, and the gardener with allergies just wants to be left alone (2026-12-16)
+- (story, shape 2) He told one person he owns a dragon, and now the whole city bought tickets (2026-12-16)
+- (educational, shape 5) The 1904 Olympic marathon: one runner took a car, one stopped for apples and a nap (check every detail in two sources) (2026-12-16)

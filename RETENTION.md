@@ -79,6 +79,13 @@ Notes from the reference (a ~60 s stick-figure story Short with a moving camera)
 Sources: virlo.ai trend tracker ("In This Town Everybody Goes Out Partying... Except", Dec 2026),
 clippie.ai format guide, dev.to "Hook Engineering: the first 3 seconds" (2026).
 
+## Scoreboard 2026-12-16 (glossy era; Windsor 14 days, Buffer Dec 15 posts after about 20 h)
+- Best % viewed is still THE HOUSE WITH NO DOORS 105 %, then DISCIPLINE 76 %, PENNY 74 %. Worst: THE CROWS REMEMBER 40 %, BINKY 43 %, MISTAKE NOTEBOOK 44 %. Windsor has no retention yet for Dec 14-15.
+- GLOSSY (pirate): 1,194 views, 22 likes, 3 comments. Blocks: lies 1,265 / 16 / 4, gravity 1,087 / 14 / 1. Parables: 1,291 / 27 / 0 and 1,230 / 24 / 0. All are the same 1,000-1,300 test pool: glossy gets more likes per view than blocks, about the same as the parables, and comments come when there is something to guess.
+- Shape: "what is the secret?" (pirate, lies) earns the comments; the pure science one (gravity) earned the fewest likes and comments. Educational works when it is a true story with a hero (HONEY, KING, BEAR 65-67 %).
+- TikTok WARNING: all 5 Buffer posts of Dec 15 and 2 of Dec 14 show 0-1 views, the older ones 3-4. This is the account or the posting route, not the videos.
+- Changed today: a mystery with the clue in frame 0 (A), a true "loophole" story with an A or B question at the end (B), action in the first 0.35 s of both.
+
 ### 2026-12-14 (evening) - CRAZIER RULE
 The Cow King got only ~500 views: the chain was too polite and logical. New rules for every REWIND episode:
 - The end state must contain 2+ impossible things at once (stole a navy ship + crew of 40 pigs) and a NUMBER.

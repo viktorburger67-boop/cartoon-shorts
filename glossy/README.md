@@ -39,3 +39,13 @@ KEEP: the look, the narrator and his speed, the sound-effect functions and mix l
 - Raised arms: leave `el`/`er` out, the elbow picks the outward side.
 - Captions sit at y 1492; keep the key prop above y 1400. Big props in front of a face: lower the hand target or move the camera look point down.
 - Check that forces, spills and arrows point the physically right way.
+- Characters high in the air under a tilted camera: give the entity `wy:<height in m>` instead of `y`, then its position and size follow the 3D camera (main.js of the 2026-12-16 episodes). `y` is only right for small hops.
+- Text on a world.js texture is drawn before main.js loads the font: put `await document.fonts.load('900 60px MB')` before the first sign.
+- A carpet or road on the floor must be painted INTO deckT; a separate plane blocks the reflection pass.
+- Person with a beard: set `my:200` in the wardrobe so `face` draws no second mouth.
+- `alpha(1-u)` on outlined puffs shows ugly rings; use min(1,(1-u)*3) so they only fade at the end.
+- Hook and reading props: lolly, spoon, mug next to the cheek, not in front of the eyes; a load carried overhead sits on the hat (`h.hd`), not in the hands, or it hides the face.
+
+## Wardrobe (since 2026-12-16)
+`episodes/knight-guards-empty-chest/rig.js` is the better starting rig: costumes are one line of options in `C` (coat, cape, skirt, fur, vest, buttons, satchel, scarf, mask, lashes ...) plus one entry in `H` for the hat, hair and beard. It already has 19 people from two casts. Make NEW people for every episode; do not reuse these as a main character.
+

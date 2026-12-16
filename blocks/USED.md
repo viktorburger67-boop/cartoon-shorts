@@ -4,3 +4,5 @@
 | 2026-12-15 | every-lie-makes-you-shorter | story | Pip, Mayor Goldwin (Ben, Rosa silent) | toybox, 124, 60, 3 | lies shrink you; the mayor is on stilts |
 | 2026-12-15 | gravity-turns-off | educational | Isaac, Marie (Albert, Ada, Nikola, Galileo silent) | arcade, 132, 62, 7 | 5 s without gravity: jump speed, 14 m, 60 km/h, Earth's spin |
 | 2026-12-15 | pirate-never-spills | GLOSSY style, skill mystery | unnamed cook, captain, Nell, cabin boy | shanty, 118, D minor | hanging tray: soup never spills |
+| 2026-12-16 | knight-guards-empty-chest | GLOSSY A, shape 3 (mystery, clue visible from the start) | none (knight, hooded thief, three brothers, queen of thieves, king) | castle dance: lute + recorder, 126, G mixolydian | decoy chest; the stool is the treasure |
+| 2026-12-16 | man-mailed-a-building | GLOSSY B, shape 9 (a loophole pushed to the extreme) | none (the Vernal banker, mailmen, clerk) | honky-tonk rag: piano + wood block, 112, B flat | 1916 Bank of Vernal bricks by parcel post; the mailed girl of 1914 |
