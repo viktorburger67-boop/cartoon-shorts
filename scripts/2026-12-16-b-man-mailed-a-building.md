@@ -27,3 +27,6 @@ Sources:
 - KSL: https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true
 - Cowboy State Daily, 2025: https://cowboystatedaily.com/2025/02/19/the-american-west-vernal-utahs-parcel-post-bank/
 - Wikipedia, Charlotte May Pierstorff: https://en.wikipedia.org/wiki/Charlotte_May_Pierstorff
+
+## Published
+YouTube https://www.youtube.com/shorts/kC2c5nLvst8 (Metricool, 10:06), TikTok https://tiktok.com/@stories4you067/video/7719824645888822561 (Buffer, 10:04)

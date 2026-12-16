@@ -15,3 +15,6 @@ This knight guards an empty chest. And every day, somebody tries to steal it. On
 
 ## Facts
 Fiction. The only claim checked: a chunky solid gold stool really is heavier than a horse. Seat 45 cm wide and 10 cm thick (15.9 l) + four 10x10x40 cm legs (16 l) = 31.9 l x 19.3 kg/l = about 616 kg; an average riding horse is about 500 kg.
+
+## Published
+YouTube https://www.youtube.com/shorts/WOV5rbio3zI (Buffer, 09:48), TikTok https://tiktok.com/@stories4you067/video/7719821124627975457 (Buffer, 09:50)
