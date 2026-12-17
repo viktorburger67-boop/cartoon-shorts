@@ -15,3 +15,6 @@ This boy's dragon show is sold out. He has no dragon. He has a cow. "Sorry I'm l
 
 ## Facts
 Fiction, nothing presented as true.
+
+## Published
+YouTube https://www.youtube.com/watch?v=RsmlqIEWF9M (Buffer, 10:08), TikTok https://tiktok.com/@stories4you067/video/7720197368565599527 (Buffer, 10:10)
