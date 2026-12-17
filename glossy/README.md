@@ -6,7 +6,7 @@ Reference episode: `episodes/pirate` ("This Pirate Never Spilled A Drop", 47 s).
 | File | What it is | For a new episode |
 |---|---|---|
 | lines.txt | narration, one spoken phrase per line | rewrite |
-| voice.mp3 | the ElevenLabs narration | `python3 seg.py voice.mp3 lines.txt` -> vo_t.wav, tl.json (fits itself; if it reports MISMATCH, split or join lines where the pauses are) |
+| voice.mp3 | the ElevenLabs narration | `python3 seg2.py voice.mp3 lines.txt` (best, needs pocketsphinx) or `python3 seg.py voice.mp3 lines.txt` -> vo_t.wav, tl.json (fits itself; if it reports MISMATCH, split or join lines where the pauses are) |
 | world.js | the 3D place (three.js): textures, sky, floor, buildings, props, lights, post | REBUILD the place. Keep the renderer, helpers (tex, planks, mat, box, cyl, add), clouds, floor shader with `refl`, lights, AO/post and `renderWorld` |
 | rig.js | 2D characters and props | keep `person`, limbs, `face`, eyes, mouths, `drop`, `splash`, `arrow`, `cloudT`; make NEW costumes: an entry in `C`, a branch in `head`, clothes in `person` |
 | main.js | shots, camera, effects, captions, `thumb` | rewrite the `shotAt(...)` list; keep the frame function, `P`, `walk`, `sc`, shadows, reflections, `sil`, `caption` |
@@ -45,6 +45,12 @@ KEEP: the look, the narrator and his speed, the sound-effect functions and mix l
 - Person with a beard: set `my:200` in the wardrobe so `face` draws no second mouth.
 - `alpha(1-u)` on outlined puffs shows ugly rings; use min(1,(1-u)*3) so they only fade at the end.
 - Hook and reading props: lolly, spoon, mug next to the cheek, not in front of the eyes; a load carried overhead sits on the hat (`h.hd`), not in the hands, or it hides the face.
+
+- Camera that travels deep into the scene (cam z below 0): the roll for the 2D people is now measured at the look point, not at the origin, which was behind the camera and turned people upside down or out of the picture (main.js of the 2026-12-17 episodes).
+- The narration comes out 25 % longer some days: use `seg2.py` (forced alignment with pocketsphinx; a line starting with # is cut from the voice) instead of seg.py, then no line break needs a pause and whole sentences can be dropped to reach 54 s.
+- Smoke and dust: shrink the puffs at the end instead of fading them.
+- A second place in one video: put both sets in groups in world.js and switch with `w.town` / `w.lab` (also swaps the floor map).
+- 3D audience: drawn fans on planes in world.js, `w.mood` n/c/s and `w.cheer`.
 
 ## Wardrobe (since 2026-12-16)
 `episodes/knight-guards-empty-chest/rig.js` is the better starting rig: costumes are one line of options in `C` (coat, cape, skirt, fur, vest, buttons, satchel, scarf, mask, lashes ...) plus one entry in `H` for the hat, hair and beard. It already has 19 people from two casts. Make NEW people for every episode; do not reuse these as a main character.

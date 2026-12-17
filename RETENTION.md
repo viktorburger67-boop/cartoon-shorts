@@ -94,3 +94,11 @@ The Cow King got only ~500 views: the chain was too polite and logical. New rule
 - A PLOT TWIST 3-4 shots before the end that recasts someone from earlier (the grandma is the navy admiral).
 - The last line is a deadpan punchline about the tiny wish ("He still hasn't had any toast.") that loops into line 1.
 - First 2 lines: the end state, then "And all he wanted was <tiny thing>." before "Let's rewind."
+
+## Scoreboard 2026-12-17 (Windsor 14 days, data up to Dec 14 videos; Buffer for Dec 15-16)
+- Best % viewed: THE HOUSE WITH NO DOORS 105 %, DISCIPLINE 76 %, ONE LIE = 40 YEARS OF FRUITCAKE 74.5 %, PENNY 74 %. Worst: THE CROWS REMEMBER 40 %, THE LUNCH SHADOW 43 %, MISTAKE NOTEBOOK 44 %.
+- A small lie or wish that keeps growing holds people: FRUITCAKE 74.5 %, COW KING 69 %, TOAST 60 %. This is shape 2, so video A uses it today.
+- GLOSSY against older: pirate 1,194 views, 22 likes, 3 comments, still in the usual 1,000-1,300 test pool. The two of Dec 16 show 0 in Buffer because metrics lag about a day: no verdict yet.
+- Engaged views stay at 47-62 % of views, so about half still leave in the first seconds. Educational with a concrete object (HONEY 67 %, FIVE SECOND RULE 66 %) beats lessons (LUNCH SHADOW 43 %).
+- TikTok WARNING: all Buffer posts of Dec 14-16 show 0-3 views. It is the account or the posting route, not the videos.
+- Changed today: shorter first sentences (7 and 5 words), something hits or explodes in the first 0.35 s, the clue is visible in frame 0 (A), an object with a face as the hero (B), an A or B question at the end (B).
