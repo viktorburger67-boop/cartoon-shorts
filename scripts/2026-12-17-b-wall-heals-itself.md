@@ -28,3 +28,6 @@ Sources:
 - Scientific American: https://www.scientificamerican.com/article/pompeii-house-frozen-mid-renovation-reveals-secrets-of-roman-cement/
 - World History Encyclopedia, Pantheon: https://www.worldhistory.org/Pantheon
 - ENR, largest domes: https://www.enr.com/articles/39149-the-worlds-top-10-largest-domes
+
+## Published
+YouTube https://www.youtube.com/shorts/We_ZYERqLa0 (Metricool, set for 10:21), TikTok https://tiktok.com/@stories4you067/video/7720199246393232679 (Buffer, 10:17)

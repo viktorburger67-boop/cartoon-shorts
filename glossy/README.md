@@ -48,6 +48,8 @@ KEEP: the look, the narrator and his speed, the sound-effect functions and mix l
 
 - Camera that travels deep into the scene (cam z below 0): the roll for the 2D people is now measured at the look point, not at the origin, which was behind the camera and turned people upside down or out of the picture (main.js of the 2026-12-17 episodes).
 - The narration comes out 25 % longer some days: use `seg2.py` (forced alignment with pocketsphinx; a line starting with # is cut from the voice) instead of seg.py, then no line break needs a pause and whole sentences can be dropped to reach 54 s.
+- Big pop-up words (MOO, BURP) near an edge: clamp x to 250-830, otherwise they are cut off; check a still at the moment the word is fully open.
+- Fixing one shot after the build: `node render.mjs v <from> <to> p1.mp4` for those frames and overlay them, no full rebuild needed.
 - Smoke and dust: shrink the puffs at the end instead of fading them.
 - A second place in one video: put both sets in groups in world.js and switch with `w.town` / `w.lab` (also swaps the floor map).
 - 3D audience: drawn fans on planes in world.js, `w.mood` n/c/s and `w.cheer`.
